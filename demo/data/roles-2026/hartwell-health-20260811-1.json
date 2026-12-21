@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-11",
+ "applied_time": null,
+ "batch": "hartwell-health-20260811",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Hartwell Health",
+ "company_key": "hartwell-health",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-08-11"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-02",
+ "applied_time": null,
+ "batch": "harbourline-logistics-20260702",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Harbourline Logistics",
+ "company_key": "harbourline-logistics",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Operations Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-07-02"
+}

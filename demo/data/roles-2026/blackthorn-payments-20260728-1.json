@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-28",
+ "applied_time": null,
+ "batch": "blackthorn-payments-20260728",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Blackthorn Payments",
+ "company_key": "blackthorn-payments",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-07-28"
+}

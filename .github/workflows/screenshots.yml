@@ -1,0 +1,69 @@
+name: screenshots
+
+# The README screenshots: six views of the dashboard, desktop and phone, taken from the static demo page with
+# the fictional demo data and a frozen clock (1 Dec 2026). Runs when the dashboard or the demo changes. The PNGs
+# are always kept as the "screenshots" artifact. They are committed to docs/screenshots/ on the pull request's
+# own branch only when its newest commit message contains [screenshots] (never on main, never from a fork).
+on:
+  pull_request:
+    paths:
+      - "tracker/app/**"
+      - "demo/**"
+      - ".github/workflows/screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build the demo page (fictional data, as of 1 Dec 2026)
+        run: python -m tracker site demo/data "$RUNNER_TEMP/site" --as-of 2026-12-01
+      - name: Install Playwright with Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Take the screenshots
+        run: node demo/screenshots.mjs "$RUNNER_TEMP/site/index.html" "$RUNNER_TEMP/shots"
+      - name: Shrink the PNGs
+        run: |
+          sudo apt-get install -y pngquant
+          pngquant --force --skip-if-larger --quality 70-90 --strip --ext .png "$RUNNER_TEMP"/shots/*.png || true
+          ls -l "$RUNNER_TEMP/shots"
+          du -ch "$RUNNER_TEMP"/shots/*.png | tail -1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots/*.png
+          retention-days: 14
+      - name: Commit the PNGs to the pull request's branch (only when asked with [screenshots])
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref != 'main'
+        run: |
+          git log -1 --format=%B | grep -qF '[screenshots]' || { echo "Newest commit does not ask for [screenshots]: not committing."; exit 0; }
+          mkdir -p docs/screenshots
+          cp "$RUNNER_TEMP"/shots/*.png docs/screenshots/
+          git add docs/screenshots
+          git diff --cached --quiet && { echo "Screenshots unchanged."; exit 0; }
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Screenshots: refresh docs/screenshots from the demo page"
+          git push origin "HEAD:${{ github.head_ref }}"

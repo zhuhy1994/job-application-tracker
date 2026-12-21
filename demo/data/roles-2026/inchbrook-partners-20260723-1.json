@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-23",
+ "applied_time": null,
+ "batch": "inchbrook-partners-20260723",
+ "channel": "email",
+ "channel_basis": "stated",
+ "company": "Inchbrook Partners",
+ "company_key": "inchbrook-partners",
+ "company_type": "consulting",
+ "first_reply": "2026-08-15",
+ "note": "",
+ "outcome_date": "2026-08-15",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-07-23"
+}

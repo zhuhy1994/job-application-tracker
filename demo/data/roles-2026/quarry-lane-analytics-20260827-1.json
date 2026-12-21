@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-27",
+ "applied_time": null,
+ "batch": "quarry-lane-analytics-20260827",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Quarry Lane Analytics",
+ "company_key": "quarry-lane-analytics",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Customer Operations Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-08-27"
+}

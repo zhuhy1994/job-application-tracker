@@ -1,0 +1,48 @@
+{
+  "company": "Stratacore Software",
+  "company_key": "stratacore-software",
+  "company_type": "tech_mnc",
+  "decision": "skip",
+  "decision_date": "2026-12-01",
+  "decision_reason": "Listed since May",
+  "duplicate_verdict": "new",
+  "industry": "Finance software",
+  "level_hint": "mid",
+  "link": "https://www.linkedin.com/jobs/view/4100000007/",
+  "posted": "2026-05-02",
+  "posted_basis": "stated",
+  "priority_group": "1",
+  "repost": "no",
+  "req_id": null,
+  "role": "Partner Success Manager",
+  "round": "2026-11-30-1-search",
+  "salary_max": null,
+  "salary_min": null,
+  "salary_period": null,
+  "salary_source": null,
+  "schema": 1,
+  "scheme": "none",
+  "seen_date": "2026-11-30",
+  "site": "job board",
+  "source": "demo round",
+  "source_type": "aggregator",
+  "staleness": {
+    "checked": "2026-12-01",
+    "evidence": [],
+    "level": "likely",
+    "method": "v1",
+    "reasons": [
+      "213 days old; ads on LinkedIn close after 180 days"
+    ],
+    "score": 3,
+    "signals": [
+      "platform_clock",
+      "age3"
+    ]
+  },
+  "tier": "2",
+  "track": "sales",
+  "tracker_id": null,
+  "updated": "2026-12-01",
+  "years_required": null
+}

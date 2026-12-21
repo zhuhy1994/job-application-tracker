@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-15",
+ "applied_time": null,
+ "batch": "ashcombe-logistics-20261015",
+ "channel": "recruiter",
+ "channel_basis": "stated",
+ "company": "Ashcombe Logistics",
+ "company_key": "ashcombe-logistics",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "PMO Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-10-15"
+}

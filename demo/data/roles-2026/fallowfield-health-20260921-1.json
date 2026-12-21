@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-21",
+ "applied_time": null,
+ "batch": "fallowfield-health-20260921",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Fallowfield Health",
+ "company_key": "fallowfield-health",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-09-21"
+}

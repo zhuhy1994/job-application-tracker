@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-19",
+ "applied_time": null,
+ "batch": "greystoke-analytics-20260919",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Greystoke Analytics",
+ "company_key": "greystoke-analytics",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Strategy and Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-09-19"
+}

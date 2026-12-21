@@ -1,0 +1,20 @@
+{
+  "content_hash": "c5bca52e9436",
+  "counts": {
+    "active": 1,
+    "alive_cooling": 21,
+    "alive_new": 12,
+    "closed": 1,
+    "leads": 3,
+    "postings": 14,
+    "rejected": 35,
+    "roles": 155,
+    "unlikely": 85
+  },
+  "doctor_ok": true,
+  "generated_at": "2026-12-01T00:00:00+00:00",
+  "last_gmail_sweep_at": "2026-12-01",
+  "last_sync_at": "2026-12-01T00:00:00+00:00",
+  "schema_version": 1,
+  "utc_offset_hours": 0
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracker view check</title>
+</head>
+<body style="margin:0;padding:16px 20px;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#111">
+<!--
+  The tracker view check: the smallest possible MCP App, used to find where a blank tracker panel stops.
+
+  Each step is written into the page in plain HTML first, then updated by the script, so the panel shows how far the
+  host got even when nothing else works:
+    1. The page loaded        - plain text, no script and no style sheet needed. A blank panel means the host never
+                                put this document into the frame.
+    2. Scripts run            - the inline script replaces the "failed" line. If it stays, the host blocks scripts.
+    3. The host answered      - ui/initialize (MCP Apps, 2026-01-26), the handshake the dashboard also makes.
+    4. Data reached the page  - tools/call tracker_data, the call the dashboard makes for its records.
+  The page loads nothing from outside, so no content security policy can block it. ASCII only, on purpose.
+-->
+<h1 style="font-size:19px;margin:0 0 4px">Tracker view check</h1>
+<p style="margin:0 0 14px;color:#444">Four steps the tracker panel needs. Send a photo of this panel to whoever fixes the tracker.</p>
+<ol id="steps" style="margin:0;padding-left:22px">
+  <li id="s1"><b>Step 1 passed:</b> your AI app loaded this page.</li>
+  <li id="s2"><b>Step 2 failed:</b> scripts on this page did not run.</li>
+  <li id="s3"><b>Step 3:</b> not tried (needs step 2).</li>
+  <li id="s4"><b>Step 4:</b> not tried (needs step 3).</li>
+</ol>
+<p id="when" style="margin:14px 0 0;color:#444;font-size:13px"></p>
+<script>
+(function () {
+  'use strict';
+  var PROTOCOL = '2026-01-26';   // the MCP Apps specification this check speaks
+  var WAIT_MS = 10000;
+  var nextId = 1, pending = {};
+
+  function set(n, ok, text) {
+    var li = document.getElementById('s' + n);
+    li.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = 'Step ' + n + (ok === true ? ' passed: ' : ok === false ? ' failed: ' : ': ');
+    li.appendChild(b);
+    li.appendChild(document.createTextNode(text));
+    li.style.color = ok === true ? '#0a6b2d' : ok === false ? '#a3140f' : '#111';
+  }
+  function post(msg) { window.parent.postMessage(msg, '*'); }
+  function rpc(method, params) {
+    var id = nextId++;
+    post({ jsonrpc: '2.0', id: id, method: method, params: params || {} });
+    return new Promise(function (resolve, reject) {
+      pending[id] = { resolve: resolve, reject: reject };
+      setTimeout(function () {
+        if (pending[id]) { delete pending[id]; reject({ message: 'no answer after ' + WAIT_MS / 1000 + ' seconds' }); }
+      }, WAIT_MS);
+    });
+  }
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent) return;
+    var m = e.data;
+    if (!m || m.jsonrpc !== '2.0' || !(m.id in pending)) return;
+    var p = pending[m.id]; delete pending[m.id];
+    if (m.error) p.reject(m.error); else p.resolve(m.result);
+  });
+  function why(e) { return (e && (e.message || e.code)) ? String(e.message || e.code) : 'unknown reason'; }
+
+  set(2, true, 'scripts run.');
+  set(3, null, 'waiting for your AI app to answer the handshake...');
+  document.getElementById('when').textContent = 'Checked ' + new Date().toString().replace(/ \(.*\)$/, '') + '.';
+
+  rpc('ui/initialize', {
+    appInfo: { name: 'job-tracker-check', version: '30.0.0' },
+    appCapabilities: {},
+    protocolVersion: PROTOCOL
+  }).then(function (r) {
+    var host = (r && r.hostInfo) || {};
+    set(3, true, (host.name || 'Your AI app') + ' answered the handshake (host ' + (host.name || '?') + ' ' + (host.version || '?') +
+        ', protocol ' + ((r && r.protocolVersion) || '?') + ').');
+    post({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} });
+    set(4, null, 'asking for the tracker data...');
+    return rpc('tools/call', { name: 'tracker_data', arguments: {} }).then(function (res) {
+      if (res && res.isError) throw { message: (res.content && res.content[0] && res.content[0].text) || 'the tool failed' };
+      var cols = (res && res.structuredContent && res.structuredContent.collections) || {};
+      var n = 0;
+      for (var k in cols) if (Object.prototype.hasOwnProperty.call(cols, k)) n += cols[k].length;
+      set(4, true, 'the tracker data reached the page (' + n + ' records). The dashboard should work.');
+    }, function (e) { set(4, false, 'the tracker data did not arrive: ' + why(e) + '.'); });
+  }, function (e) {
+    set(3, false, 'your AI app did not answer the handshake: ' + why(e) + '.');
+  });
+})();
+</script>
+</body>
+</html>

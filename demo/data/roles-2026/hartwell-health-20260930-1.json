@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-30",
+ "applied_time": null,
+ "batch": "hartwell-health-20260930",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Hartwell Health",
+ "company_key": "hartwell-health",
+ "company_type": "other_mnc",
+ "first_reply": "2026-10-15",
+ "note": "",
+ "outcome_date": "2026-10-15",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Project Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-09-30"
+}

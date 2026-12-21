@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-10",
+ "applied_time": null,
+ "batch": "thornbury-retail-20261110",
+ "channel": "email",
+ "channel_basis": "stated",
+ "company": "Thornbury Retail",
+ "company_key": "thornbury-retail",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Customer Success Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-11-10"
+}

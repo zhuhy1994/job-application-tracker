@@ -1,0 +1,26 @@
+{
+ "applied": "2026-06-25",
+ "applied_time": null,
+ "batch": "pennant-foods-20260625",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Pennant Foods",
+ "company_key": "pennant-foods",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Strategy and Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-06-25"
+}

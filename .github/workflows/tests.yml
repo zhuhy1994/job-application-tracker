@@ -1,0 +1,83 @@
+name: tests
+
+on:
+  # Pushes to main, and every pull request. A push to a pull request's branch is tested once, by its pull request
+  # run; testing it on push as well doubled the macOS jobs waiting for a runner.
+  push:
+    branches: [main]
+  pull_request:
+
+# On a pull request, a newer push replaces a run that is still waiting or running. Runs on main all finish.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    # Official Python images, so each version is exactly the one named (GitHub's newest Ubuntu runners no longer
+    # offer Python 3.9 through setup-python).
+    runs-on: ubuntu-latest
+    container: python:${{ matrix.python-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure git for the git-storage tests
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.invalid"
+          git config --global init.defaultBranch main
+          git config --global --add safe.directory '*'
+      - name: Run the test suites
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild the demo and check it
+        run: python demo/generate.py
+
+  strangers:
+    # The persona test with its dashboard check: the page is loaded in jsdom, which needs Node.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install jsdom outside the repository
+        run: npm install --prefix "$RUNNER_TEMP/js" jsdom@24
+      - name: Configure git
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.invalid"
+          git config --global init.defaultBranch main
+      - name: Run the stranger personas
+        env:
+          NODE_PATH: ${{ runner.temp }}/js/node_modules
+        run: python -m unittest discover -s tests -p test_personas.py -v
+
+  macos-system-python:
+    # The python3 that comes with Apple's command line tools, as on a fresh Mac. It is the same Python on Intel and
+    # Apple silicon. The Intel runner is used because GitHub's Apple silicon (arm64) macOS runners were short of
+    # capacity: jobs there were dropped unstarted ("not acquired by Runner ... even after multiple attempts"),
+    # which turned main red with no test having run.
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show the Python version
+        run: /usr/bin/python3 --version
+      - name: Configure git for the git-storage tests
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.invalid"
+          git config --global init.defaultBranch main
+      - name: Run the test suites
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: Rebuild the demo and check it
+        run: /usr/bin/python3 demo/generate.py

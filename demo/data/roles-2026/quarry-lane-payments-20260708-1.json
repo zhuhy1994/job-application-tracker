@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-08",
+ "applied_time": null,
+ "batch": "quarry-lane-payments-20260708",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Quarry Lane Payments",
+ "company_key": "quarry-lane-payments",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Customer Success Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-07-08"
+}

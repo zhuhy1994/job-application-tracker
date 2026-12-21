@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-28",
+ "applied_time": null,
+ "batch": "juniper-row-payments-20260728",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Juniper Row Payments",
+ "company_key": "juniper-row-payments",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-07-28"
+}

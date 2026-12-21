@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-03",
+ "applied_time": null,
+ "batch": "glenmoor-health-20260903",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Glenmoor Health",
+ "company_key": "glenmoor-health",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Supply Chain Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-09-03"
+}

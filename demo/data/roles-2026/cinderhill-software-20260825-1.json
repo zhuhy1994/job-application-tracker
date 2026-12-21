@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-25",
+ "applied_time": null,
+ "batch": "cinderhill-software-20260825",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Cinderhill Software",
+ "company_key": "cinderhill-software",
+ "company_type": "tech_mnc",
+ "first_reply": "2026-09-19",
+ "note": "",
+ "outcome_date": "2026-09-19",
+ "precision": {},
+ "referral": true,
+ "referral_kind": "employee",
+ "role": "Account Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-08-25"
+}

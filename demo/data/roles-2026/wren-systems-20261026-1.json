@@ -1,0 +1,32 @@
+{
+ "applied": "2026-10-26",
+ "applied_time": null,
+ "batch": "wren-systems-20261026",
+ "channel": "direct_to_hr",
+ "channel_basis": "stated",
+ "company": "Wren Systems",
+ "company_key": "wren-systems",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-11-03",
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Implementation Consultant",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-11-03",
+   "note": "Asked for availability",
+   "t": "reply"
+  }
+ ],
+ "track": "project_product",
+ "updated": "2026-11-03"
+}

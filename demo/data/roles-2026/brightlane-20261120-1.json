@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-20",
+ "applied_time": null,
+ "batch": "brightlane-20261120",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Brightlane",
+ "company_key": "brightlane",
+ "company_type": "big_tech",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Program Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-11-20"
+}

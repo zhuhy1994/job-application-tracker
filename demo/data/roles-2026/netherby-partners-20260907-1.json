@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-07",
+ "applied_time": null,
+ "batch": "netherby-partners-20260907",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Netherby Partners",
+ "company_key": "netherby-partners",
+ "company_type": "consulting",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-09-07"
+}

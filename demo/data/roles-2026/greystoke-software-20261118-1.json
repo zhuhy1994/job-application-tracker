@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-18",
+ "applied_time": null,
+ "batch": "greystoke-software-20261118",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Greystoke Software",
+ "company_key": "greystoke-software",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Operations Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-11-18"
+}

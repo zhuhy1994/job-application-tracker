@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-30",
+ "applied_time": null,
+ "batch": "cinderhill-partners-20261030",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Cinderhill Partners",
+ "company_key": "cinderhill-partners",
+ "company_type": "consulting",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Project Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-10-30"
+}

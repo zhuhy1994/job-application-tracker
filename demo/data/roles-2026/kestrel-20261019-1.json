@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-19",
+ "applied_time": null,
+ "batch": "kestrel-20261019",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Kestrel",
+ "company_key": "kestrel",
+ "company_type": "big_tech",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Ads Sales Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-19"
+}

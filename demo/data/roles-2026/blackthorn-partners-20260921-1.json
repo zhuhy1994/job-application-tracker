@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-21",
+ "applied_time": null,
+ "batch": "blackthorn-partners-20260921",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Blackthorn Partners",
+ "company_key": "blackthorn-partners",
+ "company_type": "consulting",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-09-21"
+}

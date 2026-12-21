@@ -1,0 +1,63 @@
+{
+ "aliases": {
+  "brightlane-labs": "brightlane"
+ },
+ "assistant": "AI assistant",
+ "caveats": [
+  "All data in this folder is fictional and exists to demonstrate the tracker."
+ ],
+ "data_repo": "example/job-data",
+ "focus_company": {
+  "key": "brightlane",
+  "label": "Brightlane"
+ },
+ "gmail_label": "Job applications",
+ "owner": "Alex Demo",
+ "priority_groups": [
+  {
+   "group": "1",
+   "tracks": [
+    "sales",
+    "project_product"
+   ]
+  },
+  {
+   "group": "2",
+   "title": "analyst|operations|ops"
+  }
+ ],
+ "related": {
+  "brightlane": [
+   "northwind-pay"
+  ]
+ },
+ "target_groups": [
+  "1",
+  "2"
+ ],
+ "title_flags": [
+  {
+   "label": "Data in the title",
+   "pattern": "\\bdata\\b|analyt"
+  }
+ ],
+ "tracks": {
+  "development": "Development",
+  "mixed": "Mixed",
+  "operations": {
+   "description": "Operations and strategy roles",
+   "label": "Operations"
+  },
+  "project_product": {
+   "description": "Project, product and analyst roles",
+   "label": "Project / Product"
+  },
+  "sales": {
+   "description": "Account, partnerships and customer success roles",
+   "label": "Sales"
+  },
+  "traineeship": "Traineeship"
+ },
+ "utc_offset_hours": 0,
+ "window_start": "2026-06-01"
+}

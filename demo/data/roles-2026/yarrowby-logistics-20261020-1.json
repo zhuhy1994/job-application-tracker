@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-20",
+ "applied_time": null,
+ "batch": "yarrowby-logistics-20261020",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Yarrowby Logistics",
+ "company_key": "yarrowby-logistics",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Inside Sales Representative",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-20"
+}

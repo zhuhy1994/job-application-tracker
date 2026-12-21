@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-07",
+ "applied_time": null,
+ "batch": "glenmoor-systems-20260807",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Glenmoor Systems",
+ "company_key": "glenmoor-systems",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Operations Associate",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-08-07"
+}

@@ -1,0 +1,42 @@
+{
+ "applied": "2026-09-16",
+ "applied_time": null,
+ "batch": "blackthorn-health-20260916",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Blackthorn Health",
+ "company_key": "blackthorn-health",
+ "company_type": "other_mnc",
+ "first_reply": "2026-09-22",
+ "note": "",
+ "outcome_date": "2026-10-17",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Implementation Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-09-22",
+   "note": "Recruiter call",
+   "t": "reply"
+  },
+  {
+   "d": "2026-10-02",
+   "note": "First interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-10-17",
+   "note": "Not moving forward",
+   "t": "rejected"
+  }
+ ],
+ "track": "project_product",
+ "updated": "2026-10-17"
+}

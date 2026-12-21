@@ -1,0 +1,32 @@
+{
+ "applied": "2026-07-20",
+ "applied_time": null,
+ "batch": "fernway-20260720",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Fernway",
+ "company_key": "fernway",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "Role closed before review",
+ "outcome_date": "2026-09-01",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Product Operations Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "closed",
+ "steps": [
+  {
+   "d": "2026-09-01",
+   "note": "Requisition cancelled",
+   "t": "closed"
+  }
+ ],
+ "track": "project_product",
+ "updated": "2026-09-01"
+}

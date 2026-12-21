@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-05",
+ "applied_time": null,
+ "batch": "lindqvist-systems-20261005",
+ "channel": "recruiter",
+ "channel_basis": "stated",
+ "company": "Lindqvist Systems",
+ "company_key": "lindqvist-systems",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Strategy and Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-10-05"
+}

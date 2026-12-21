@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-22",
+ "applied_time": null,
+ "batch": "eastmere-foods-20260922",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Eastmere Foods",
+ "company_key": "eastmere-foods",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Development Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-09-22"
+}

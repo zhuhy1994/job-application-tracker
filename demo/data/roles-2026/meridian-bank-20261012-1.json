@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-12",
+ "applied_time": null,
+ "batch": "meridian-bank-20261012",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Meridian Bank",
+ "company_key": "meridian-bank",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Graduate Associate Programme",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "traineeship",
+ "updated": "2026-10-12"
+}

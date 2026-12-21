@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-23",
+ "applied_time": null,
+ "batch": "sablewood-foods-20261123",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Sablewood Foods",
+ "company_key": "sablewood-foods",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-11-23"
+}

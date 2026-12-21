@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-03",
+ "applied_time": null,
+ "batch": "rosemoor-analytics-20260903",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Rosemoor Analytics",
+ "company_key": "rosemoor-analytics",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-09-13",
+ "note": "",
+ "outcome_date": "2026-09-13",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Account Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-09-03"
+}

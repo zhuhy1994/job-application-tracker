@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-17",
+ "applied_time": null,
+ "batch": "ashcombe-software-20260917",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Ashcombe Software",
+ "company_key": "ashcombe-software",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-09-17"
+}

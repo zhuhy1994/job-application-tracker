@@ -1,0 +1,37 @@
+{
+ "applied": "2026-09-01",
+ "applied_time": null,
+ "batch": "eastmere-analytics-20260901",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Eastmere Analytics",
+ "company_key": "eastmere-analytics",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-09-06",
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Supply Chain Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-09-06",
+   "note": "Asked for availability",
+   "t": "reply"
+  },
+  {
+   "d": "2026-09-22",
+   "note": "First interview",
+   "t": "interview"
+  }
+ ],
+ "track": "operations",
+ "updated": "2026-09-22"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-10",
+ "applied_time": null,
+ "batch": "elmstead-software-20260710",
+ "channel": "recruiter",
+ "channel_basis": "stated",
+ "company": "Elmstead Software",
+ "company_key": "elmstead-software",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-07-10"
+}

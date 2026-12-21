@@ -1,0 +1,32 @@
+{
+ "applied": "2026-06-22",
+ "applied_time": null,
+ "batch": "kitewell-20260622",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Kitewell",
+ "company_key": "kitewell",
+ "company_type": "local_company",
+ "first_reply": "2026-07-10",
+ "note": "",
+ "outcome_date": "2026-07-10",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Operations Associate",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-07-10",
+   "note": "Position filled",
+   "t": "rejected"
+  }
+ ],
+ "track": "operations",
+ "updated": "2026-07-10"
+}

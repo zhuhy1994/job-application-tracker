@@ -1,0 +1,32 @@
+{
+ "applied": "2026-08-03",
+ "applied_time": null,
+ "batch": "civic-digital-office-20260803",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Civic Digital Office",
+ "company_key": "civic-digital-office",
+ "company_type": "government",
+ "first_reply": "2026-10-02",
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Digital Services Officer",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-10-02",
+   "note": "First interview",
+   "t": "interview"
+  }
+ ],
+ "track": "project_product",
+ "updated": "2026-10-02"
+}

@@ -1,0 +1,32 @@
+{
+ "applied": "2026-06-08",
+ "applied_time": null,
+ "batch": "brightlane-20260608",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Brightlane",
+ "company_key": "brightlane",
+ "company_type": "big_tech",
+ "first_reply": "2026-06-30",
+ "note": "",
+ "outcome_date": "2026-06-30",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-06-30",
+   "note": "Not moving forward",
+   "t": "rejected"
+  }
+ ],
+ "track": "sales",
+ "updated": "2026-06-30"
+}

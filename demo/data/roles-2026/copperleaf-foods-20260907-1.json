@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-07",
+ "applied_time": null,
+ "batch": "copperleaf-foods-20260907",
+ "channel": "recruiter",
+ "channel_basis": "stated",
+ "company": "Copperleaf Foods",
+ "company_key": "copperleaf-foods",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Project Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-09-07"
+}

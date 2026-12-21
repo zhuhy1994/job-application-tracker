@@ -1,0 +1,42 @@
+{
+ "applied": "2026-08-17",
+ "applied_time": null,
+ "batch": "heronsgate-digital-20260817",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Heronsgate Digital",
+ "company_key": "heronsgate-digital",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-08-27",
+ "note": "",
+ "outcome_date": "2026-09-22",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Associate Product Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-08-27",
+   "note": "Recruiter call",
+   "t": "reply"
+  },
+  {
+   "d": "2026-09-06",
+   "note": "First interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-09-22",
+   "note": "Not moving forward",
+   "t": "rejected"
+  }
+ ],
+ "track": "project_product",
+ "updated": "2026-09-22"
+}

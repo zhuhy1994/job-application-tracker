@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-20",
+ "applied_time": null,
+ "batch": "kingsmead-logistics-20261120",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Kingsmead Logistics",
+ "company_key": "kingsmead-logistics",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-11-20"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-28",
+ "applied_time": null,
+ "batch": "thornbury-health-20260728",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Thornbury Health",
+ "company_key": "thornbury-health",
+ "company_type": "other_mnc",
+ "first_reply": "2026-08-06",
+ "note": "",
+ "outcome_date": "2026-08-06",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Project Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-07-28"
+}

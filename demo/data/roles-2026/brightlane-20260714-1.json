@@ -1,0 +1,37 @@
+{
+ "applied": "2026-07-14",
+ "applied_time": null,
+ "batch": "brightlane-20260714",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Brightlane",
+ "company_key": "brightlane",
+ "company_type": "big_tech",
+ "first_reply": "2026-07-28",
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Account Manager, SMB",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-07-28",
+   "note": "Recruiter screen booked",
+   "t": "reply"
+  },
+  {
+   "d": "2026-08-05",
+   "note": "Hiring manager interview",
+   "t": "interview"
+  }
+ ],
+ "track": "sales",
+ "updated": "2026-08-05"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-16",
+ "applied_time": null,
+ "batch": "copperleaf-logistics-20260716",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Copperleaf Logistics",
+ "company_key": "copperleaf-logistics",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Inside Sales Representative",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-07-16"
+}

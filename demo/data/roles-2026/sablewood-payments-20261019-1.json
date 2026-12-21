@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-19",
+ "applied_time": null,
+ "batch": "sablewood-payments-20261019",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Sablewood Payments",
+ "company_key": "sablewood-payments",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-11-04",
+ "note": "",
+ "outcome_date": "2026-11-04",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Inside Sales Representative",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-19"
+}

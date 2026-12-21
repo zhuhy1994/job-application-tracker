@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-03",
+ "applied_time": null,
+ "batch": "kingsmead-retail-20260803",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Kingsmead Retail",
+ "company_key": "kingsmead-retail",
+ "company_type": "local_company",
+ "first_reply": "2026-08-17",
+ "note": "",
+ "outcome_date": "2026-08-17",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Revenue Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-08-03"
+}

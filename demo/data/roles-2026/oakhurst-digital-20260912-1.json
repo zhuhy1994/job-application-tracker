@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-12",
+ "applied_time": null,
+ "batch": "oakhurst-digital-20260912",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Oakhurst Digital",
+ "company_key": "oakhurst-digital",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-09-24",
+ "note": "",
+ "outcome_date": "2026-09-24",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Inside Sales Representative",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-09-12"
+}

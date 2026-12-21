@@ -1,0 +1,32 @@
+{
+ "applied": "2026-09-21",
+ "applied_time": null,
+ "batch": "orbitly-20260921",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Orbitly",
+ "company_key": "orbitly",
+ "company_type": "big_tech",
+ "first_reply": "2026-10-06",
+ "note": "",
+ "outcome_date": "2026-10-06",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Trust and Safety Operations Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-10-06",
+   "note": "Not shortlisted",
+   "t": "rejected"
+  }
+ ],
+ "track": "operations",
+ "updated": "2026-10-06"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-06-30",
+ "applied_time": null,
+ "batch": "inchbrook-partners-20260630",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Inchbrook Partners",
+ "company_key": "inchbrook-partners",
+ "company_type": "consulting",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Revenue Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-06-30"
+}

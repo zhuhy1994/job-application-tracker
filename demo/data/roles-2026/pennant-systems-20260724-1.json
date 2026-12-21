@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-24",
+ "applied_time": null,
+ "batch": "pennant-systems-20260724",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Pennant Systems",
+ "company_key": "pennant-systems",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Product Operations Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-07-24"
+}

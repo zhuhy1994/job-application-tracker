@@ -1,0 +1,28 @@
+{
+  "chats": [
+    {
+      "seen": "2026-11-28T09:30:00.000000Z",
+      "title": "Role research, late November",
+      "url": "inbox/2026-11-28-research.json"
+    }
+  ],
+  "company": "Brightlane",
+  "company_key": "brightlane",
+  "cv_notes": [],
+  "decision": "apply",
+  "decision_date": "2026-11-28",
+  "distinct_from": [],
+  "first_seen": "2026-11-28",
+  "last_seen": "2026-11-28",
+  "note": "Fits the partnerships background; applied the same week.",
+  "pay": [],
+  "role": "Program Manager",
+  "role_id": "brightlane-20261120-1",
+  "role_known": true,
+  "schema": 1,
+  "source": "posting",
+  "stage": "applied",
+  "tier": "1",
+  "track": "project_product",
+  "updated": "2026-12-01"
+}

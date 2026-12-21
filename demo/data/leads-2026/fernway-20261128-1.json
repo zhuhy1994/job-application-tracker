@@ -1,0 +1,37 @@
+{
+  "chats": [
+    {
+      "seen": "2026-11-28T09:30:00.000000Z",
+      "title": "Role research, late November",
+      "url": "inbox/2026-11-28-research.json"
+    }
+  ],
+  "client": "named",
+  "company": "Fernway",
+  "company_key": "fernway",
+  "cv_notes": [],
+  "decision": null,
+  "distinct_from": [],
+  "first_seen": "2026-11-28",
+  "last_seen": "2026-11-28",
+  "open_questions": [
+    "Is the team regional or local?"
+  ],
+  "pay": [
+    {
+      "basis": "recruiter",
+      "text": "Recruiter quoted 6,500 to 7,500 a month",
+      "verified": true
+    }
+  ],
+  "role": "Partnerships Lead",
+  "role_id": null,
+  "role_known": true,
+  "schema": 1,
+  "source": "recruiter",
+  "stage": "talking",
+  "tier": "2",
+  "track": "sales",
+  "updated": "2026-12-01",
+  "via": "Northstar Talent (agency)"
+}

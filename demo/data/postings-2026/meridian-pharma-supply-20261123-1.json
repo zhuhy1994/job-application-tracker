@@ -1,0 +1,49 @@
+{
+  "company": "Meridian Pharma Supply",
+  "company_key": "meridian-pharma-supply",
+  "company_type": "other_mnc",
+  "decision": "skip",
+  "decision_date": "2026-12-01",
+  "decision_reason": "Reposted for three months",
+  "duplicate_verdict": "new",
+  "industry": "Healthcare supply",
+  "level_hint": "mid",
+  "link": "https://jobs.example.com/meridian/5521",
+  "posted": "2026-08-12",
+  "posted_basis": "stated",
+  "priority_group": "1",
+  "repost": "yes",
+  "req_id": null,
+  "role": "Sales Operations and Projects Coordinator",
+  "round": "2026-11-23-1-reco",
+  "salary_max": null,
+  "salary_min": null,
+  "salary_period": null,
+  "salary_source": null,
+  "schema": 1,
+  "scheme": "none",
+  "seen_date": "2026-11-23",
+  "site": "job board",
+  "source": "demo round",
+  "source_type": "aggregator",
+  "staleness": {
+    "checked": "2026-12-01",
+    "evidence": [],
+    "level": "potential",
+    "method": "v1",
+    "reasons": [
+      "posted 111 days ago",
+      "reposted"
+    ],
+    "score": 4,
+    "signals": [
+      "age2",
+      "repost"
+    ]
+  },
+  "tier": "3",
+  "track": "project_product",
+  "tracker_id": null,
+  "updated": "2026-12-01",
+  "years_required": 3
+}

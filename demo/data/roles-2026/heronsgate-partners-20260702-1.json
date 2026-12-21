@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-02",
+ "applied_time": null,
+ "batch": "heronsgate-partners-20260702",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Heronsgate Partners",
+ "company_key": "heronsgate-partners",
+ "company_type": "consulting",
+ "first_reply": "2026-07-31",
+ "note": "",
+ "outcome_date": "2026-07-31",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Development Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-07-02"
+}

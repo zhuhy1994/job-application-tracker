@@ -1,0 +1,7 @@
+{
+  "name": "job-tracker",
+  "displayName": "Job Application Tracker",
+  "version": "30.0.0",
+  "description": "The job application dashboard in a side panel and a full page: status tiles, weekly activity, monthly outcomes, every application, the postings log and the key. Postings log statuses save straight to the data repository.",
+  "suggestedPrompts": ["Open my job tracker"]
+}

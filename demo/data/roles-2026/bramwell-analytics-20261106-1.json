@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-06",
+ "applied_time": null,
+ "batch": "bramwell-analytics-20261106",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Bramwell Analytics",
+ "company_key": "bramwell-analytics",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Operations Associate",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-11-06"
+}

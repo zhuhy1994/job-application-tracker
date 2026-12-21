@@ -1,0 +1,42 @@
+{
+ "applied": "2026-07-30",
+ "applied_time": null,
+ "batch": "pennant-digital-20260730",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Pennant Digital",
+ "company_key": "pennant-digital",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-08-06",
+ "note": "",
+ "outcome_date": "2026-09-08",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Account Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-08-06",
+   "note": "Recruiter call",
+   "t": "reply"
+  },
+  {
+   "d": "2026-08-16",
+   "note": "First interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-09-08",
+   "note": "Not moving forward",
+   "t": "rejected"
+  }
+ ],
+ "track": "sales",
+ "updated": "2026-09-08"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-12-01",
+ "applied_time": null,
+ "batch": "blackthorn-software-20261201",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Blackthorn Software",
+ "company_key": "blackthorn-software",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": true,
+ "referral_kind": "link",
+ "role": "Operations Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-12-01"
+}

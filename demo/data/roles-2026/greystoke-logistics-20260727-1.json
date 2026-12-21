@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-27",
+ "applied_time": null,
+ "batch": "greystoke-logistics-20260727",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Greystoke Logistics",
+ "company_key": "greystoke-logistics",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Development Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-07-27"
+}

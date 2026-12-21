@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-03",
+ "applied_time": null,
+ "batch": "hartwell-health-20260803",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Hartwell Health",
+ "company_key": "hartwell-health",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "PMO Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-08-03"
+}

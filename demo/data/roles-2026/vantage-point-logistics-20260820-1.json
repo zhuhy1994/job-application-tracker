@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-20",
+ "applied_time": null,
+ "batch": "vantage-point-logistics-20260820",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Vantage Point Logistics",
+ "company_key": "vantage-point-logistics",
+ "company_type": "local_company",
+ "first_reply": "2026-08-29",
+ "note": "",
+ "outcome_date": "2026-08-29",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Account Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-08-20"
+}

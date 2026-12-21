@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-06",
+ "applied_time": null,
+ "batch": "elmstead-systems-20261106",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Elmstead Systems",
+ "company_key": "elmstead-systems",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-11-06"
+}

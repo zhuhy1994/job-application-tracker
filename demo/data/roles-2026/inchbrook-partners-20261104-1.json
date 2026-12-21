@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-04",
+ "applied_time": null,
+ "batch": "inchbrook-partners-20261104",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Inchbrook Partners",
+ "company_key": "inchbrook-partners",
+ "company_type": "consulting",
+ "first_reply": "2026-11-29",
+ "note": "",
+ "outcome_date": "2026-11-29",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Graduate Trainee, Commercial",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "traineeship",
+ "updated": "2026-11-04"
+}

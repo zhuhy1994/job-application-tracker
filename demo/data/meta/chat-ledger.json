@@ -1,0 +1,15 @@
+{
+  "chats": {
+    "2026-11-28-research.json": {
+      "kind": "lead",
+      "leads": [
+        "brightlane-20261128-1",
+        "fernway-20261128-1",
+        "saltmarsh-games-20261128-1"
+      ],
+      "title": "Role research, late November",
+      "updated_at": "2026-11-28T09:30:00.000000Z"
+    }
+  },
+  "last_pull": "2026-11-30T10:00:00.000000Z"
+}

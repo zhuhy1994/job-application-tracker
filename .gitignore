@@ -1,0 +1,26 @@
+# Real job-search data never enters this repository. It lives in a separate, private data repository that is
+# cloned into data/ (see docs/antigravity-setup.md). These rules are a second line of defence.
+data/
+inbox/
+# The one exception: the fictional demo data set, rebuilt by demo/generate.py.
+!/demo/data/
+.tracker/
+*.local.json
+seen.txt
+watch.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+node_modules/
+.pytest_cache/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

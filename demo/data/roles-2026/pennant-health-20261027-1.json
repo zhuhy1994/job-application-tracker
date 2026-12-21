@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-27",
+ "applied_time": null,
+ "batch": "pennant-health-20261027",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Pennant Health",
+ "company_key": "pennant-health",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Key Account Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-27"
+}

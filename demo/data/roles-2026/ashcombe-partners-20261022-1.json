@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-22",
+ "applied_time": null,
+ "batch": "ashcombe-partners-20261022",
+ "channel": "email",
+ "channel_basis": "stated",
+ "company": "Ashcombe Partners",
+ "company_key": "ashcombe-partners",
+ "company_type": "consulting",
+ "first_reply": "2026-11-07",
+ "note": "",
+ "outcome_date": "2026-11-07",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Inside Sales Representative",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-22"
+}

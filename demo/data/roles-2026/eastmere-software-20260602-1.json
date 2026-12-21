@@ -1,0 +1,26 @@
+{
+ "applied": "2026-06-02",
+ "applied_time": null,
+ "batch": "eastmere-software-20260602",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Eastmere Software",
+ "company_key": "eastmere-software",
+ "company_type": "tech_mnc",
+ "first_reply": "2026-06-21",
+ "note": "",
+ "outcome_date": "2026-06-21",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "PMO Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-06-02"
+}

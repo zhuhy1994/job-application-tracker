@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-13",
+ "applied_time": null,
+ "batch": "alderpoint-systems-20261113",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Alderpoint Systems",
+ "company_key": "alderpoint-systems",
+ "company_type": "tech_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Implementation Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-11-13"
+}

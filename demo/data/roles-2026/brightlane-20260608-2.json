@@ -1,0 +1,26 @@
+{
+ "applied": "2026-06-08",
+ "applied_time": null,
+ "batch": "brightlane-20260608",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Brightlane",
+ "company_key": "brightlane",
+ "company_type": "big_tech",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Merchant Operations Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-06-08"
+}

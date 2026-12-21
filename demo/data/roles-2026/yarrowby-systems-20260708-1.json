@@ -1,0 +1,26 @@
+{
+ "applied": "2026-07-08",
+ "applied_time": null,
+ "batch": "yarrowby-systems-20260708",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Yarrowby Systems",
+ "company_key": "yarrowby-systems",
+ "company_type": "tech_mnc",
+ "first_reply": "2026-07-26",
+ "note": "",
+ "outcome_date": "2026-07-26",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-07-08"
+}

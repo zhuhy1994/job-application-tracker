@@ -1,0 +1,26 @@
+{
+ "applied": "2026-06-20",
+ "applied_time": null,
+ "batch": "bramwell-systems-20260620",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Bramwell Systems",
+ "company_key": "bramwell-systems",
+ "company_type": "tech_mnc",
+ "first_reply": "2026-06-28",
+ "note": "",
+ "outcome_date": "2026-06-28",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Inside Sales Representative",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-06-20"
+}

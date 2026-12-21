@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-07",
+ "applied_time": null,
+ "batch": "foxglove-partners-20260807",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Foxglove Partners",
+ "company_key": "foxglove-partners",
+ "company_type": "consulting",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Customer Success Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-08-07"
+}

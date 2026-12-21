@@ -1,0 +1,49 @@
+{
+  "company": "Harbourline Logistics",
+  "company_key": "harbourline-logistics",
+  "company_type": "local_company",
+  "decision": "skip",
+  "decision_date": "2026-12-01",
+  "decision_reason": "Already applied in July",
+  "duplicate_verdict": "skip",
+  "industry": "Logistics",
+  "level_hint": "junior",
+  "link": "https://jobs.example.com/harbourline/77",
+  "posted": "2026-08-01",
+  "posted_basis": "stated",
+  "priority_group": "2",
+  "repost": "yes",
+  "req_id": null,
+  "role": "Operations Executive",
+  "round": "2026-11-30-1-search",
+  "salary_max": 3800,
+  "salary_min": 3200,
+  "salary_period": "month",
+  "salary_source": "posting",
+  "schema": 1,
+  "scheme": "none",
+  "seen_date": "2026-11-30",
+  "site": "job board",
+  "source": "demo round",
+  "source_type": "aggregator",
+  "staleness": {
+    "checked": "2026-12-01",
+    "evidence": [],
+    "level": "potential",
+    "method": "v1",
+    "reasons": [
+      "posted 122 days ago",
+      "reposted"
+    ],
+    "score": 4,
+    "signals": [
+      "age2",
+      "repost"
+    ]
+  },
+  "tier": "3",
+  "track": "operations",
+  "tracker_id": null,
+  "updated": "2026-12-01",
+  "years_required": 1
+}

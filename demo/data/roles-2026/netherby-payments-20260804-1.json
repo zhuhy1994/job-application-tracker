@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-04",
+ "applied_time": null,
+ "batch": "netherby-payments-20260804",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Netherby Payments",
+ "company_key": "netherby-payments",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-08-21",
+ "note": "",
+ "outcome_date": "2026-08-21",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "PMO Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-08-04"
+}

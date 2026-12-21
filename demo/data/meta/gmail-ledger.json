@@ -1,0 +1,1247 @@
+{
+ "last_full_sweep": "2026-12-01",
+ "last_sweep": "2026-12-01",
+ "threads": {
+  "demo0001": {
+   "d": "2026-06-08",
+   "in_label": true,
+   "map": [
+    "brightlane-20260608"
+   ],
+   "n": 2
+  },
+  "demo0002": {
+   "d": "2026-06-08",
+   "in_label": true,
+   "map": [
+    "brightlane-20260608"
+   ],
+   "n": 1
+  },
+  "demo0003": {
+   "d": "2026-07-14",
+   "in_label": true,
+   "map": [
+    "brightlane-20260714"
+   ],
+   "n": 3
+  },
+  "demo0004": {
+   "d": "2026-11-20",
+   "in_label": true,
+   "map": [
+    "brightlane-20261120"
+   ],
+   "n": 1
+  },
+  "demo0005": {
+   "d": "2026-06-15",
+   "in_label": true,
+   "map": [
+    "orchard-analytics-20260615"
+   ],
+   "n": 1
+  },
+  "demo0006": {
+   "d": "2026-06-22",
+   "in_label": true,
+   "map": [
+    "kitewell-20260622"
+   ],
+   "n": 2
+  },
+  "demo0007": {
+   "d": "2026-07-02",
+   "in_label": true,
+   "map": [
+    "harbourline-logistics-20260702"
+   ],
+   "n": 1
+  },
+  "demo0008": {
+   "d": "2026-07-09",
+   "in_label": true,
+   "map": [
+    "tessera-cloud-20260709"
+   ],
+   "n": 4
+  },
+  "demo0009": {
+   "d": "2026-11-25",
+   "in_label": true,
+   "map": [
+    "tessera-cloud-20261125"
+   ],
+   "n": 1
+  },
+  "demo0010": {
+   "d": "2026-07-20",
+   "in_label": true,
+   "map": [
+    "fernway-20260720"
+   ],
+   "n": 2
+  },
+  "demo0011": {
+   "d": "2026-08-03",
+   "in_label": true,
+   "map": [
+    "civic-digital-office-20260803"
+   ],
+   "n": 2
+  },
+  "demo0012": {
+   "d": "2026-08-10",
+   "in_label": true,
+   "map": [
+    "northwind-pay-20260810"
+   ],
+   "n": 1
+  },
+  "demo0013": {
+   "d": "2026-08-17",
+   "in_label": true,
+   "map": [
+    "lumen-co-20260817"
+   ],
+   "n": 3
+  },
+  "demo0014": {
+   "d": "2026-08-24",
+   "in_label": true,
+   "map": [
+    "pinecrest-retail-20260824"
+   ],
+   "n": 1
+  },
+  "demo0015": {
+   "d": "2026-09-07",
+   "in_label": true,
+   "map": [
+    "quayside-health-20260907"
+   ],
+   "n": 1
+  },
+  "demo0016": {
+   "d": "2026-09-14",
+   "in_label": true,
+   "map": [
+    "saltmarsh-games-20260914"
+   ],
+   "n": 1
+  },
+  "demo0017": {
+   "d": "2026-09-21",
+   "in_label": true,
+   "map": [
+    "orbitly-20260921"
+   ],
+   "n": 2
+  },
+  "demo0018": {
+   "d": "2026-10-05",
+   "in_label": true,
+   "map": [
+    "orbitly-20261005"
+   ],
+   "n": 1
+  },
+  "demo0019": {
+   "d": "2026-10-12",
+   "in_label": true,
+   "map": [
+    "meridian-bank-20261012"
+   ],
+   "n": 1
+  },
+  "demo0020": {
+   "d": "2026-10-19",
+   "in_label": true,
+   "map": [
+    "kestrel-20261019"
+   ],
+   "n": 1
+  },
+  "demo0021": {
+   "d": "2026-10-26",
+   "in_label": true,
+   "map": [
+    "wren-systems-20261026"
+   ],
+   "n": 2
+  },
+  "demo0022": {
+   "d": "2026-11-02",
+   "in_label": true,
+   "map": [
+    "payvane-20261102"
+   ],
+   "n": 1
+  },
+  "demo0023": {
+   "d": "2026-11-09",
+   "in_label": true,
+   "map": [
+    "harbor-distribution-20261109"
+   ],
+   "n": 1
+  },
+  "demo0024": {
+   "d": "2026-11-16",
+   "in_label": true,
+   "map": [
+    "rydo-20261116"
+   ],
+   "n": 1
+  },
+  "demo0025": {
+   "d": "2026-11-23",
+   "in_label": true,
+   "map": [
+    "glasshouse-studio-20261123"
+   ],
+   "n": 1
+  },
+  "demo0026": {
+   "d": "2026-06-04",
+   "in_label": true,
+   "map": [
+    "dovecote-partners-20260604"
+   ],
+   "n": 1
+  },
+  "demo0027": {
+   "d": "2026-06-02",
+   "in_label": true,
+   "map": [
+    "eastmere-software-20260602"
+   ],
+   "n": 1
+  },
+  "demo0028": {
+   "d": "2026-06-08",
+   "in_label": true,
+   "map": [
+    "lindqvist-systems-20260608"
+   ],
+   "n": 1
+  },
+  "demo0029": {
+   "d": "2026-06-15",
+   "in_label": true,
+   "map": [
+    "quarry-lane-foods-20260615"
+   ],
+   "n": 1
+  },
+  "demo0030": {
+   "d": "2026-06-20",
+   "in_label": true,
+   "map": [
+    "bramwell-systems-20260620"
+   ],
+   "n": 1
+  },
+  "demo0031": {
+   "d": "2026-06-17",
+   "in_label": true,
+   "map": [
+    "yarrowby-health-20260617"
+   ],
+   "n": 1
+  },
+  "demo0032": {
+   "d": "2026-06-27",
+   "in_label": true,
+   "map": [
+    "eastmere-systems-20260627"
+   ],
+   "n": 1
+  },
+  "demo0033": {
+   "d": "2026-06-25",
+   "in_label": true,
+   "map": [
+    "pennant-foods-20260625"
+   ],
+   "n": 1
+  },
+  "demo0034": {
+   "d": "2026-07-02",
+   "in_label": true,
+   "map": [
+    "heronsgate-partners-20260702"
+   ],
+   "n": 1
+  },
+  "demo0035": {
+   "d": "2026-06-30",
+   "in_label": true,
+   "map": [
+    "inchbrook-partners-20260630"
+   ],
+   "n": 1
+  },
+  "demo0036": {
+   "d": "2026-06-29",
+   "in_label": true,
+   "map": [
+    "driftwood-foods-20260629"
+   ],
+   "n": 1
+  },
+  "demo0037": {
+   "d": "2026-07-04",
+   "in_label": true,
+   "map": [
+    "elmstead-foods-20260704"
+   ],
+   "n": 1
+  },
+  "demo0038": {
+   "d": "2026-07-08",
+   "in_label": true,
+   "map": [
+    "quarry-lane-payments-20260708"
+   ],
+   "n": 1
+  },
+  "demo0039": {
+   "d": "2026-07-10",
+   "in_label": true,
+   "map": [
+    "elmstead-software-20260710"
+   ],
+   "n": 1
+  },
+  "demo0040": {
+   "d": "2026-07-06",
+   "in_label": true,
+   "map": [
+    "underhill-health-20260706"
+   ],
+   "n": 1
+  },
+  "demo0041": {
+   "d": "2026-07-08",
+   "in_label": true,
+   "map": [
+    "yarrowby-systems-20260708"
+   ],
+   "n": 1
+  },
+  "demo0042": {
+   "d": "2026-07-11",
+   "in_label": true,
+   "map": [
+    "hartwell-health-20260711"
+   ],
+   "n": 1
+  },
+  "demo0043": {
+   "d": "2026-07-13",
+   "in_label": true,
+   "map": [
+    "fallowfield-partners-20260713"
+   ],
+   "n": 1
+  },
+  "demo0044": {
+   "d": "2026-07-16",
+   "in_label": true,
+   "map": [
+    "copperleaf-logistics-20260716"
+   ],
+   "n": 1
+  },
+  "demo0045": {
+   "d": "2026-07-15",
+   "in_label": true,
+   "map": [
+    "sablewood-digital-20260715"
+   ],
+   "n": 1
+  },
+  "demo0046": {
+   "d": "2026-07-15",
+   "in_label": true,
+   "map": [
+    "elmstead-logistics-20260715"
+   ],
+   "n": 1
+  },
+  "demo0047": {
+   "d": "2026-07-17",
+   "in_label": true,
+   "map": [
+    "wexcombe-foods-20260717"
+   ],
+   "n": 1
+  },
+  "demo0048": {
+   "d": "2026-07-13",
+   "in_label": true,
+   "map": [
+    "bramwell-partners-20260713"
+   ],
+   "n": 4
+  },
+  "demo0049": {
+   "d": "2026-07-14",
+   "in_label": true,
+   "map": [
+    "netherby-digital-20260714"
+   ],
+   "n": 3
+  },
+  "demo0050": {
+   "d": "2026-07-24",
+   "in_label": true,
+   "map": [
+    "pennant-systems-20260724"
+   ],
+   "n": 1
+  },
+  "demo0051": {
+   "d": "2026-07-23",
+   "in_label": true,
+   "map": [
+    "vantage-point-retail-20260723"
+   ],
+   "n": 1
+  },
+  "demo0052": {
+   "d": "2026-07-23",
+   "in_label": true,
+   "map": [
+    "inchbrook-partners-20260723"
+   ],
+   "n": 1
+  },
+  "demo0053": {
+   "d": "2026-07-22",
+   "in_label": true,
+   "map": [
+    "bramwell-retail-20260722"
+   ],
+   "n": 1
+  },
+  "demo0054": {
+   "d": "2026-07-22",
+   "in_label": true,
+   "map": [
+    "underhill-partners-20260722"
+   ],
+   "n": 1
+  },
+  "demo0055": {
+   "d": "2026-08-01",
+   "in_label": true,
+   "map": [
+    "rosemoor-partners-20260801"
+   ],
+   "n": 1
+  },
+  "demo0056": {
+   "d": "2026-07-30",
+   "in_label": true,
+   "map": [
+    "pennant-digital-20260730"
+   ],
+   "n": 4
+  },
+  "demo0057": {
+   "d": "2026-07-30",
+   "in_label": true,
+   "map": [
+    "blackthorn-analytics-20260730"
+   ],
+   "n": 1
+  },
+  "demo0058": {
+   "d": "2026-07-27",
+   "in_label": true,
+   "map": [
+    "greystoke-logistics-20260727"
+   ],
+   "n": 1
+  },
+  "demo0059": {
+   "d": "2026-07-28",
+   "in_label": true,
+   "map": [
+    "blackthorn-payments-20260728"
+   ],
+   "n": 1
+  },
+  "demo0060": {
+   "d": "2026-07-28",
+   "in_label": true,
+   "map": [
+    "juniper-row-payments-20260728"
+   ],
+   "n": 1
+  },
+  "demo0061": {
+   "d": "2026-07-28",
+   "in_label": true,
+   "map": [
+    "thornbury-health-20260728"
+   ],
+   "n": 1
+  },
+  "demo0062": {
+   "d": "2026-08-07",
+   "in_label": true,
+   "map": [
+    "glenmoor-systems-20260807"
+   ],
+   "n": 1
+  },
+  "demo0063": {
+   "d": "2026-08-05",
+   "in_label": true,
+   "map": [
+    "inchbrook-partners-20260805"
+   ],
+   "n": 1
+  },
+  "demo0064": {
+   "d": "2026-08-06",
+   "in_label": true,
+   "map": [
+    "underhill-software-20260806"
+   ],
+   "n": 1
+  },
+  "demo0065": {
+   "d": "2026-08-03",
+   "in_label": true,
+   "map": [
+    "kingsmead-retail-20260803"
+   ],
+   "n": 1
+  },
+  "demo0066": {
+   "d": "2026-08-07",
+   "in_label": true,
+   "map": [
+    "foxglove-partners-20260807"
+   ],
+   "n": 1
+  },
+  "demo0067": {
+   "d": "2026-08-04",
+   "in_label": true,
+   "map": [
+    "netherby-payments-20260804"
+   ],
+   "n": 1
+  },
+  "demo0068": {
+   "d": "2026-08-04",
+   "in_label": true,
+   "map": [
+    "underhill-digital-20260804"
+   ],
+   "n": 1
+  },
+  "demo0069": {
+   "d": "2026-08-03",
+   "in_label": true,
+   "map": [
+    "hartwell-health-20260803"
+   ],
+   "n": 1
+  },
+  "demo0070": {
+   "d": "2026-08-11",
+   "in_label": true,
+   "map": [
+    "hartwell-health-20260811"
+   ],
+   "n": 1
+  },
+  "demo0071": {
+   "d": "2026-08-20",
+   "in_label": true,
+   "map": [
+    "marlowe-retail-20260820"
+   ],
+   "n": 1
+  },
+  "demo0072": {
+   "d": "2026-08-17",
+   "in_label": true,
+   "map": [
+    "inchbrook-partners-20260817"
+   ],
+   "n": 1
+  },
+  "demo0073": {
+   "d": "2026-08-20",
+   "in_label": true,
+   "map": [
+    "vantage-point-logistics-20260820"
+   ],
+   "n": 1
+  },
+  "demo0074": {
+   "d": "2026-08-17",
+   "in_label": true,
+   "map": [
+    "heronsgate-digital-20260817"
+   ],
+   "n": 4
+  },
+  "demo0075": {
+   "d": "2026-08-25",
+   "in_label": true,
+   "map": [
+    "greystoke-foods-20260825"
+   ],
+   "n": 1
+  },
+  "demo0076": {
+   "d": "2026-08-29",
+   "in_label": true,
+   "map": [
+    "oakhurst-foods-20260829"
+   ],
+   "n": 1
+  },
+  "demo0077": {
+   "d": "2026-08-26",
+   "in_label": true,
+   "map": [
+    "marlowe-retail-20260826"
+   ],
+   "n": 4
+  },
+  "demo0078": {
+   "d": "2026-08-26",
+   "in_label": true,
+   "map": [
+    "yarrowby-retail-20260826"
+   ],
+   "n": 1
+  },
+  "demo0079": {
+   "d": "2026-08-25",
+   "in_label": true,
+   "map": [
+    "cinderhill-software-20260825"
+   ],
+   "n": 1
+  },
+  "demo0080": {
+   "d": "2026-08-27",
+   "in_label": true,
+   "map": [
+    "quarry-lane-analytics-20260827"
+   ],
+   "n": 1
+  },
+  "demo0081": {
+   "d": "2026-09-03",
+   "in_label": true,
+   "map": [
+    "fallowfield-systems-20260903"
+   ],
+   "n": 3
+  },
+  "demo0082": {
+   "d": "2026-09-01",
+   "in_label": true,
+   "map": [
+    "eastmere-analytics-20260901"
+   ],
+   "n": 3
+  },
+  "demo0083": {
+   "d": "2026-09-03",
+   "in_label": true,
+   "map": [
+    "glenmoor-health-20260903"
+   ],
+   "n": 1
+  },
+  "demo0084": {
+   "d": "2026-09-03",
+   "in_label": true,
+   "map": [
+    "rosemoor-analytics-20260903"
+   ],
+   "n": 1
+  },
+  "demo0085": {
+   "d": "2026-08-31",
+   "in_label": true,
+   "map": [
+    "cinderhill-digital-20260831"
+   ],
+   "n": 1
+  },
+  "demo0086": {
+   "d": "2026-09-04",
+   "in_label": true,
+   "map": [
+    "hartwell-health-20260904"
+   ],
+   "n": 1
+  },
+  "demo0087": {
+   "d": "2026-09-08",
+   "in_label": true,
+   "map": [
+    "juniper-row-payments-20260908"
+   ],
+   "n": 1
+  },
+  "demo0088": {
+   "d": "2026-09-10",
+   "in_label": true,
+   "map": [
+    "sablewood-analytics-20260910"
+   ],
+   "n": 1
+  },
+  "demo0089": {
+   "d": "2026-09-12",
+   "in_label": true,
+   "map": [
+    "oakhurst-digital-20260912"
+   ],
+   "n": 1
+  },
+  "demo0090": {
+   "d": "2026-09-10",
+   "in_label": true,
+   "map": [
+    "cinderhill-systems-20260910"
+   ],
+   "n": 1
+  },
+  "demo0091": {
+   "d": "2026-09-09",
+   "in_label": true,
+   "map": [
+    "greystoke-health-20260909"
+   ],
+   "n": 1
+  },
+  "demo0092": {
+   "d": "2026-09-07",
+   "in_label": true,
+   "map": [
+    "copperleaf-foods-20260907"
+   ],
+   "n": 1
+  },
+  "demo0093": {
+   "d": "2026-09-07",
+   "in_label": true,
+   "map": [
+    "netherby-partners-20260907"
+   ],
+   "n": 1
+  },
+  "demo0094": {
+   "d": "2026-09-19",
+   "in_label": true,
+   "map": [
+    "elmstead-analytics-20260919"
+   ],
+   "n": 1
+  },
+  "demo0095": {
+   "d": "2026-09-17",
+   "in_label": true,
+   "map": [
+    "driftwood-logistics-20260917"
+   ],
+   "n": 1
+  },
+  "demo0096": {
+   "d": "2026-09-18",
+   "in_label": true,
+   "map": [
+    "foxglove-foods-20260918"
+   ],
+   "n": 1
+  },
+  "demo0097": {
+   "d": "2026-09-16",
+   "in_label": true,
+   "map": [
+    "lindqvist-systems-20260916"
+   ],
+   "n": 4
+  },
+  "demo0098": {
+   "d": "2026-09-16",
+   "in_label": true,
+   "map": [
+    "blackthorn-health-20260916"
+   ],
+   "n": 4
+  },
+  "demo0099": {
+   "d": "2026-09-16",
+   "in_label": true,
+   "map": [
+    "rosemoor-digital-20260916"
+   ],
+   "n": 1
+  },
+  "demo0100": {
+   "d": "2026-09-17",
+   "in_label": true,
+   "map": [
+    "ashcombe-software-20260917"
+   ],
+   "n": 1
+  },
+  "demo0101": {
+   "d": "2026-09-19",
+   "in_label": true,
+   "map": [
+    "greystoke-analytics-20260919"
+   ],
+   "n": 1
+  },
+  "demo0102": {
+   "d": "2026-09-24",
+   "in_label": true,
+   "map": [
+    "greystoke-partners-20260924"
+   ],
+   "n": 1
+  },
+  "demo0103": {
+   "d": "2026-09-21",
+   "in_label": true,
+   "map": [
+    "blackthorn-partners-20260921"
+   ],
+   "n": 1
+  },
+  "demo0104": {
+   "d": "2026-09-22",
+   "in_label": true,
+   "map": [
+    "eastmere-foods-20260922"
+   ],
+   "n": 1
+  },
+  "demo0105": {
+   "d": "2026-09-21",
+   "in_label": true,
+   "map": [
+    "elmstead-payments-20260921"
+   ],
+   "n": 1
+  },
+  "demo0106": {
+   "d": "2026-09-21",
+   "in_label": true,
+   "map": [
+    "fallowfield-health-20260921"
+   ],
+   "n": 1
+  },
+  "demo0107": {
+   "d": "2026-09-26",
+   "in_label": true,
+   "map": [
+    "dovecote-analytics-20260926"
+   ],
+   "n": 1
+  },
+  "demo0108": {
+   "d": "2026-09-30",
+   "in_label": true,
+   "map": [
+    "alderpoint-foods-20260930"
+   ],
+   "n": 1
+  },
+  "demo0109": {
+   "d": "2026-09-28",
+   "in_label": true,
+   "map": [
+    "glenmoor-analytics-20260928"
+   ],
+   "n": 1
+  },
+  "demo0110": {
+   "d": "2026-09-28",
+   "in_label": true,
+   "map": [
+    "fallowfield-analytics-20260928"
+   ],
+   "n": 1
+  },
+  "demo0111": {
+   "d": "2026-09-30",
+   "in_label": true,
+   "map": [
+    "hartwell-health-20260930"
+   ],
+   "n": 1
+  },
+  "demo0112": {
+   "d": "2026-10-08",
+   "in_label": true,
+   "map": [
+    "kingsmead-systems-20261008"
+   ],
+   "n": 1
+  },
+  "demo0113": {
+   "d": "2026-10-09",
+   "in_label": true,
+   "map": [
+    "lindqvist-systems-20261009"
+   ],
+   "n": 1
+  },
+  "demo0114": {
+   "d": "2026-10-05",
+   "in_label": true,
+   "map": [
+    "lindqvist-systems-20261005"
+   ],
+   "n": 1
+  },
+  "demo0115": {
+   "d": "2026-10-08",
+   "in_label": true,
+   "map": [
+    "thornbury-logistics-20261008"
+   ],
+   "n": 1
+  },
+  "demo0116": {
+   "d": "2026-10-05",
+   "in_label": true,
+   "map": [
+    "glenmoor-payments-20261005"
+   ],
+   "n": 1
+  },
+  "demo0117": {
+   "d": "2026-10-12",
+   "in_label": true,
+   "map": [
+    "rosemoor-health-20261012"
+   ],
+   "n": 1
+  },
+  "demo0118": {
+   "d": "2026-10-12",
+   "in_label": true,
+   "map": [
+    "pennant-logistics-20261012"
+   ],
+   "n": 1
+  },
+  "demo0119": {
+   "d": "2026-10-13",
+   "in_label": true,
+   "map": [
+    "cinderhill-health-20261013"
+   ],
+   "n": 1
+  },
+  "demo0120": {
+   "d": "2026-10-15",
+   "in_label": true,
+   "map": [
+    "ashcombe-logistics-20261015"
+   ],
+   "n": 1
+  },
+  "demo0121": {
+   "d": "2026-10-15",
+   "in_label": true,
+   "map": [
+    "juniper-row-payments-20261015"
+   ],
+   "n": 1
+  },
+  "demo0122": {
+   "d": "2026-10-17",
+   "in_label": true,
+   "map": [
+    "wexcombe-systems-20261017"
+   ],
+   "n": 1
+  },
+  "demo0123": {
+   "d": "2026-10-12",
+   "in_label": true,
+   "map": [
+    "vantage-point-digital-20261012"
+   ],
+   "n": 1
+  },
+  "demo0124": {
+   "d": "2026-10-22",
+   "in_label": true,
+   "map": [
+    "ashcombe-partners-20261022"
+   ],
+   "n": 1
+  },
+  "demo0125": {
+   "d": "2026-10-20",
+   "in_label": true,
+   "map": [
+    "yarrowby-logistics-20261020"
+   ],
+   "n": 1
+  },
+  "demo0126": {
+   "d": "2026-10-19",
+   "in_label": true,
+   "map": [
+    "vantage-point-systems-20261019"
+   ],
+   "n": 1
+  },
+  "demo0127": {
+   "d": "2026-10-19",
+   "in_label": true,
+   "map": [
+    "sablewood-payments-20261019"
+   ],
+   "n": 1
+  },
+  "demo0128": {
+   "d": "2026-10-26",
+   "in_label": true,
+   "map": [
+    "dovecote-foods-20261026"
+   ],
+   "n": 1
+  },
+  "demo0129": {
+   "d": "2026-10-27",
+   "in_label": true,
+   "map": [
+    "pennant-health-20261027"
+   ],
+   "n": 1
+  },
+  "demo0130": {
+   "d": "2026-10-27",
+   "in_label": true,
+   "map": [
+    "eastmere-retail-20261027"
+   ],
+   "n": 1
+  },
+  "demo0131": {
+   "d": "2026-10-26",
+   "in_label": true,
+   "map": [
+    "yarrowby-payments-20261026"
+   ],
+   "n": 1
+  },
+  "demo0132": {
+   "d": "2026-10-31",
+   "in_label": true,
+   "map": [
+    "underhill-retail-20261031"
+   ],
+   "n": 1
+  },
+  "demo0133": {
+   "d": "2026-10-30",
+   "in_label": true,
+   "map": [
+    "cinderhill-partners-20261030"
+   ],
+   "n": 1
+  },
+  "demo0134": {
+   "d": "2026-11-03",
+   "in_label": true,
+   "map": [
+    "copperleaf-health-20261103"
+   ],
+   "n": 1
+  },
+  "demo0135": {
+   "d": "2026-11-02",
+   "in_label": true,
+   "map": [
+    "bramwell-digital-20261102"
+   ],
+   "n": 1
+  },
+  "demo0136": {
+   "d": "2026-11-04",
+   "in_label": true,
+   "map": [
+    "inchbrook-partners-20261104"
+   ],
+   "n": 1
+  },
+  "demo0137": {
+   "d": "2026-11-06",
+   "in_label": true,
+   "map": [
+    "elmstead-systems-20261106"
+   ],
+   "n": 1
+  },
+  "demo0138": {
+   "d": "2026-11-06",
+   "in_label": true,
+   "map": [
+    "bramwell-analytics-20261106"
+   ],
+   "n": 1
+  },
+  "demo0139": {
+   "d": "2026-11-10",
+   "in_label": true,
+   "map": [
+    "thornbury-retail-20261110"
+   ],
+   "n": 1
+  },
+  "demo0140": {
+   "d": "2026-11-09",
+   "in_label": true,
+   "map": [
+    "rosemoor-payments-20261109"
+   ],
+   "n": 1
+  },
+  "demo0141": {
+   "d": "2026-11-10",
+   "in_label": true,
+   "map": [
+    "foxglove-retail-20261110"
+   ],
+   "n": 1
+  },
+  "demo0142": {
+   "d": "2026-11-09",
+   "in_label": true,
+   "map": [
+    "thornbury-foods-20261109"
+   ],
+   "n": 1
+  },
+  "demo0143": {
+   "d": "2026-11-13",
+   "in_label": true,
+   "map": [
+    "thornbury-partners-20261113"
+   ],
+   "n": 1
+  },
+  "demo0144": {
+   "d": "2026-11-12",
+   "in_label": true,
+   "map": [
+    "netherby-software-20261112"
+   ],
+   "n": 1
+  },
+  "demo0145": {
+   "d": "2026-11-13",
+   "in_label": true,
+   "map": [
+    "alderpoint-systems-20261113"
+   ],
+   "n": 1
+  },
+  "demo0146": {
+   "d": "2026-11-13",
+   "in_label": true,
+   "map": [
+    "glenmoor-foods-20261113"
+   ],
+   "n": 1
+  },
+  "demo0147": {
+   "d": "2026-11-18",
+   "in_label": true,
+   "map": [
+    "juniper-row-payments-20261118"
+   ],
+   "n": 1
+  },
+  "demo0148": {
+   "d": "2026-11-21",
+   "in_label": true,
+   "map": [
+    "vantage-point-health-20261121"
+   ],
+   "n": 1
+  },
+  "demo0149": {
+   "d": "2026-11-18",
+   "in_label": true,
+   "map": [
+    "greystoke-software-20261118"
+   ],
+   "n": 1
+  },
+  "demo0150": {
+   "d": "2026-11-21",
+   "in_label": true,
+   "map": [
+    "underhill-payments-20261121"
+   ],
+   "n": 1
+  },
+  "demo0151": {
+   "d": "2026-11-20",
+   "in_label": true,
+   "map": [
+    "kingsmead-logistics-20261120"
+   ],
+   "n": 1
+  },
+  "demo0152": {
+   "d": "2026-11-27",
+   "in_label": true,
+   "map": [
+    "wexcombe-partners-20261127"
+   ],
+   "n": 1
+  },
+  "demo0153": {
+   "d": "2026-11-23",
+   "in_label": true,
+   "map": [
+    "sablewood-foods-20261123"
+   ],
+   "n": 1
+  },
+  "demo0154": {
+   "d": "2026-11-23",
+   "in_label": true,
+   "map": [
+    "netherby-analytics-20261123"
+   ],
+   "n": 1
+  },
+  "demo0155": {
+   "d": "2026-12-01",
+   "in_label": true,
+   "map": [
+    "blackthorn-software-20261201"
+   ],
+   "n": 1
+  }
+ },
+ "window_start": "2026-06-01"
+}

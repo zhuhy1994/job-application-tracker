@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-31",
+ "applied_time": null,
+ "batch": "underhill-retail-20261031",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Underhill Retail",
+ "company_key": "underhill-retail",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-31"
+}

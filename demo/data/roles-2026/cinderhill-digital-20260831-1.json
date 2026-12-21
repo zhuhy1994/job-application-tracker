@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-31",
+ "applied_time": null,
+ "batch": "cinderhill-digital-20260831",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Cinderhill Digital",
+ "company_key": "cinderhill-digital",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Key Account Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-08-31"
+}

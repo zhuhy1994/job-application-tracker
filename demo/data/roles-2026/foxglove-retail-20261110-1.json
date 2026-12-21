@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-10",
+ "applied_time": null,
+ "batch": "foxglove-retail-20261110",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Foxglove Retail",
+ "company_key": "foxglove-retail",
+ "company_type": "local_company",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": true,
+ "referral_kind": "link",
+ "role": "Operations Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-11-10"
+}

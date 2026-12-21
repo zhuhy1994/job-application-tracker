@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-09",
+ "applied_time": null,
+ "batch": "thornbury-foods-20261109",
+ "channel": "email",
+ "channel_basis": "stated",
+ "company": "Thornbury Foods",
+ "company_key": "thornbury-foods",
+ "company_type": "other_mnc",
+ "first_reply": "2026-11-22",
+ "note": "",
+ "outcome_date": "2026-11-22",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Business Development Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-11-09"
+}

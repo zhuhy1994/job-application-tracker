@@ -1,0 +1,26 @@
+{
+ "applied": "2026-06-27",
+ "applied_time": null,
+ "batch": "eastmere-systems-20260627",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Eastmere Systems",
+ "company_key": "eastmere-systems",
+ "company_type": "tech_mnc",
+ "first_reply": "2026-07-05",
+ "note": "",
+ "outcome_date": "2026-07-05",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Key Account Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-06-27"
+}

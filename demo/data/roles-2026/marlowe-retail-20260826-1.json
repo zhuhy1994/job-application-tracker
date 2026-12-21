@@ -1,0 +1,42 @@
+{
+ "applied": "2026-08-26",
+ "applied_time": null,
+ "batch": "marlowe-retail-20260826",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Marlowe Retail",
+ "company_key": "marlowe-retail",
+ "company_type": "local_company",
+ "first_reply": "2026-08-31",
+ "note": "",
+ "outcome_date": "2026-09-26",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Key Account Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-08-31",
+   "note": "Recruiter call",
+   "t": "reply"
+  },
+  {
+   "d": "2026-09-10",
+   "note": "First interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-09-26",
+   "note": "Not moving forward",
+   "t": "rejected"
+  }
+ ],
+ "track": "sales",
+ "updated": "2026-09-26"
+}

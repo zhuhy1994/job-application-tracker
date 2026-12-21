@@ -1,0 +1,32 @@
+{
+  "purpose": "Outdated-check runs: the tag each posting had on each run date, so later outcomes can score the check.",
+  "runs": [
+    {
+      "counts": {
+        "likely": 1,
+        "none": 11,
+        "potential": 2
+      },
+      "d": "2026-12-01",
+      "evidence": 0,
+      "method": "v1",
+      "mode": "light",
+      "tags": {
+        "ashgrove-energy-advisory-20261123-1": null,
+        "brookvale-media-20261123-1": null,
+        "corvane-motion-20261123-1": null,
+        "glasshouse-studio-20261123-1": null,
+        "harbourline-logistics-20261130-1": "potential",
+        "hollin-learning-20261130-1": null,
+        "larkfield-foods-20261123-1": null,
+        "lumenhall-data-20261130-1": null,
+        "meridian-pharma-supply-20261123-1": "potential",
+        "quayside-health-20261130-1": null,
+        "quillon-health-partners-20261130-1": null,
+        "stratacore-software-20261130-1": "likely",
+        "tessera-cloud-20261123-1": null,
+        "tessera-cloud-20261130-1": null
+      }
+    }
+  ]
+}

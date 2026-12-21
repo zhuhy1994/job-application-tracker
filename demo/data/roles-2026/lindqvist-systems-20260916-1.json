@@ -1,0 +1,42 @@
+{
+ "applied": "2026-09-16",
+ "applied_time": null,
+ "batch": "lindqvist-systems-20260916",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Lindqvist Systems",
+ "company_key": "lindqvist-systems",
+ "company_type": "tech_mnc",
+ "first_reply": "2026-09-26",
+ "note": "",
+ "outcome_date": "2026-10-18",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Key Account Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-09-26",
+   "note": "Recruiter call",
+   "t": "reply"
+  },
+  {
+   "d": "2026-10-01",
+   "note": "First interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-10-18",
+   "note": "Not moving forward",
+   "t": "rejected"
+  }
+ ],
+ "track": "sales",
+ "updated": "2026-10-18"
+}

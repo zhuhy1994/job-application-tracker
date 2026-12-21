@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-26",
+ "applied_time": null,
+ "batch": "dovecote-foods-20261026",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Dovecote Foods",
+ "company_key": "dovecote-foods",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "PMO Analyst",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-10-26"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-08-04",
+ "applied_time": null,
+ "batch": "underhill-digital-20260804",
+ "channel": "recruiter",
+ "channel_basis": "stated",
+ "company": "Underhill Digital",
+ "company_key": "underhill-digital",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Project Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-08-04"
+}

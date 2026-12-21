@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-05",
+ "applied_time": null,
+ "batch": "orbitly-20261005",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Orbitly",
+ "company_key": "orbitly",
+ "company_type": "big_tech",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": true,
+ "referral_kind": "link",
+ "role": "Account Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-05"
+}

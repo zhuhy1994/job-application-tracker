@@ -1,0 +1,26 @@
+{
+ "applied": "2026-10-12",
+ "applied_time": null,
+ "batch": "vantage-point-digital-20261012",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Vantage Point Digital",
+ "company_key": "vantage-point-digital",
+ "company_type": "startup_scaleup",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-10-12"
+}

@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-26",
+ "applied_time": null,
+ "batch": "dovecote-analytics-20260926",
+ "channel": "email",
+ "channel_basis": "stated",
+ "company": "Dovecote Analytics",
+ "company_key": "dovecote-analytics",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-10-21",
+ "note": "",
+ "outcome_date": "2026-10-21",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Supply Chain Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "operations",
+ "updated": "2026-09-26"
+}

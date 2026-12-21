@@ -1,0 +1,37 @@
+{
+ "applied": "2026-07-14",
+ "applied_time": null,
+ "batch": "netherby-digital-20260714",
+ "channel": "linkedin",
+ "channel_basis": "stated",
+ "company": "Netherby Digital",
+ "company_key": "netherby-digital",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-07-25",
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Customer Operations Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-07-25",
+   "note": "Asked for availability",
+   "t": "reply"
+  },
+  {
+   "d": "2026-08-03",
+   "note": "First interview",
+   "t": "interview"
+  }
+ ],
+ "track": "operations",
+ "updated": "2026-08-03"
+}

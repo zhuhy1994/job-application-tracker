@@ -1,0 +1,26 @@
+{
+  "by_stage": {
+    "active": 7,
+    "closed": 1,
+    "no_reply": 112,
+    "rejected": 35
+  },
+  "conv_days": 30,
+  "fresh_days": 14,
+  "ghost_days": 45,
+  "ghost_days_referral": 30,
+  "log": [
+    {
+      "change": "update",
+      "date": "2026-12-01",
+      "total": 155
+    },
+    {
+      "change": "demo data generated",
+      "date": "2026-12-01",
+      "total": 155
+    }
+  ],
+  "synced": "2026-12-01",
+  "total": 155
+}

@@ -1,0 +1,42 @@
+{
+ "applied": "2026-07-13",
+ "applied_time": null,
+ "batch": "bramwell-partners-20260713",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Bramwell Partners",
+ "company_key": "bramwell-partners",
+ "company_type": "consulting",
+ "first_reply": "2026-07-23",
+ "note": "",
+ "outcome_date": "2026-08-10",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Project Coordinator",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-07-23",
+   "note": "Recruiter call",
+   "t": "reply"
+  },
+  {
+   "d": "2026-07-28",
+   "note": "First interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-08-10",
+   "note": "Not moving forward",
+   "t": "rejected"
+  }
+ ],
+ "track": "project_product",
+ "updated": "2026-08-10"
+}

@@ -1,0 +1,42 @@
+{
+ "applied": "2026-07-09",
+ "applied_time": null,
+ "batch": "tessera-cloud-20260709",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Tessera Cloud",
+ "company_key": "tessera-cloud",
+ "company_type": "tech_mnc",
+ "first_reply": "2026-07-15",
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": true,
+ "referral_kind": "employee",
+ "role": "Sales Development Representative",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-07-15",
+   "note": "Recruiter call",
+   "t": "reply"
+  },
+  {
+   "d": "2026-07-29",
+   "note": "Panel interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-11-24",
+   "note": "Waiting on final round dates",
+   "t": "followup"
+  }
+ ],
+ "track": "sales",
+ "updated": "2026-11-24"
+}

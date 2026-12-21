@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-13",
+ "applied_time": null,
+ "batch": "glenmoor-foods-20261113",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Glenmoor Foods",
+ "company_key": "glenmoor-foods",
+ "company_type": "other_mnc",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": true,
+ "referral_kind": "link",
+ "role": "Key Account Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-11-13"
+}

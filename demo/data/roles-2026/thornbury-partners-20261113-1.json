@@ -1,0 +1,26 @@
+{
+ "applied": "2026-11-13",
+ "applied_time": null,
+ "batch": "thornbury-partners-20261113",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Thornbury Partners",
+ "company_key": "thornbury-partners",
+ "company_type": "consulting",
+ "first_reply": null,
+ "note": "",
+ "outcome_date": null,
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Key Account Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "no_reply",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-11-13"
+}

@@ -1,0 +1,37 @@
+{
+ "applied": "2026-08-17",
+ "applied_time": null,
+ "batch": "lumen-co-20260817",
+ "channel": "recruiter",
+ "channel_basis": "stated",
+ "company": "Lumen & Co",
+ "company_key": "lumen-co",
+ "company_type": "consulting",
+ "first_reply": "2026-08-25",
+ "note": "",
+ "outcome_date": "2026-09-12",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Client Partner",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [
+  {
+   "d": "2026-08-25",
+   "note": "Case interview",
+   "t": "interview"
+  },
+  {
+   "d": "2026-09-12",
+   "note": "Rejected after case round",
+   "t": "rejected"
+  }
+ ],
+ "track": "sales",
+ "updated": "2026-09-12"
+}

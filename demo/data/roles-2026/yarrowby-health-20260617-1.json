@@ -1,0 +1,26 @@
+{
+ "applied": "2026-06-17",
+ "applied_time": null,
+ "batch": "yarrowby-health-20260617",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Yarrowby Health",
+ "company_key": "yarrowby-health",
+ "company_type": "other_mnc",
+ "first_reply": "2026-06-24",
+ "note": "",
+ "outcome_date": "2026-06-24",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Product Operations Specialist",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "project_product",
+ "updated": "2026-06-17"
+}

@@ -1,0 +1,28 @@
+{
+  "chats": [
+    {
+      "seen": "2026-11-28T09:30:00.000000Z",
+      "title": "Role research, late November",
+      "url": "inbox/2026-11-28-research.json"
+    }
+  ],
+  "company": "Saltmarsh Games",
+  "company_key": "saltmarsh-games",
+  "cv_notes": [],
+  "decision": "hold",
+  "decision_date": "2026-11-28",
+  "distinct_from": [],
+  "first_seen": "2026-11-28",
+  "last_seen": "2026-11-28",
+  "note": "Waiting to hear on the earlier Saltmarsh application first.",
+  "pay": [],
+  "role": "Community Partnerships Manager",
+  "role_id": null,
+  "role_known": true,
+  "schema": 1,
+  "source": "posting",
+  "stage": "open",
+  "tier": "3",
+  "track": "sales",
+  "updated": "2026-12-01"
+}

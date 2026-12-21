@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-09",
+ "applied_time": null,
+ "batch": "greystoke-health-20260909",
+ "channel": "company_site",
+ "channel_basis": "inferred",
+ "company": "Greystoke Health",
+ "company_key": "greystoke-health",
+ "company_type": "other_mnc",
+ "first_reply": "2026-09-30",
+ "note": "",
+ "outcome_date": "2026-09-30",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Customer Success Manager",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-09-09"
+}

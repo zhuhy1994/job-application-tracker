@@ -1,0 +1,26 @@
+{
+ "applied": "2026-09-28",
+ "applied_time": null,
+ "batch": "fallowfield-analytics-20260928",
+ "channel": "email",
+ "channel_basis": "stated",
+ "company": "Fallowfield Analytics",
+ "company_key": "fallowfield-analytics",
+ "company_type": "startup_scaleup",
+ "first_reply": "2026-10-02",
+ "note": "",
+ "outcome_date": "2026-10-02",
+ "precision": {},
+ "referral": false,
+ "referral_kind": null,
+ "role": "Partnerships Executive",
+ "role_known": true,
+ "schema": 2,
+ "src": [
+  "gmail"
+ ],
+ "stage": "rejected",
+ "steps": [],
+ "track": "sales",
+ "updated": "2026-09-28"
+}
