@@ -1,7 +1,7 @@
 # Tracker brief (Alex Demo)
 
 <!-- gen:header -->
-**Last synced:** 2026-12-01 (UTC+0, status data) · **Views computed as of:** 2026-12-01 · **Built from:** data c5bca52e9436, 155 roles · tracker 30.0.0
+**Last synced:** 2026-12-01 (UTC+0, status data) · **Views computed as of:** 2026-12-01 · **Built from:** data 92d87624b6f5, 155 roles · tracker 30.0.0
 Day counts are as of 2026-12-01; add the days since then for today. Waiting rules (settings in `meta/sync`, may change): no reply = **New** for 14 days, **Going cold** day 14–45, **Unlikely** from day 45 (referral applications: Going cold day 14–30, Unlikely from day 30); any no-reply role is Unlikely at once when its posting has closed to applications (**posting closed without a reply**, e.g. a Jobstreet "expired" email); **Hiring closed** is different: the company said the role was paused or cancelled; after a reply, 30 days with no new step from the company also = Unlikely. "Unlikely from DATE" = the date that happens.
 Terms: **In talks** = in conversation (a reply or interview, clock running); **Alive** = no reply yet (New + Going cold). Counts are applications only: **leads** (roles researched but not applied to) are never counted. Duplicate rule (full version: `docs/manual.md`, "Duplicate check"): same company + same title by meaning (abbreviations expanded, level words like Jr./Senior ignored) = duplicate, don't apply; a flag "rejected ≤30d (clears DATE)" = wait until DATE before another role there.
 <!-- /gen:header -->
