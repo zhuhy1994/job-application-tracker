@@ -667,12 +667,14 @@ def posting(seen, rnd, company, key, ctype, industry, role, link, posted, track,
 # More rows, so the postings log looks like a real month: two rounds, the three sources (job-site recommendations,
 # the assistant's own search, its wider search), each decision, and postings old enough to be tagged outdated. The
 # titles follow the wording of real listings seen in December 2026; every company, link and figure is invented.
+# Links point to example.com, which hosts no jobs. The one LinkedIn link (Stratacore) shows LinkedIn's 180-day
+# limit on job ads; its path has no job number, so it cannot open a real listing.
 POSTINGS += [
     posting("2026-11-23", "2026-11-23-1-reco", "Larkfield Foods", "larkfield-foods", "other_mnc", "Food manufacturing",
-            "Customer Operations Excellence Analyst", "https://www.linkedin.com/jobs/view/4100000001/", "2026-11-17",
+            "Customer Operations Excellence Analyst", "https://jobs.example.com/larkfield/4410", "2026-11-17",
             "operations", "1", "2", "apply", "Data and process work, close to the operations track", years_required="2"),
     posting("2026-11-23", "2026-11-23-1-reco", "Brookvale Media", "brookvale-media", "local_company", "Out-of-home advertising",
-            "Operations Coordinator", "https://www.linkedin.com/jobs/view/4100000002/", "2026-11-20",
+            "Operations Coordinator", "https://jobs.example.com/brookvale/162", "2026-11-20",
             "operations", "2", "2", "hold", "Mostly scheduling; ask about scope", level_hint="junior"),
     posting("2026-11-23", "2026-11-23-1-reco", "Meridian Pharma Supply", "meridian-pharma-supply", "other_mnc", "Healthcare supply",
             "Sales Operations and Projects Coordinator", "https://jobs.example.com/meridian/5521", "2026-08-12",
@@ -688,7 +690,7 @@ POSTINGS += [
             "Client Success Manager, Partnerships", "https://careers.example.com/lumenhall/12", "2026-11-26",
             "sales", "1", "1", "apply", "Partner-facing, small team", years_required="1", level_hint="junior"),
     posting("2026-11-30", "2026-11-30-1-search", "Stratacore Software", "stratacore-software", "tech_mnc", "Finance software",
-            "Partner Success Manager", "https://www.linkedin.com/jobs/view/4100000007/", "2026-05-02",
+            "Partner Success Manager", "https://www.linkedin.com/jobs/view/demo-partner-success-manager/", "2026-05-02",
             "sales", "2", "1", "skip", "Listed since May"),
     posting("2026-11-30", "2026-11-30-1-wide", "Hollin Learning", "hollin-learning", "local_company", "Online education",
             "Operations Analytics Manager", "https://jobs.example.com/hollin/901", "2026-11-25",
@@ -697,7 +699,7 @@ POSTINGS += [
     # Two postings the owner went on to apply to: no decision in the round, and the next sync's `plan` links each
     # to its application (same company, same title, applied on or after the day it was seen).
     posting("2026-11-23", "2026-11-23-1-reco", "Glasshouse Studio", "glasshouse-studio", "local_company", "Design studio",
-            "Project Coordinator", "https://www.linkedin.com/jobs/view/4100000003/", "2026-11-19",
+            "Project Coordinator", "https://jobs.example.com/glasshouse/58", "2026-11-19",
             "project_product", "1", "1", "", "", years_required="2"),
     posting("2026-11-23", "2026-11-23-1-search", "Tessera Cloud", "tessera-cloud", "tech_mnc", "Cloud software",
             "Solutions Consultant", "https://careers.example.com/tessera/1037", "2026-11-12",
