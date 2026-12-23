@@ -10,7 +10,7 @@ notes say the same thing.
 |---|---|---|
 | green, blue, grey, red, violet | In talks, Alive, Unlikely, Rejected, Hiring closed | status only |
 | ultramarine | what you sent: your own effort | the Sent bars |
-| amber | act soon | the last days of a countdown |
+| amber | act soon | a countdown with 14 days or fewer left (Going cold), or 7 or fewer (In talks) |
 | accent blue | you can press this | buttons, links, selected filters |
 | slate ramp | how fast a reply came | the time-to-reply chart |
 

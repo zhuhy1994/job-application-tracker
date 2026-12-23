@@ -264,7 +264,7 @@ the view and an agent never write at the same time. Without a network the commit
 with the next push.
 
 **Safety.** The MCP server talks only to Antigravity over standard input and output. It serves one page and
-three tools: `open_tracker`, `tracker_data` (used by the page) and `set_posting_status`. `--readonly` turns off
+four tools: `open_tracker`, `check_tracker_view`, `tracker_data` (used by the page) and `set_posting_status`. `--readonly` turns off
 the one edit.
 
 ## Regional defaults

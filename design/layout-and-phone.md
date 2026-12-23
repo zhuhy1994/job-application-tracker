@@ -10,9 +10,11 @@ dark, with no sideways scrolling of the page. *v3, 5 Oct.*
 **L2 · Below 1100 px, table rows become small cards.** Company and status on top, then the role, then the dates,
 then the tags. A wide table squeezed onto a phone either scrolls sideways or wraps every cell. *v3.*
 
-**L3 · Short lists page at 8 rows, and every list uses the same number.** Measured on a phone: 8 rows fit one
-screen (about 750 px), 10 do not (about 1,030 px). Newly applied, Going cold, Leads and the postings log all page
-at 8, so the lists read as one family. *v22, 6 Nov.*
+**L3 · Short lists page at 8 rows, and every list uses the same number.** Newly applied, Going cold, Leads and the
+postings log all page at 8, so the lists read as one family and the pager never moves. The 8 was measured at v22,
+when 8 rows fit one phone screen (about 750 px) and 10 did not (about 1,030 px). Rows on a phone have grown taller
+since (132 px), so 8 rows now take about 1,056 px, more than one screen; the number is due to be measured again
+(L13). *v22, 6 Nov.*
 
 **L4 · Use pages, not "Show more".** "Show more" stacks rows onto a list that keeps growing; pages swap a block of
 fixed size, so the Previous and Next buttons never move (Nielsen Norman Group on alternatives to endless scrolling).

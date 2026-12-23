@@ -35,13 +35,18 @@ of that month's applications. *v6, 6 Oct.*
 across two months is counted once. Weeks are labelled by month and number ("Jul W4"). A week with nothing still gets
 its slot, and a "Now" marker shows the current week. *v1 to v4.*
 
-**N10 · Every bar with a height carries its number.** A reader should not have to hover to read a bar. *v30.*
+**N10 · A bar carries its number when the bar is wide enough to hold it.** A reader should not have to hover to read
+a bar. Numbers show on bars 8 px wide or more; on a phone at the "Fit" zoom the bars are narrower, so the numbers
+drop out and a tap on the week gives them. *v30.*
 
 **N11 · Compare with length and position, not area or colour.** People judge length and position more accurately
 than area or shade (Cleveland and McGill; Heer and Bostock), so comparisons stay as bars. *v23.*
 
-**N12 · Stack order keeps red and green apart.** In the weekly chart rejections sit at the bottom, closures in the
-middle and replies on top, so red and green never touch for a colour-blind reader. *v5 to v7.*
+**N12 · Stack order puts closures between red and green.** In the weekly chart rejections sit at the bottom,
+closures (violet) in the middle and replies on top. That keeps red and green apart only in weeks that had a closure;
+in most weeks there is none, so red and green touch, and the two are almost the same lightness (1.07:1), which a
+red-green colour-blind reader can hardly tell apart. Order alone is not enough. *v5 to v7; gap found in the v30
+design review.*
 
 **N13 · Zoom widens bars, never text.** Labels and numbers keep their size at any zoom. "Fit" shows the whole period,
 "+" makes bars wider and "−" narrower, and each button is disabled at its limit. An early version had these

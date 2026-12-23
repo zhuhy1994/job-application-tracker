@@ -7,7 +7,7 @@ tested before it shipped. Each rule below says where it came from, so it can be 
 
 ## The one-minute version
 
-1. **Phone first.** Every list pages at 8 rows, because 8 fits a phone screen and 10 does not. ([L3](layout-and-phone.md))
+1. **Phone first.** Every list pages at the same 8 rows, so the pager never moves. ([L3](layout-and-phone.md))
 2. **A number always shows its base.** "14 of 154", not "9%" on its own. ([N1](numbers-and-charts.md))
 3. **Status is worked out from dates, never typed in.** Nothing goes stale between syncs. ([N3](numbers-and-charts.md))
 4. **Each colour has one job.** Status colours mean status and nothing else; blue means "you can press this". ([C1](colour-and-type.md))
@@ -71,6 +71,11 @@ The agent skills that do the tracker's own work (Gmail sync, saving research, se
 ## Known gaps
 
 Things the rules point at that the page does not yet fully do:
+
+- In light mode the lightest grey, used for small captions, is just under 4.5:1 contrast ([A1](accessibility.md)).
+- In weeks with no closures, the red and green parts of a chart bar touch ([N12](numbers-and-charts.md)).
+- Phone rows have grown since 8 rows per page was measured, so a page of 8 is now taller than a phone screen
+  ([L3](layout-and-phone.md)).
 
 - On a narrow phone, a long company name is cut short beside the status menu in the postings log.
 - In a browser the page loads its typeface from Google Fonts; inside an AI tool's panel that link is removed and

@@ -24,7 +24,9 @@ name and when to use it, then the steps. This is the skill format that Claude Co
 | [`role-research`](../.agents/skills/role-research/SKILL.md) | a conversation about one role, recruiter or company ends | saves it as a lead with its facts and open questions, after a duplicate check |
 | [`search-round`](../.agents/skills/search-round/SKILL.md) | the owner asks to find jobs | reads job-alert emails, searches the boards, filters hard and logs every posting assessed |
 
-**How each tool loads them.** Antigravity loads skills from `.agents/skills/` by itself. Claude Code loads skills
+**How each tool loads them.** Antigravity loads skills from `.agents/skills/` by itself, and so do
+[OpenAI Codex](https://developers.openai.com/codex/skills) and
+[Gemini CLI](https://geminicli.com/docs/cli/skills/) (their own docs, read 23 Dec 2026). Claude Code loads skills
 from `.claude/skills/`, so `CLAUDE.md` tells it to open the matching file here before each kind of work. Any other
 tool: open the skill file before that work (`AGENTS.md` says so).
 

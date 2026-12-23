@@ -3,8 +3,10 @@
 Checked in every design round, in light and dark mode and at phone width, with an automated audit plus a look by
 eye. The targets follow WCAG 2.2 level AA unless a rule says more.
 
-**A1 · Text contrast is at least 4.5:1, in both modes.** The audit has caught real failures: amber text at 4.26:1
-(v5) and a countdown label at 3.77:1 (v14). Both were fixed before release. *Every round.*
+**A1 · Text contrast aims at 4.5:1 or more, in both modes.** The audit has caught real failures: amber text at
+4.26:1 (v5) and a countdown label at 3.77:1 (v14), both fixed before release. One gap remains: in light mode the
+lightest grey, used for 12 px captions such as the chart's dates, is 4.44:1 on white cards and 3.98:1 on the page
+background. Dark mode passes. *Every round; gap found in the v30 design review.*
 
 **A2 · Touch targets are 44 px on touch and narrow screens.** Buttons, pager controls, the tile details strip, the
 status drop-down and the Key cards. Elsewhere every target is at least 24 px, WCAG 2.2's minimum. The drop-down
