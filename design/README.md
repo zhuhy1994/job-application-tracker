@@ -7,8 +7,8 @@ tested before it shipped. Each rule on this page says where it came from, so it 
 
 ## The one-minute version
 
-1. **Phone first.** Every list pages at the same 8 rows, so the pager never moves. ([L3](#layout-and-the-phone))
-2. **A number always shows its base.** "14 of 154", not "9%" on its own. ([N1](#numbers-and-charts))
+1. **Phone first.** Every list pages at the same number of rows (5 on a phone, 8 on a wider screen), so a page fits one screen and the pager never moves. ([L3](#layout-and-the-phone))
+2. **A number always shows its base.** "16 of 154", not "10%" on its own. ([N1](#numbers-and-charts))
 3. **Status is worked out from dates, never typed in.** Nothing goes stale between syncs. ([N3](#numbers-and-charts))
 4. **Each colour has one job.** Status colours mean status and nothing else; blue means "you can press this". ([C1](#colour-and-type))
 5. **Feedback appears where the tap happened**, not 4,000 pixels further down the page. ([I3](#interaction))
@@ -18,18 +18,84 @@ tested before it shipped. Each rule on this page says where it came from, so it 
 9. **Strangers read the page before the wording ships**, and every reading is checked against the data. ([R6](#how-each-round-was-reviewed-and-tested))
 10. **Release notes open with the change a user would notice.** ([P1](#release-notes-the-readme-and-other-writing))
 
+## Three design stories
+
+How three of the rules came about: the problem, what people saw, the change, and the rule it became. Each picture is
+the page as it is today, on a phone, with the demo's made-up data.
+
+### The tap that seemed to do nothing
+
+<img src="../docs/screenshots/dashboard-case-tile-tap-mobile.png" width="300" align="right" alt="On a phone, the Unlikely tile is pressed, and right under the tiles a line says All applications shows only Unlikely (85), with View list and Show all buttons.">
+
+**The problem.** Each status tile at the top of the dashboard is also a filter: tap *Unlikely* and the list of all
+applications shows only those. On a computer the list is in view. On a phone it sits about 4,000 px further down the
+page, so after the tap nothing on the screen changed.
+
+**What people saw.** In the v24 review round, three reviewers with no part in building the page (a dashboard
+designer, a human-computer interaction researcher and an everyday phone user) each tapped a tile on a phone. All
+three thought the tap had done nothing.
+
+**The change.** A line now appears directly under the tiles, where the finger just was: "All applications shows only
+Unlikely (85)", with *View list ↓* to jump to the list and *Show all* to undo. Screen readers announce the same
+sentence, and the tile stays highlighted, so the filter shows in both places.
+
+**The rule it became.** [I3](#interaction): feedback appears where the tap happened. It now holds for the whole page:
+a result shows up next to the thing you touched.
+
+<br clear="right">
+
+### One red with three meanings
+
+<img src="../docs/screenshots/dashboard-case-colours-mobile.png" width="300" align="right" alt="The weekly activity chart on a phone: dark blue bars for applications sent, and beside them green for replies or interviews, red for rejections and violet for hiring closed.">
+
+**The problem.** In the early charts, one red stood for a reply, for a rejection and for every bar of the reply-speed
+chart. A red bar could be good news or bad news, so the chart said nothing at a glance.
+
+**What people saw.** With red on both good and bad news, the charts said nothing, which the v5 to v7 rounds fixed.
+A colour-blindness check in v4 had already found amber and red hard to tell apart.
+
+**The change.** Each colour got one job. Green, blue, grey, red and violet mean the five statuses and nothing else;
+dark blue (ultramarine) is what you sent; amber means act soon; accent blue means you can press this; a slate ramp
+shows how fast a reply came. Hiring closed moved from amber to violet. Everything else is neutral.
+
+**The rule it became.** [C1](#colour-and-type): each colour has one job, with [C2](#colour-and-type): check every
+pair for colour blindness. In v31 amber was tightened to mean 7 days or fewer left, in every list.
+
+<br clear="right">
+
+### The page split we undid
+
+<img src="../docs/screenshots/dashboard-case-pages-mobile.png" width="300" align="right" alt="The Going cold list on a phone, on its last page: four roles, then empty space, and the Previous and Next buttons in the same place as on the full pages, reading 16 to 19 of 19, end.">
+
+**The problem.** Lists page at a fixed number of rows. In v15, to make pages look even, a list of 13 was split into
+pages of 7 and 6.
+
+**What people saw.** In the v23 review round, readers saw the gap where row 8 should have been and took it for a
+missing item.
+
+**The change.** Pages are filled in order, and the last page holds what is left: 13 rows became 8 + 5. Every
+page keeps the same height, so the Previous and Next buttons never move. Since v31 a phone shows 5 rows a page, so
+19 roles read 5 + 5 + 5 + 4.
+
+**The rule it became.** [L6](#layout-and-the-phone): fill each page; do not balance them. It reverses an earlier
+choice, on evidence, which is how a rule here is meant to change.
+
+<br clear="right">
+
 ## Contents
 
 | Section | Rules | What it covers |
 |---|---|---|
-| [Layout and the phone](#layout-and-the-phone) | L1 to L14 | screen widths, paging, grouping, where controls sit |
+| [Three design stories](#three-design-stories) | I3, C1, L6 | how three rules came about, each with a phone picture |
+| [Layout and the phone](#layout-and-the-phone) | L1 to L15 | screen widths, paging, grouping, where controls sit |
 | [Words and labels](#words-and-labels) | W1 to W16 | status names, one vocabulary, sentences instead of codes, empty states |
-| [Numbers and charts](#numbers-and-charts) | N1 to N18 | bases, rates, the weekly chart, the monthly table, honest gaps |
+| [Numbers and charts](#numbers-and-charts) | N1 to N19 | bases, rates, the weekly chart, the monthly table, honest gaps |
 | [Colour and type](#colour-and-type) | C1 to C10 | colour roles, colour blindness, dark mode, shapes, the type scale |
 | [Interaction](#interaction) | I1 to I19 | hover and tap, filters, search, editing, saving, failure states |
 | [Accessibility](#accessibility) | A1 to A11 | contrast, touch targets, focus, screen readers, reduced motion |
 | [How each round was reviewed and tested](#how-each-round-was-reviewed-and-tested) | R1 to R15 | how each round was researched, tested and reviewed |
 | [Release notes, the README and other writing](#release-notes-the-readme-and-other-writing) | P1 to P9 | release notes, the build log, the README, code comments, privacy |
+| [Rule index](#rule-index) | all 114 | every rule ID on one line, with a link to its section |
 | [`agent-skills.md`](agent-skills.md) | | the skills, guides and tools in this repository that AI agents can use (a separate page) |
 
 Each rule is one line in bold, then why it exists, then where it came from (`v24` is release 24 in
@@ -50,8 +116,9 @@ Three things to keep in mind:
 - **Guidance changes.** Where a rule cites outside guidance, re-read the current version before relying on it.
 - **Each rule has a reason.** If the reason does not hold for you, the rule does not either.
 
-The agent skills that do the tracker's own work (Gmail sync, saving research, search rounds) are listed in
-[`agent-skills.md`](agent-skills.md). This folder is not a skill itself: there is no design-review skill yet.
+The [`design-review`](../.agents/skills/design-review/SKILL.md) skill turns these steps into a checklist an agent can
+follow. It and the skills that do the tracker's own work (Gmail sync, saving research, search rounds) are listed in
+[`agent-skills.md`](agent-skills.md).
 
 ## Layout and the phone
 
@@ -65,11 +132,11 @@ dark, with no sideways scrolling of the page. *v3, 5 Oct.*
 **L2 · Below 1100 px, table rows become small cards.** Company and status on top, then the role, then the dates,
 then the tags. A wide table squeezed onto a phone either scrolls sideways or wraps every cell. *v3.*
 
-**L3 · Short lists page at 8 rows, and every list uses the same number.** Newly applied, Going cold, Leads and the
-postings log all page at 8, so the lists read as one family and the pager never moves. The 8 was measured at v22,
-when 8 rows fit one phone screen (about 750 px) and 10 did not (about 1,030 px). Rows on a phone have grown taller
-since (132 px), so 8 rows now take about 1,056 px, more than one screen; the number is due to be measured again
-(L13). *v22, 6 Nov.*
+**L3 · Short lists page at 5 rows on a phone and 8 on a wider screen, and every list uses the same number.** Newly
+applied, Going cold, Leads and the postings log all page alike, so the lists read as one family and the pager never
+moves. The 8 was measured at v22, when 8 rows fit one phone screen (about 750 px) and 10 did not. Phone rows later
+grew to 132 px, so 8 rows took about 1,056 px, more than a 844 px screen; measured again at v31, a page of 5 and its
+pager take 716 px, so one page fits one screen again. Above 640 px the 8 stays. *v22, 6 Nov; v31.*
 
 **L4 · Use pages, not "Show more".** "Show more" stacks rows onto a list that keeps growing; pages swap a block of
 fixed size, so the Previous and Next buttons never move (Nielsen Norman Group on alternatives to endless scrolling).
@@ -109,6 +176,11 @@ screens to under 15. *v14 to v15; v23.*
 
 **L14 · A long open list is easy to leave.** Its controls stay pinned at the top while you scroll, and after a jump
 down the page a floating "Back" chip returns you to where you were, clear of the phone's home bar. *v7, 6 Oct; the Back chip came later.*
+
+**L15 · On a phone, the first screen shows the work, not only the totals.** Six tiles two across, each with its
+sentence, filled the whole first screen, so the In progress list started on screen two. Under 640 px the tiles are
+three across with their label and number only; each tile's sentence opens first in its Details panel and stays in
+its spoken label. The first In talks card now starts about 725 px down a 844 px screen. *v31.*
 
 ## Words and labels
 
@@ -177,7 +249,7 @@ finds nothing while a tile filter is on names the filter and offers "Search all 
 The page exists to answer questions honestly: who replied, what is going cold, what is working. These rules keep a
 number from saying more than it knows.
 
-**N1 · Every count shows its base.** "14 of 154 applications ever reached a conversation (9%)", not "9%" alone.
+**N1 · Every count shows its base.** "16 of 154 applications ever reached a conversation (10%)", not "10%" alone.
 People reason more accurately with plain counts than with percentages on their own (Gigerenzer on risk
 communication), and two of three outside readers worked out the percentage wrong when only counts were given, so
 both are shown. *v23, 7 Nov.*
@@ -243,6 +315,12 @@ that silently disagrees with the tile above it. *v7.*
 **N18 · Unknown stays unknown.** A missing job title shows as unknown and is never guessed. A fact supplied later
 replaces its placeholder, so the history holds real steps, not corrections. *26 Oct.*
 
+**N19 · A countdown bar shows the days left, on one scale for the whole list.** The Going cold bar used to show how
+much of each role's own window had passed, so a direct role and a referral both with 9 days left had bars of
+different lengths (day 36 of 45, day 21 of 30). The bar is now the days left out of the longest window (31 days), so
+equal days left look equal, and it shrinks as time runs out. The In talks bar works the same way over its last 15
+days. *v31.*
+
 ## Colour and type
 
 The colour and type rules are also written at the top of the dashboard's stylesheet
@@ -255,12 +333,14 @@ notes say the same thing.
 |---|---|---|
 | green, blue, grey, red, violet | In talks, Alive, Unlikely, Rejected, Hiring closed | status only |
 | ultramarine | what you sent: your own effort | the Sent bars |
-| amber | act soon | a countdown with 14 days or fewer left (Going cold), or 7 or fewer (In talks) |
+| amber | act soon | a countdown with 7 days or fewer left, in every list |
 | accent blue | you can press this | buttons, links, selected filters |
 | slate ramp | how fast a reply came | the time-to-reply chart |
 
 Everything else is neutral. When the same red stood for a reply, a rejection and every reply-speed bar, the chart
-said nothing. *v5 to v7, 5 to 6 Oct.*
+said nothing. Amber started at 14 days left in Going cold, nearly half its 31-day window and almost all of a
+referral's, so it no longer meant "soon"; since v31 it starts at 7 days left in every list. *v5 to v7, 5 to 6 Oct;
+v31.*
 
 **C2 · Check every pair for colour blindness.** Hiring closed moved from amber to violet, because amber and red were
 hard to tell apart in a colour-blindness check. *v4.*
@@ -534,16 +614,134 @@ from.
 Things the rules point at that the page does not yet fully do:
 
 - In light mode the lightest grey, used for small captions, is just under 4.5:1 contrast ([A1](#accessibility)).
-- Phone rows have grown since 8 rows per page was measured, so a page of 8 is now taller than a phone screen
-  ([L3](#layout-and-the-phone)).
-
 - On a narrow phone, a long company name is cut short beside the status menu in the postings log.
-- In a browser the page loads its typeface from Google Fonts; inside an AI tool's panel that link is removed and
-  the system font is used, so the two look slightly different.
+- In a browser the page loads its typeface from Google Fonts; inside an AI tool's panel and on the live demo that
+  link is removed and the system font is used, so the two look slightly different.
 - The page reads its data through a small interface still named `window.claude.use('db')`, from the host it was
   first written for. It works everywhere, but the name suggests it needs Claude.
 - Some controls are under 44 px on wide screens. They meet the 24 px minimum and grow to 44 px on narrow screens,
   but a large tablet held sideways gets the smaller size.
+
+## Rule index
+
+Every rule on one line, for finding an ID quickly. The section has the reason and the release it came from.
+
+| ID | Rule | Section |
+|---|---|---|
+| L1 | Design for 320 px first, and check up to 1600 px | [Layout and the phone](#layout-and-the-phone) |
+| L2 | Below 1100 px, table rows become small cards | [Layout and the phone](#layout-and-the-phone) |
+| L3 | Short lists page at 5 rows on a phone and 8 on a wider screen, and every list uses the same number | [Layout and the phone](#layout-and-the-phone) |
+| L4 | Use pages, not "Show more" | [Layout and the phone](#layout-and-the-phone) |
+| L5 | Every page of a list is the same height | [Layout and the phone](#layout-and-the-phone) |
+| L6 | Fill each page; do not balance them | [Layout and the phone](#layout-and-the-phone) |
+| L7 | Group long lists by month, newest open | [Layout and the phone](#layout-and-the-phone) |
+| L8 | Controls that act on everything sit above everything; controls for one group sit at the top of that group, in the same right-hand spot | [Layout and the phone](#layout-and-the-phone) |
+| L9 | The chart gets the full width | [Layout and the phone](#layout-and-the-phone) |
+| L10 | Details open under their own row | [Layout and the phone](#layout-and-the-phone) |
+| L11 | One tag per cell | [Layout and the phone](#layout-and-the-phone) |
+| L12 | Cut long text on purpose | [Layout and the phone](#layout-and-the-phone) |
+| L13 | Measure the page in screens | [Layout and the phone](#layout-and-the-phone) |
+| L14 | A long open list is easy to leave | [Layout and the phone](#layout-and-the-phone) |
+| L15 | On a phone, the first screen shows the work, not only the totals | [Layout and the phone](#layout-and-the-phone) |
+| W1 | Name each status in plain words | [Words and labels](#words-and-labels) |
+| W2 | One vocabulary everywhere | [Words and labels](#words-and-labels) |
+| W3 | Different things get different words | [Words and labels](#words-and-labels) |
+| W4 | Rows read as sentences, not codes | [Words and labels](#words-and-labels) |
+| W5 | One phrase per meaning | [Words and labels](#words-and-labels) |
+| W6 | Say what happened | [Words and labels](#words-and-labels) |
+| W7 | Define a term where it appears | [Words and labels](#words-and-labels) |
+| W8 | Lead with the finding | [Words and labels](#words-and-labels) |
+| W9 | Explain a counting rule once, and make it stand out | [Words and labels](#words-and-labels) |
+| W10 | Do not make the reader reconcile two near-identical rows | [Words and labels](#words-and-labels) |
+| W11 | Instructions are not definitions | [Words and labels](#words-and-labels) |
+| W12 | Spell out words | [Words and labels](#words-and-labels) |
+| W13 | Name the source | [Words and labels](#words-and-labels) |
+| W14 | Shared code names no product | [Words and labels](#words-and-labels) |
+| W15 | Empty and filtered states say something useful | [Words and labels](#words-and-labels) |
+| W16 | Get the small words right | [Words and labels](#words-and-labels) |
+| N1 | Every count shows its base | [Numbers and charts](#numbers-and-charts) |
+| N2 | Every rate uses one base, and says which | [Numbers and charts](#numbers-and-charts) |
+| N3 | Work out anything that depends on today; store only facts | [Numbers and charts](#numbers-and-charts) |
+| N4 | Show only what changes a decision | [Numbers and charts](#numbers-and-charts) |
+| N5 | Direct and referral applications are always shown apart | [Numbers and charts](#numbers-and-charts) |
+| N6 | Estimated dates are labelled "est." and left out of every timing figure | [Numbers and charts](#numbers-and-charts) |
+| N7 | A portal status is not a reply | [Numbers and charts](#numbers-and-charts) |
+| N8 | Follow each month's applications forward | [Numbers and charts](#numbers-and-charts) |
+| N9 | An honest time axis | [Numbers and charts](#numbers-and-charts) |
+| N10 | A bar carries its number when the bar is wide enough to hold it | [Numbers and charts](#numbers-and-charts) |
+| N11 | Compare with length and position, not area or colour | [Numbers and charts](#numbers-and-charts) |
+| N12 | Stack order puts closures between red and green, and every segment is separated by a gap | [Numbers and charts](#numbers-and-charts) |
+| N13 | Zoom widens bars, never text | [Numbers and charts](#numbers-and-charts) |
+| N14 | Crowded labels thin out from the newest end | [Numbers and charts](#numbers-and-charts) |
+| N15 | Numbers line up | [Numbers and charts](#numbers-and-charts) |
+| N16 | Say what a signal cannot tell you | [Numbers and charts](#numbers-and-charts) |
+| N17 | Say what is missing | [Numbers and charts](#numbers-and-charts) |
+| N18 | Unknown stays unknown | [Numbers and charts](#numbers-and-charts) |
+| N19 | A countdown bar shows the days left, on one scale for the whole list | [Numbers and charts](#numbers-and-charts) |
+| C1 | Each colour has one job | [Colour and type](#colour-and-type) |
+| C2 | Check every pair for colour blindness | [Colour and type](#colour-and-type) |
+| C3 | A tag that is not a status does not wear a status colour | [Colour and type](#colour-and-type) |
+| C4 | Speed is a light-to-strong ramp | [Colour and type](#colour-and-type) |
+| C5 | Your own effort gets a strong colour of its own | [Colour and type](#colour-and-type) |
+| C6 | A new family of colours gets its own band, at one lightness | [Colour and type](#colour-and-type) |
+| C7 | Shape carries meaning as well as colour | [Colour and type](#colour-and-type) |
+| C8 | Dark mode is tuned, not inverted | [Colour and type](#colour-and-type) |
+| C9 | A quiet colour always has a label | [Colour and type](#colour-and-type) |
+| C10 | One typeface on an iOS-like scale, nothing under 12 px | [Colour and type](#colour-and-type) |
+| I1 | Hover feedback is instant | [Interaction](#interaction) |
+| I2 | Every chart behaves the same way | [Interaction](#interaction) |
+| I3 | Feedback appears where the tap happened | [Interaction](#interaction) |
+| I4 | Every filter has a visible way out | [Interaction](#interaction) |
+| I5 | Clickable things look clickable, and the rest do not | [Interaction](#interaction) |
+| I6 | A tile's details open in a panel, not by squeezing more text in | [Interaction](#interaction) |
+| I7 | Escape works where you are | [Interaction](#interaction) |
+| I8 | The place you read a label is the place you change it | [Interaction](#interaction) |
+| I9 | Use the platform's own control | [Interaction](#interaction) |
+| I10 | Save at once, and undo honestly | [Interaction](#interaction) |
+| I11 | Nothing jumps after an edit | [Interaction](#interaction) |
+| I12 | Search finds the right row first | [Interaction](#interaction) |
+| I13 | Filters, search and open sections work together | [Interaction](#interaction) |
+| I14 | Sensible defaults | [Interaction](#interaction) |
+| I15 | Disclosure controls are big and obvious | [Interaction](#interaction) |
+| I16 | Bulk buttons tell the truth | [Interaction](#interaction) |
+| I17 | Paging keeps your place | [Interaction](#interaction) |
+| I18 | A link always does something | [Interaction](#interaction) |
+| I19 | Never a silent blank | [Interaction](#interaction) |
+| A1 | Text contrast aims at 4.5:1 or more, in both modes | [Accessibility](#accessibility) |
+| A2 | Touch targets are 44 px on touch and narrow screens | [Accessibility](#accessibility) |
+| A3 | Every control shows a focus ring | [Accessibility](#accessibility) |
+| A4 | Colour is never the only signal | [Accessibility](#accessibility) |
+| A5 | Changes are announced | [Accessibility](#accessibility) |
+| A6 | Hide things properly | [Accessibility](#accessibility) |
+| A7 | Native elements first | [Accessibility](#accessibility) |
+| A8 | Reduced motion is respected | [Accessibility](#accessibility) |
+| A9 | Numbers are read the way they are seen | [Accessibility](#accessibility) |
+| A10 | The page declares its language | [Accessibility](#accessibility) |
+| A11 | Everything works from the keyboard | [Accessibility](#accessibility) |
+| R1 | Rules before code | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R2 | Write the tests first, and watch them fail | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R3 | Test on data shaped like real life | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R4 | Break it on purpose | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R5 | Stress test with synthetic volume | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R6 | Strangers explain the page before the wording ships | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R7 | Reviewers suggest; the data decides | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R8 | Look up current primary guidance each round, and name it | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R9 | Check widths, modes and the real browser, and say what was not checked | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R10 | Rule out the host before changing the page | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R11 | Screenshots come from the demo, the same way every time | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R12 | Real data stays private, even in testing | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R13 | Test the agent guides too | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R14 | Measure the real cost | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| R15 | Keep a record of every round | [Reviews and tests](#how-each-round-was-reviewed-and-tested) |
+| P1 | Release notes open with the change a user would notice | [Writing](#release-notes-the-readme-and-other-writing) |
+| P2 | Group small steps that served one purpose | [Writing](#release-notes-the-readme-and-other-writing) |
+| P3 | Keep the real version line | [Writing](#release-notes-the-readme-and-other-writing) |
+| P4 | A build-log entry is short and teaches something | [Writing](#release-notes-the-readme-and-other-writing) |
+| P5 | The README is built for a reader with one minute | [Writing](#release-notes-the-readme-and-other-writing) |
+| P6 | A badge says what a stranger will see | [Writing](#release-notes-the-readme-and-other-writing) |
+| P7 | Explain tricky code in plain words where it lives | [Writing](#release-notes-the-readme-and-other-writing) |
+| P8 | Public by construction | [Writing](#release-notes-the-readme-and-other-writing) |
+| P9 | Every change to a method is recorded and timed | [Writing](#release-notes-the-readme-and-other-writing) |
 
 ## Credits and licence
 

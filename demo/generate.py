@@ -312,7 +312,23 @@ ROLES = [
         "active",
         dict(first_reply="2026-11-03", steps=[("2026-11-03", "reply", "Asked for availability")]),
     ),
-    ("Payvane", "payvane", "Operations Analyst", "2026-11-02", "operations", "linkedin", "tech_mnc", "no_reply", {}),
+    (
+        "Payvane",
+        "payvane",
+        "Operations Analyst",
+        "2026-11-02",
+        "operations",
+        "linkedin",
+        "tech_mnc",
+        "active",
+        dict(
+            first_reply="2026-11-12",
+            steps=[
+                ("2026-11-12", "reply", "Asked for a work sample"),
+                ("2026-11-19", "interview", "Hiring manager interview"),
+            ],
+        ),
+    ),
     (
         "Harbor Distribution",
         "harbor-distribution",
@@ -332,8 +348,8 @@ ROLES = [
         "operations",
         "company_site",
         "big_tech",
-        "no_reply",
-        {},
+        "active",
+        dict(first_reply="2026-11-24", steps=[("2026-11-24", "reply", "Recruiter screen booked")]),
     ),
     (
         "Glasshouse Studio",

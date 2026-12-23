@@ -21,7 +21,7 @@ DEMO = os.path.join(ROOT, "demo", "data")
 PAGE_JS = r"""
 const fs = require('fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
-const html = fs.readFileSync(process.argv[1], 'utf8');
+const html = fs.readFileSync(process.argv[1], 'utf8'), phone = process.argv[2] === 'phone';
 const vc = new VirtualConsole(); const errs = [], fetched = [];
 vc.on('jsdomError', e => errs.push(String(e && e.message || e)));
 const store = {};
@@ -29,7 +29,7 @@ const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://example.g
   pretendToBeVisual: true,
   beforeParse(w) {
     w.fetch = (u) => { fetched.push(String(u)); return Promise.reject(new Error('no network in the demo')); };
-    w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+    w.matchMedia = (q) => ({ matches: phone && /max-width:\s*640px/.test(q), addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
     w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
     w.HTMLElement.prototype.scrollIntoView = function () {};
     Object.defineProperty(w, 'localStorage', { value: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } } });
@@ -38,10 +38,19 @@ setTimeout(() => {
   const d = dom.window.document;
   const tiles = (d.getElementById('tiles') || {}).textContent || '';
   const note = (d.getElementById('tracker-demo-note') || {}).textContent || '';
+  const foot = (d.getElementById('tracker-demo-foot') || {}).textContent || '';
+  const footAfterPage = !!d.querySelector('main + #tracker-demo-foot');
+  // Going cold: rows on the first page, and each bar's width against its days left
+  const cold = [...d.querySelectorAll('[data-pglist="cold"] li.wait')].map(li => ({
+    left: +((li.querySelector('.big') || {}).textContent || '').replace(/\D+/g, ''),
+    width: parseFloat(((li.querySelector('.meter span') || {}).style || {}).width), soon: li.classList.contains('soon') }));
+  // the Unlikely tile's Details panel
+  const more = d.querySelector('[data-more="unlikely"]'); if (more) more.click();
+  const panel = ((d.getElementById('tilePanel') || {}).textContent || '').replace(/\s+/g, ' ');
   // a visitor marks a posting through the same database API the page uses
   dom.window.claude.use('db').then(db => db.collection('posting-calls').doc('tessera-cloud-20261130-1').set({ s: 'not_fit' }))
     .then(() => {
-      process.stdout.write(JSON.stringify({ errors: errs, fetched, tiles: tiles.replace(/\s+/g, ' '), note,
+      process.stdout.write(JSON.stringify({ errors: errs, fetched, tiles: tiles.replace(/\s+/g, ' '), note, foot, footAfterPage, cold, panel,
         stored: store['tracker-demo-calls'] || null }));
       process.exit(0);
     });
@@ -107,9 +116,31 @@ class Site(unittest.TestCase):
         self.assertEqual(out["errors"], [])
         self.assertEqual(out["fetched"], [])  # nothing is requested from anywhere
         self.assertIn("In talks", out["tiles"])
-        self.assertIn("Demo: saved only in this browser", out["note"])
-        self.assertIn("as of 2026-12-01", out["note"])
+        self.assertIn("Demo with made-up data, as of 1 Dec. Changes stay in this browser.", out["note"])
+        self.assertIn("See the code on GitHub", out["note"])
+        self.assertIn("designed by Huaying, built with Claude", out["foot"])
+        self.assertTrue(out["footAfterPage"], "the credit line sits under the page, not above it")
         self.assertEqual(json.loads(out["stored"])["tessera-cloud-20261130-1"]["s"], "not_fit")
+        self.assertEqual(len(out["cold"]), 8)  # 8 rows a page above 640 px
+        self.assertNotIn("No reply: ", out["panel"])  # the tile shows its own sentence there
+
+    @unittest.skipUnless(node_with_jsdom(), "Node with jsdom is not available")
+    def test_phone_pages_at_5_rows_and_bars_show_days_left(self):
+        # Under 640 px the short lists page at 5 rows; the tiles drop their sentences, so a tile's Details panel opens
+        # with it. Every Going cold bar is its days left on one 31-day scale: equal days left, equal bars, for direct
+        # and referral roles alike (the demo has both at 9 days left).
+        r = subprocess.run(["node", "-e", PAGE_JS, os.path.join(self.tmp, "index.html"), "phone"], capture_output=True,
+                           text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual(out["errors"], [])
+        self.assertEqual(len(out["cold"]), 5)
+        self.assertIn("No reply: ", out["panel"])
+        for row in out["cold"]:
+            self.assertAlmostEqual(row["width"], max(3, min(100, row["left"] / 31 * 100)), places=3)
+            self.assertEqual(row["soon"], row["left"] <= 7, row)  # amber only in the last 7 days, as in every list
+        lefts = [row["left"] for row in out["cold"]]
+        self.assertEqual(lefts, sorted(lefts))  # soonest first, so the bars only grow down the list
 
 
 if __name__ == "__main__":

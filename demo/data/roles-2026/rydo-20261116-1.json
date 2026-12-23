@@ -7,7 +7,7 @@
  "company": "Rydo",
  "company_key": "rydo",
  "company_type": "big_tech",
- "first_reply": null,
+ "first_reply": "2026-11-24",
  "note": "",
  "outcome_date": null,
  "precision": {},
@@ -19,8 +19,14 @@
  "src": [
   "gmail"
  ],
- "stage": "no_reply",
- "steps": [],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-11-24",
+   "note": "Recruiter screen booked",
+   "t": "reply"
+  }
+ ],
  "track": "operations",
- "updated": "2026-11-16"
+ "updated": "2026-11-24"
 }

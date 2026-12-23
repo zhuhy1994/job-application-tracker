@@ -15,7 +15,7 @@ Each guide stays under 24,000 bytes, Antigravity's limit for a rule file, and a 
 
 ## Skills
 
-Three skills in [`.agents/skills/`](../.agents/skills/), each a `SKILL.md` file: a short header with the skill's
+Four skills in [`.agents/skills/`](../.agents/skills/), each a `SKILL.md` file: a short header with the skill's
 name and when to use it, then the steps. This is the skill format that Claude Code and Antigravity both use.
 
 | Skill | Use it when | What it does |
@@ -23,6 +23,7 @@ name and when to use it, then the steps. This is the skill format that Claude Co
 | [`gmail-sync`](../.agents/skills/gmail-sync/SKILL.md) | the owner says "sync", "check my email" or reports news | reads one Gmail label, read-only, and updates one record per application |
 | [`role-research`](../.agents/skills/role-research/SKILL.md) | a conversation about one role, recruiter or company ends | saves it as a lead with its facts and open questions, after a duplicate check |
 | [`search-round`](../.agents/skills/search-round/SKILL.md) | the owner asks to find jobs | reads job-alert emails, searches the boards, filters hard and logs every posting assessed |
+| [`design-review`](../.agents/skills/design-review/SKILL.md) | before changing the dashboard, the demo or the README, or when asked whether a screen follows the rules | checks the change rule by rule against [`README.md`](README.md) in this folder, with measured evidence, and names rules that do not fit |
 
 **How each tool loads them.** Antigravity loads skills from `.agents/skills/` by itself, and so do
 [OpenAI Codex](https://developers.openai.com/codex/skills) and
@@ -49,8 +50,3 @@ server as a plugin ([`docs/antigravity-setup.md`](../docs/antigravity-setup.md),
 
 `python3 -m tracker serve data` shows the same dashboard in a local browser, and `python3 -m tracker site` turns
 made-up data into the one-page live demo.
-
-## Not built yet
-
-There is no design-review skill. These design notes are plain Markdown that any agent can read; to have an agent
-review a change against them, point it at [`README.md`](README.md) in this folder, as that page describes.

@@ -1,8 +1,8 @@
 {
-  "content_hash": "92d87624b6f5",
+  "content_hash": "85dc8c295afc",
   "counts": {
-    "active": 1,
-    "alive_cooling": 21,
+    "active": 3,
+    "alive_cooling": 19,
     "alive_new": 12,
     "closed": 1,
     "leads": 3,

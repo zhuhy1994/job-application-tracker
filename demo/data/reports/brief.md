@@ -1,7 +1,7 @@
 # Tracker brief (Alex Demo)
 
 <!-- gen:header -->
-**Last synced:** 2026-12-01 (UTC+0, status data) · **Views computed as of:** 2026-12-01 · **Built from:** data 92d87624b6f5, 155 roles · tracker 30.0.0
+**Last synced:** 2026-12-01 (UTC+0, status data) · **Views computed as of:** 2026-12-01 · **Built from:** data 85dc8c295afc, 155 roles · tracker 30.0.0
 Day counts are as of 2026-12-01; add the days since then for today. Waiting rules (settings in `meta/sync`, may change): no reply = **New** for 14 days, **Going cold** day 14–45, **Unlikely** from day 45 (referral applications: Going cold day 14–30, Unlikely from day 30); any no-reply role is Unlikely at once when its posting has closed to applications (**posting closed without a reply**, e.g. a Jobstreet "expired" email); **Hiring closed** is different: the company said the role was paused or cancelled; after a reply, 30 days with no new step from the company also = Unlikely. "Unlikely from DATE" = the date that happens.
 Terms: **In talks** = in conversation (a reply or interview, clock running); **Alive** = no reply yet (New + Going cold). Counts are applications only: **leads** (roles researched but not applied to) are never counted. Duplicate rule (full version: `docs/manual.md`, "Duplicate check"): same company + same title by meaning (abbreviations expanded, level words like Jr./Senior ignored) = duplicate, don't apply; a flag "rejected ≤30d (clears DATE)" = wait until DATE before another role there.
 <!-- /gen:header -->
@@ -12,21 +12,23 @@ Terms: **In talks** = in conversation (a reply or interview, clock running); **A
 
 <!-- gen:snapshot -->
 - **155 applications** (155 dated, 0 with unknown application date) at 135 companies
-- In talks **1** · Alive **33** (12 new, 21 going cold) · Unlikely **85** · Rejected **35** · Hiring closed **1** (the company said the role was paused or cancelled)
-- Of 143 applications at least 14 days old, **43 got any reply**: **14 positive** (interview logged or in conversation) and 29 rejected or closed without an interview.
+- In talks **3** · Alive **31** (12 new, 19 going cold) · Unlikely **85** · Rejected **35** · Hiring closed **1** (the company said the role was paused or cancelled)
+- Of 143 applications at least 14 days old, **45 got any reply**: **16 positive** (interview logged or in conversation) and 29 rejected or closed without an interview.
 - Median 17.5 days from applying to rejection/closure (36 dated): 0 within 0-3d, 10 in 4-10d, 20 in 11-30d, 6 at 31d+.
 - Tracks: Development 0, Mixed 0, Operations 39, Project / Product 42, Sales 69, Traineeship 5.
 - Referral applications: **8** (Blackthorn Software, Cinderhill Software, Foxglove Retail, Glenmoor Foods, Juniper Row Payments, Orbitly, Pennant Logistics, Tessera Cloud).
-- Reached interview: **13 roles** — Tessera Cloud (1, unlikely); Bramwell Partners (1, rejected); Brightlane (1, unlikely); Netherby Digital (1, unlikely); Pennant Digital (1, rejected); Civic Digital Office (1, unlikely); Heronsgate Digital (1, rejected); Lumen & Co (1, rejected); Marlowe Retail (1, rejected); Eastmere Analytics (1, unlikely); Fallowfield Systems (1, unlikely); Blackthorn Health (1, rejected); Lindqvist Systems (1, rejected).
+- Reached interview: **14 roles** — Tessera Cloud (1, unlikely); Bramwell Partners (1, rejected); Brightlane (1, unlikely); Netherby Digital (1, unlikely); Pennant Digital (1, rejected); Civic Digital Office (1, unlikely); Heronsgate Digital (1, rejected); Lumen & Co (1, rejected); Marlowe Retail (1, rejected); Eastmere Analytics (1, unlikely); Fallowfield Systems (1, unlikely); Blackthorn Health (1, rejected); Lindqvist Systems (1, rejected); Payvane (1, in talks).
 - Postings log: **14 postings** assessed in 4 search round(s), seen 23 Nov–30 Nov; 5 Tier 1; decisions: apply 6, hold 4, skip 4; statuses set: none; outdated check: 1 Likely outdated, 2 Potentially outdated (checked 1 Dec). Rows: `postings.csv`. Never counted as applications.
 <!-- /gen:snapshot -->
 
 ## In progress
 
 <!-- gen:active -->
+- **IN TALKS: Rydo** — Strategy and Operations Associate. Applied 16 Nov. 
+- **IN TALKS: Payvane** — Operations Analyst. Applied 2 Nov. 
 - **IN TALKS: Wren Systems** — Implementation Consultant. Applied 26 Oct. 
 
-Waiting with no reply: **12 new** and **21 going cold**; each one's status is in the digest below (the full tracker's In progress lists them with dates). Next to turn Unlikely: Kestrel — Ads Sales Specialist on 3 Dec.
+Waiting with no reply: **12 new** and **19 going cold**; each one's status is in the digest below (the full tracker's In progress lists them with dates). Next to turn Unlikely: Kestrel — Ads Sales Specialist on 3 Dec.
 <!-- /gen:active -->
 
 ## Leads (roles researched, applied or not)
@@ -233,8 +235,8 @@ Applications, leads (roles researched but not applied to) and postings from sear
   5 Oct Account Executive (unlikely); 21 Sep Trust and Safety Operations Specialist (rejected)
 - **orchard-analytics** (Orchard Analytics) · startup_scaleup · flags: silent
   15 Jun Customer Success Manager (unlikely)
-- **payvane** (Payvane) · tech_mnc · flags: silent, live
-  2 Nov Operations Analyst (going cold)
+- **payvane** (Payvane) · tech_mnc · flags: live
+  2 Nov Operations Analyst (IN TALKS)
 - **pennant-digital** (Pennant Digital) · startup_scaleup
   30 Jul Account Executive (rejected)
 - **pennant-foods** (Pennant Foods) · other_mnc · flags: silent
@@ -267,8 +269,8 @@ Applications, leads (roles researched but not applied to) and postings from sear
   1 Aug PMO Analyst (unlikely)
 - **rosemoor-payments** (Rosemoor Payments) · startup_scaleup · flags: silent, live
   9 Nov Project Coordinator (going cold)
-- **rydo** (Rydo) · big_tech · flags: silent, live
-  16 Nov Strategy and Operations Associate (going cold)
+- **rydo** (Rydo) · big_tech · flags: live
+  16 Nov Strategy and Operations Associate (IN TALKS)
 - **sablewood-analytics** (Sablewood Analytics) · startup_scaleup
   10 Sep Project Coordinator (rejected)
 - **sablewood-digital** (Sablewood Digital) · startup_scaleup · flags: silent

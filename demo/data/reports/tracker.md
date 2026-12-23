@@ -1,7 +1,7 @@
 # Job applications tracker (Alex Demo)
 
 <!-- gen:header -->
-**Last synced:** 2026-12-01 (UTC+0, status data) · **Views computed as of:** 2026-12-01 · **Built from:** data 92d87624b6f5, 155 roles · tracker 30.0.0
+**Last synced:** 2026-12-01 (UTC+0, status data) · **Views computed as of:** 2026-12-01 · **Built from:** data 85dc8c295afc, 155 roles · tracker 30.0.0
 Day counts are as of 2026-12-01; add the days since then for today. Waiting rules (settings in `meta/sync`, may change): no reply = **New** for 14 days, **Going cold** day 14–45, **Unlikely** from day 45 (referral applications: Going cold day 14–30, Unlikely from day 30); any no-reply role is Unlikely at once when its posting has closed to applications (**posting closed without a reply**, e.g. a Jobstreet "expired" email); **Hiring closed** is different: the company said the role was paused or cancelled; after a reply, 30 days with no new step from the company also = Unlikely. "Unlikely from DATE" = the date that happens.
 Terms: **In talks** = in conversation (a reply or interview, clock running); **Alive** = no reply yet (New + Going cold). Counts are applications only: **leads** (roles researched but not applied to) are never counted. Duplicate rule (full version: `docs/manual.md`, "Duplicate check"): same company + same title by meaning (abbreviations expanded, level words like Jr./Senior ignored) = duplicate, don't apply; a flag "rejected ≤30d (clears DATE)" = wait until DATE before another role there.
 <!-- /gen:header -->
@@ -17,21 +17,23 @@ This whole document is generated: the blocks between `gen` markers come from the
 
 <!-- gen:snapshot -->
 - **155 applications** (155 dated, 0 with unknown application date) at 135 companies
-- In talks **1** · Alive **33** (12 new, 21 going cold) · Unlikely **85** · Rejected **35** · Hiring closed **1** (the company said the role was paused or cancelled)
-- Of 143 applications at least 14 days old, **43 got any reply**: **14 positive** (interview logged or in conversation) and 29 rejected or closed without an interview.
+- In talks **3** · Alive **31** (12 new, 19 going cold) · Unlikely **85** · Rejected **35** · Hiring closed **1** (the company said the role was paused or cancelled)
+- Of 143 applications at least 14 days old, **45 got any reply**: **16 positive** (interview logged or in conversation) and 29 rejected or closed without an interview.
 - Median 17.5 days from applying to rejection/closure (36 dated): 0 within 0-3d, 10 in 4-10d, 20 in 11-30d, 6 at 31d+.
 - Tracks: Development 0, Mixed 0, Operations 39, Project / Product 42, Sales 69, Traineeship 5.
 - Referral applications: **8** (Blackthorn Software, Cinderhill Software, Foxglove Retail, Glenmoor Foods, Juniper Row Payments, Orbitly, Pennant Logistics, Tessera Cloud).
-- Reached interview: **13 roles** — Tessera Cloud (1, unlikely); Bramwell Partners (1, rejected); Brightlane (1, unlikely); Netherby Digital (1, unlikely); Pennant Digital (1, rejected); Civic Digital Office (1, unlikely); Heronsgate Digital (1, rejected); Lumen & Co (1, rejected); Marlowe Retail (1, rejected); Eastmere Analytics (1, unlikely); Fallowfield Systems (1, unlikely); Blackthorn Health (1, rejected); Lindqvist Systems (1, rejected).
+- Reached interview: **14 roles** — Tessera Cloud (1, unlikely); Bramwell Partners (1, rejected); Brightlane (1, unlikely); Netherby Digital (1, unlikely); Pennant Digital (1, rejected); Civic Digital Office (1, unlikely); Heronsgate Digital (1, rejected); Lumen & Co (1, rejected); Marlowe Retail (1, rejected); Eastmere Analytics (1, unlikely); Fallowfield Systems (1, unlikely); Blackthorn Health (1, rejected); Lindqvist Systems (1, rejected); Payvane (1, in talks).
 - Postings log: **14 postings** assessed in 4 search round(s), seen 23 Nov–30 Nov; 5 Tier 1; decisions: apply 6, hold 4, skip 4; statuses set: none; outdated check: 1 Likely outdated, 2 Potentially outdated (checked 1 Dec). Rows: `postings.csv`. Never counted as applications.
 <!-- /gen:snapshot -->
 
 ## In progress
 
 <!-- gen:progress -->
+- **IN TALKS: Rydo** — Strategy and Operations Associate. Applied 16 Nov. 
+- **IN TALKS: Payvane** — Operations Analyst. Applied 2 Nov. 
 - **IN TALKS: Wren Systems** — Implementation Consultant. Applied 26 Oct. 
 
-**Going cold** (21 roles; no reply after 14 days, counting down to day 45, or day 30 for referrals):
+**Going cold** (19 roles; no reply after 14 days, counting down to day 45, or day 30 for referrals):
 - Kestrel — Ads Sales Specialist · applied 19 Oct · Unlikely from 3 Dec (2 days left)
 - Vantage Point Systems — Supply Chain Coordinator · applied 19 Oct · Unlikely from 3 Dec (2 days left)
 - Yarrowby Logistics — Inside Sales Representative · applied 20 Oct · Unlikely from 4 Dec (3 days left)
@@ -43,7 +45,6 @@ This whole document is generated: the blocks between `gen` markers come from the
 - Cinderhill Partners — Project Coordinator · applied 30 Oct · Unlikely from 14 Dec (13 days left)
 - Underhill Retail — Partnerships Executive · applied 31 Oct · Unlikely from 15 Dec (14 days left)
 - Bramwell Digital — Partnerships Executive · applied 2 Nov · Unlikely from 17 Dec (16 days left)
-- Payvane — Operations Analyst · applied 2 Nov · Unlikely from 17 Dec (16 days left)
 - Copperleaf Health — PMO Analyst · applied 3 Nov · Unlikely from 18 Dec (17 days left)
 - Bramwell Analytics — Business Operations Associate · applied 6 Nov · Unlikely from 21 Dec (20 days left)
 - Elmstead Systems — Business Analyst · applied 6 Nov · Unlikely from 21 Dec (20 days left)
@@ -52,7 +53,6 @@ This whole document is generated: the blocks between `gen` markers come from the
 - Thornbury Retail — Customer Success Manager · applied 10 Nov · Unlikely from 25 Dec (24 days left)
 - Alderpoint Systems — Implementation Specialist · applied 13 Nov · Unlikely from 28 Dec (27 days left)
 - Thornbury Partners — Key Account Manager · applied 13 Nov · Unlikely from 28 Dec (27 days left)
-- Rydo — Strategy and Operations Associate · applied 16 Nov · Unlikely from 31 Dec (30 days left)
 
 **New** (12 roles; applied under 14 days ago):
 - Blackthorn Software — Operations Executive · applied 1 Dec (0 days ago) · countdown starts 15 Dec · Unlikely from 31 Dec
@@ -89,7 +89,7 @@ Flags: **4+ roles** = many roles at one company (rule: fewer per company); **rej
 | Brightlane | brightlane | big_tech | 4 | 20 Nov | Alive 1, Unlikely 2, Rejected 1 | 2 / 1 |  | 4+ roles, live |
 | Juniper Row Payments | juniper-row-payments | startup_scaleup | 4 | 18 Nov | Alive 1, Unlikely 3 | 0 / 0 | Yes | 4+ roles, silent, live |
 | Greystoke Software | greystoke-software | tech_mnc | 1 | 18 Nov | Alive 1 | 0 / 0 |  | live |
-| Rydo | rydo | big_tech | 1 | 16 Nov | Alive 1 | 0 / 0 |  | silent, live |
+| Rydo | rydo | big_tech | 1 | 16 Nov | IN TALKS 1 | 1 / 1 |  | live |
 | Thornbury Partners | thornbury-partners | consulting | 1 | 13 Nov | Alive 1 | 0 / 0 |  | silent, live |
 | Glenmoor Foods | glenmoor-foods | other_mnc | 1 | 13 Nov | Alive 1 | 0 / 0 | Yes | silent, live |
 | Alderpoint Systems | alderpoint-systems | tech_mnc | 1 | 13 Nov | Alive 1 | 0 / 0 |  | silent, live |
@@ -103,7 +103,7 @@ Flags: **4+ roles** = many roles at one company (rule: fewer per company); **rej
 | Bramwell Analytics | bramwell-analytics | startup_scaleup | 1 | 6 Nov | Alive 1 | 0 / 0 |  | silent, live |
 | Inchbrook Partners | inchbrook-partners | consulting | 5 | 4 Nov | Unlikely 3, Rejected 2 | 2 / 0 |  | 4+ roles, rejected ≤30d (clears 30 Dec) |
 | Copperleaf Health | copperleaf-health | other_mnc | 1 | 3 Nov | Alive 1 | 0 / 0 |  | silent, live |
-| Payvane | payvane | tech_mnc | 1 | 2 Nov | Alive 1 | 0 / 0 |  | silent, live |
+| Payvane | payvane | tech_mnc | 1 | 2 Nov | IN TALKS 1 | 1 / 1 |  | live |
 | Bramwell Digital | bramwell-digital | startup_scaleup | 1 | 2 Nov | Alive 1 | 0 / 0 |  | silent, live |
 | Underhill Retail | underhill-retail | local_company | 1 | 31 Oct | Alive 1 | 0 / 0 |  | silent, live |
 | Cinderhill Partners | cinderhill-partners | consulting | 1 | 30 Oct | Alive 1 | 0 / 0 |  | silent, live |
@@ -428,8 +428,8 @@ Applications, leads (roles researched but not applied to) and postings from sear
   5 Oct Account Executive (unlikely); 21 Sep Trust and Safety Operations Specialist (rejected)
 - **orchard-analytics** (Orchard Analytics) · startup_scaleup · flags: silent
   15 Jun Customer Success Manager (unlikely)
-- **payvane** (Payvane) · tech_mnc · flags: silent, live
-  2 Nov Operations Analyst (going cold)
+- **payvane** (Payvane) · tech_mnc · flags: live
+  2 Nov Operations Analyst (IN TALKS)
 - **pennant-digital** (Pennant Digital) · startup_scaleup
   30 Jul Account Executive (rejected)
 - **pennant-foods** (Pennant Foods) · other_mnc · flags: silent
@@ -462,8 +462,8 @@ Applications, leads (roles researched but not applied to) and postings from sear
   1 Aug PMO Analyst (unlikely)
 - **rosemoor-payments** (Rosemoor Payments) · startup_scaleup · flags: silent, live
   9 Nov Project Coordinator (going cold)
-- **rydo** (Rydo) · big_tech · flags: silent, live
-  16 Nov Strategy and Operations Associate (going cold)
+- **rydo** (Rydo) · big_tech · flags: live
+  16 Nov Strategy and Operations Associate (IN TALKS)
 - **sablewood-analytics** (Sablewood Analytics) · startup_scaleup
   10 Sep Project Coordinator (rejected)
 - **sablewood-digital** (Sablewood Digital) · startup_scaleup · flags: silent
@@ -538,13 +538,13 @@ Each row follows the applications **sent in that month** to the as-of date. **Go
 | Applied in | Sent | Got a reply | Reached interview | Days to first reply | Where they stand now |
 |---|---|---|---|---|---|
 | Dec | 1 | 0 (0%) | 0 (0%) | — | Alive 1 |
-| Nov | 27 | 3 (11%) | 0 (0%) | 13 | Alive 24, Rejected 3 |
+| Nov | 27 | 5 (19%) | 1 (4%) | 10 | IN TALKS 2, Alive 22, Rejected 3 |
 | Oct | 26 | 4 (15%) | 0 (0%) | 12 | IN TALKS 1, Alive 8, Unlikely 14, Rejected 3 |
 | Sep | 33 | 12 (36%) | 4 (12%) | 10 | Unlikely 23, Rejected 10 |
 | Aug | 25 | 8 (32%) | 4 (16%) | 12 | Unlikely 18, Rejected 7 |
 | Jul | 29 | 10 (34%) | 5 (17%) | 13 | Unlikely 22, Rejected 6, Hiring closed 1 |
 | Jun | 14 | 6 (43%) | 0 (0%) | 13 | Unlikely 8, Rejected 6 |
-| **All** | 155 | 43 (28%) | 13 (8%) | 11 | IN TALKS 1, Alive 33, Unlikely 85, Rejected 35, Hiring closed 1 |
+| **All** | 155 | 45 (29%) | 14 (9%) | 10 | IN TALKS 3, Alive 31, Unlikely 85, Rejected 35, Hiring closed 1 |
 <!-- /gen:cohort -->
 
 ## Patterns (computed)
@@ -552,63 +552,65 @@ Each row follows the applications **sent in that month** to the as-of date. **Go
 <!-- gen:patterns -->
 Computed by the script from the rows, never hand-edited. Denominator = **matured** applications (applied at least 14 days before 2026-12-01, plus undated ones): 143 of 155. **Any reply** includes automated rejections; **positive** = an interview logged or the role is In talks. Small n: read as signals, not proof. **Direct and referral applications are always read separately**: a referral reaches a person, a direct application usually an ATS screen, so mixing them misstates how a company or segment responds.
 
-Overall (matured · any reply · positive): **direct** 136 · 41 (30%) · 13 (10%); **referral** 7 · 2 (29%) · 1 (14%); all 143 · 43 (30%) · 14 (10%).
+Overall (matured · any reply · positive): **direct** 136 · 43 (32%) · 15 (11%); **referral** 7 · 2 (29%) · 1 (14%); all 143 · 45 (31%) · 16 (11%).
 
 | Dimension | Segment | Direct: matured | Direct: any reply | Direct: positive | Referral: matured | Referral: any reply | Referral: positive |
 |---|---|---|---|---|---|---|---|
 | Track | Sales | 60 | 19 (32%) | 5 (8%) | 4 | 2 (50%) | 1 (25%) |
 | Track | Project / Product | 39 | 13 (33%) | 5 (13%) | 1 | 0 (0%) | 0 (0%) |
-| Track | Operations | 33 | 8 (24%) | 3 (9%) | 1 | 0 (0%) | 0 (0%) |
+| Track | Operations | 33 | 10 (30%) | 5 (15%) | 1 | 0 (0%) | 0 (0%) |
 | Track | Traineeship | 4 | 1 (25%) | 0 (0%) | 1 | 0 (0%) | 0 (0%) |
 | Company type | startup_scaleup | 35 | 14 (40%) | 5 (14%) | 1 | 0 (0%) | 0 (0%) |
 | Company type | other_mnc | 31 | 6 (19%) | 1 (3%) | 1 | 0 (0%) | 0 (0%) |
-| Company type | tech_mnc | 23 | 7 (30%) | 2 (9%) | 2 | 2 (100%) | 1 (50%) |
+| Company type | tech_mnc | 23 | 8 (35%) | 3 (13%) | 2 | 2 (100%) | 1 (50%) |
 | Company type | local_company | 21 | 4 (19%) | 1 (5%) | 2 | 0 (0%) | 0 (0%) |
 | Company type | consulting | 19 | 6 (32%) | 2 (11%) |  |  |  |
-| Company type | big_tech | 6 | 3 (50%) | 1 (17%) | 1 | 0 (0%) | 0 (0%) |
+| Company type | big_tech | 6 | 4 (67%) | 2 (33%) | 1 | 0 (0%) | 0 (0%) |
 | Company type | government | 1 | 1 (100%) | 1 (100%) |  |  |  |
-| Channel | company_site (inferred) | 63 | 21 (33%) | 6 (10%) | 6 | 1 (17%) | 1 (17%) |
-| Channel | linkedin | 52 | 12 (23%) | 5 (10%) | 1 | 1 (100%) | 0 (0%) |
+| Channel | company_site (inferred) | 63 | 22 (35%) | 7 (11%) | 6 | 1 (17%) | 1 (17%) |
+| Channel | linkedin | 52 | 13 (25%) | 6 (12%) | 1 | 1 (100%) | 0 (0%) |
 | Channel | email | 11 | 6 (55%) | 0 (0%) |  |  |  |
 | Channel | recruiter | 9 | 1 (11%) | 1 (11%) |  |  |  |
 | Channel | direct_to_hr | 1 | 1 (100%) | 1 (100%) |  |  |  |
-| Referral kind | direct | 136 | 41 (30%) | 13 (10%) |  |  |  |
+| Referral kind | direct | 136 | 43 (32%) | 15 (11%) |  |  |  |
 | Referral kind | referral: employee |  |  |  | 4 | 2 (50%) | 1 (25%) |
 | Referral kind | referral: link |  |  |  | 3 | 0 (0%) | 0 (0%) |
-| Roles sent to that company that day | 1 | 134 | 40 (30%) | 13 (10%) | 7 | 2 (29%) | 1 (14%) |
+| Roles sent to that company that day | 1 | 134 | 42 (31%) | 15 (11%) | 7 | 2 (29%) | 1 (14%) |
 | Roles sent to that company that day | 2-3 | 2 | 1 (50%) | 0 (0%) |  |  |  |
-| Data in the title | no | 136 | 41 (30%) | 13 (10%) | 7 | 2 (29%) | 1 (14%) |
-| Level (title heuristic) | junior | 98 | 27 (28%) | 6 (6%) | 3 | 1 (33%) | 1 (33%) |
+| Data in the title | no | 136 | 43 (32%) | 15 (11%) | 7 | 2 (29%) | 1 (14%) |
+| Level (title heuristic) | junior | 98 | 29 (30%) | 8 (8%) | 3 | 1 (33%) | 1 (33%) |
 | Level (title heuristic) | mid | 33 | 12 (36%) | 6 (18%) | 3 | 1 (33%) | 0 (0%) |
 | Level (title heuristic) | trainee | 4 | 1 (25%) | 0 (0%) | 1 | 0 (0%) | 0 (0%) |
 | Level (title heuristic) | unclear | 1 | 1 (100%) | 1 (100%) |  |  |  |
 | Priority group (hint) | 1 | 99 | 32 (32%) | 10 (10%) | 5 | 2 (40%) | 1 (20%) |
-| Priority group (hint) | 2 | 25 | 4 (16%) | 1 (4%) | 1 | 0 (0%) | 0 (0%) |
+| Priority group (hint) | 2 | 25 | 6 (24%) | 3 (12%) | 1 | 0 (0%) | 0 (0%) |
 | Priority group (hint) | outside | 12 | 5 (42%) | 2 (17%) | 1 | 0 (0%) | 0 (0%) |
-| Target (groups 1–2) vs rest | groups 1–2 | 124 | 36 (29%) | 11 (9%) | 6 | 2 (33%) | 1 (17%) |
+| Target (groups 1–2) vs rest | groups 1–2 | 124 | 38 (31%) | 13 (10%) | 6 | 2 (33%) | 1 (17%) |
 | Target (groups 1–2) vs rest | rest | 12 | 5 (42%) | 2 (17%) | 1 | 0 (0%) | 0 (0%) |
 | Brightlane | Brightlane | 3 | 2 (67%) | 1 (33%) |  |  |  |
-| Brightlane | all others | 133 | 39 (29%) | 12 (9%) | 7 | 2 (29%) | 1 (14%) |
+| Brightlane | all others | 133 | 41 (31%) | 14 (11%) | 7 | 2 (29%) | 1 (14%) |
 | Track, excl. Brightlane | Sales | 58 | 17 (29%) | 4 (7%) | 4 | 2 (50%) | 1 (25%) |
 | Track, excl. Brightlane | Project / Product | 39 | 13 (33%) | 5 (13%) | 1 | 0 (0%) | 0 (0%) |
-| Track, excl. Brightlane | Operations | 32 | 8 (25%) | 3 (9%) | 1 | 0 (0%) | 0 (0%) |
+| Track, excl. Brightlane | Operations | 32 | 10 (31%) | 5 (16%) | 1 | 0 (0%) | 0 (0%) |
 | Track, excl. Brightlane | Traineeship | 4 | 1 (25%) | 0 (0%) | 1 | 0 (0%) | 0 (0%) |
 | Company type, excl. Brightlane | startup_scaleup | 35 | 14 (40%) | 5 (14%) | 1 | 0 (0%) | 0 (0%) |
 | Company type, excl. Brightlane | other_mnc | 31 | 6 (19%) | 1 (3%) | 1 | 0 (0%) | 0 (0%) |
-| Company type, excl. Brightlane | tech_mnc | 23 | 7 (30%) | 2 (9%) | 2 | 2 (100%) | 1 (50%) |
+| Company type, excl. Brightlane | tech_mnc | 23 | 8 (35%) | 3 (13%) | 2 | 2 (100%) | 1 (50%) |
 | Company type, excl. Brightlane | local_company | 21 | 4 (19%) | 1 (5%) | 2 | 0 (0%) | 0 (0%) |
 | Company type, excl. Brightlane | consulting | 19 | 6 (32%) | 2 (11%) |  |  |  |
-| Company type, excl. Brightlane | big_tech | 3 | 1 (33%) | 0 (0%) | 1 | 0 (0%) | 0 (0%) |
+| Company type, excl. Brightlane | big_tech | 3 | 2 (67%) | 1 (33%) | 1 | 0 (0%) | 0 (0%) |
 | Company type, excl. Brightlane | government | 1 | 1 (100%) | 1 (100%) |  |  |  |
 
 Confounds (read before quoting a segment): most channels are inferred from company-ATS receipts; title flags, priority group and level are title heuristics.
 
-First-reply timing (43 dated first replies): 0 within 3d, 10 within 7d, 26 within 14d, 41 within 30d, 2 after 30d.
+First-reply timing (45 dated first replies): 0 within 3d, 10 within 7d, 28 within 14d, 43 within 30d, 2 after 30d.
 <!-- /gen:patterns -->
 
 ## Timelines (roles with logged steps, newest first)
 
 <!-- gen:timelines -->
+- **Rydo** — Strategy and Operations Associate. Applied 16 Nov. 24 Nov: Recruiter screen booked.
+- **Payvane** — Operations Analyst. Applied 2 Nov. 12 Nov: Asked for a work sample → 19 Nov: Hiring manager interview.
 - **Wren Systems** — Implementation Consultant. Applied 26 Oct. 3 Nov: Asked for availability.
 - **Orbitly** — Trust and Safety Operations Specialist. Applied 21 Sep. 6 Oct: Not shortlisted.
 - **Blackthorn Health** — Implementation Specialist. Applied 16 Sep. 22 Sep: Recruiter call → 2 Oct: First interview → 17 Oct: Not moving forward.
@@ -648,7 +650,7 @@ One row per role. Days = apply→response for rejected/closed, otherwise days wa
 | Brightlane | Program Manager | 20 Nov |  |  | new · countdown from 4 Dec | 11d waiting | Alive | Project / Product |  |  |
 | Juniper Row Payments | Business Development Executive | 18 Nov |  |  | new · countdown from 2 Dec | 13d waiting | Alive | Sales |  |  |
 | Greystoke Software | Operations Executive | 18 Nov |  |  | new · countdown from 2 Dec | 13d waiting | Alive | Operations |  |  |
-| Rydo | Strategy and Operations Associate | 16 Nov |  |  | cold 31 Dec | 15d waiting | Alive | Operations |  |  |
+| Rydo | Strategy and Operations Associate | 16 Nov | 24 Nov |  | in conversation · unlikely from 24 Dec | day 7 of 30 | IN TALKS | Operations |  |  |
 | Thornbury Partners | Key Account Manager | 13 Nov |  |  | cold 28 Dec | 18d waiting | Alive | Sales |  |  |
 | Glenmoor Foods | Key Account Manager | 13 Nov |  |  | cold 13 Dec | 18d waiting | Alive | Sales | Yes |  |
 | Alderpoint Systems | Implementation Specialist | 13 Nov |  |  | cold 28 Dec | 18d waiting | Alive | Project / Product |  |  |
@@ -662,7 +664,7 @@ One row per role. Days = apply→response for rejected/closed, otherwise days wa
 | Bramwell Analytics | Business Operations Associate | 6 Nov |  |  | cold 21 Dec | 25d waiting | Alive | Operations |  |  |
 | Inchbrook Partners | Graduate Trainee, Commercial | 4 Nov | 29 Nov |  | 29 Nov | 25d | Rejected | Traineeship |  |  |
 | Copperleaf Health | PMO Analyst | 3 Nov |  |  | cold 18 Dec | 28d waiting | Alive | Project / Product |  |  |
-| Payvane | Operations Analyst | 2 Nov |  |  | cold 17 Dec | 29d waiting | Alive | Operations |  |  |
+| Payvane | Operations Analyst | 2 Nov | 12 Nov | 1 | in conversation · unlikely from 19 Dec | day 12 of 30 | IN TALKS | Operations |  |  |
 | Bramwell Digital | Partnerships Executive | 2 Nov |  |  | cold 17 Dec | 29d waiting | Alive | Sales |  |  |
 | Underhill Retail | Partnerships Executive | 31 Oct |  |  | cold 15 Dec | 31d waiting | Alive | Sales |  |  |
 | Cinderhill Partners | Project Coordinator | 30 Oct |  |  | cold 14 Dec | 32d waiting | Alive | Project / Product |  |  |
@@ -801,9 +803,9 @@ Monday-start weeks, labelled by the month holding the week's Thursday. Responses
 | Week | Dates | Sent | Reply or interview invite | Rejected | Hiring closed | Sent to |
 |---|---|---|---|---|---|---|
 | Dec W1 | 30 Nov – 6 Dec | 1 |  |  |  | Blackthorn Software 1 |
-| Nov W4 | 23 Nov – 29 Nov | 5 |  | 1 |  | Glasshouse Studio 1, Netherby Analytics 1, Sablewood Foods 1, Tessera Cloud 1, Wexcombe Partners 1 |
+| Nov W4 | 23 Nov – 29 Nov | 5 | 1 | 1 |  | Glasshouse Studio 1, Netherby Analytics 1, Sablewood Foods 1, Tessera Cloud 1, Wexcombe Partners 1 |
 | Nov W3 | 16 Nov – 22 Nov | 7 |  | 2 |  | Brightlane 1, Greystoke Software 1, Juniper Row Payments 1, Kingsmead Logistics 1, Rydo 1, Underhill Payments 1, Vantage Point Health 1 |
-| Nov W2 | 9 Nov – 15 Nov | 9 |  |  |  | Alderpoint Systems 1, Foxglove Retail 1, Glenmoor Foods 1, Harbor Distribution 1, Netherby Software 1, Rosemoor Payments 1, Thornbury Foods 1, Thornbury Partners 1, Thornbury Retail 1 |
+| Nov W2 | 9 Nov – 15 Nov | 9 | 1 |  |  | Alderpoint Systems 1, Foxglove Retail 1, Glenmoor Foods 1, Harbor Distribution 1, Netherby Software 1, Rosemoor Payments 1, Thornbury Foods 1, Thornbury Partners 1, Thornbury Retail 1 |
 | Nov W1 | 2 Nov – 8 Nov | 6 | 1 | 2 |  | Bramwell Analytics 1, Bramwell Digital 1, Copperleaf Health 1, Elmstead Systems 1, Inchbrook Partners 1, Payvane 1 |
 | Oct W5 | 26 Oct – 1 Nov | 7 |  | 1 |  | Cinderhill Partners 1, Dovecote Foods 1, Eastmere Retail 1, Pennant Health 1, Underhill Retail 1, Wren Systems 1, Yarrowby Payments 1 |
 | Oct W4 | 19 Oct – 25 Oct | 5 |  | 1 |  | Ashcombe Partners 1, Kestrel 1, Sablewood Payments 1, Vantage Point Systems 1, Yarrowby Logistics 1 |
