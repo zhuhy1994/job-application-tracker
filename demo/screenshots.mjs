@@ -107,12 +107,36 @@ const VIEWS = [
     until: { mobile: '#pstBody details.mon details[open]' },
     maxHeight: { desktop: 1100 },
   },
+  // The three case studies in design/README.md: phone only, one picture each, as the page is today.
+  {
+    name: 'case-tile-tap',  // I3: tapping a tile says what it did, right under the tiles
+    sizes: ['mobile'],
+    prepare: async (page) => { await page.click('.tile[data-f="unlikely"]'); },
+    keep: { mobile: ['#tiles', '#tileNote'] },
+  },
+  {
+    name: 'case-colours',  // C1: each colour has one job (Sent, reply, rejected, hiring closed)
+    sizes: ['mobile'],
+    keep: { mobile: ['section:#weekChart'] },
+    maxHeight: { mobile: 560 },
+  },
+  {
+    name: 'case-pages',  // L6: pages are filled in order; the last one holds what is left
+    sizes: ['mobile'],
+    prepare: async (page) => {
+      await page.evaluate(() => { document.getElementById('coolBox').open = true; });
+      const next = page.locator('[data-pg="cold"][data-d="1"]');
+      while (await next.isEnabled()) { await next.click(); await page.waitForTimeout(100); }
+    },
+    keep: { mobile: ['#coolBox'] },
+  },
 ];
 
 const browser = await chromium.launch();
 let written = 0;
 for (const [size, opts] of Object.entries(SIZES)) {
   for (const view of VIEWS) {
+    if (view.sizes && !view.sizes.includes(size)) continue;
     const ctx = await browser.newContext({ ...opts, colorScheme: 'light', reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.clock.setFixedTime(new Date('2026-12-01T10:00:00Z'));

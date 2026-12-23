@@ -18,10 +18,75 @@ tested before it shipped. Each rule on this page says where it came from, so it 
 9. **Strangers read the page before the wording ships**, and every reading is checked against the data. ([R6](#how-each-round-was-reviewed-and-tested))
 10. **Release notes open with the change a user would notice.** ([P1](#release-notes-the-readme-and-other-writing))
 
+## Three design stories
+
+How three of the rules came about: the problem, what people saw, the change, and the rule it became. Each picture is
+the page as it is today, on a phone, with the demo's made-up data.
+
+### The tap that seemed to do nothing
+
+<img src="../docs/screenshots/dashboard-case-tile-tap-mobile.png" width="300" align="right" alt="On a phone, the Unlikely tile is pressed, and right under the tiles a line says All applications shows only Unlikely (85), with View list and Show all buttons.">
+
+**The problem.** Each status tile at the top of the dashboard is also a filter: tap *Unlikely* and the list of all
+applications shows only those. On a computer the list is in view. On a phone it sits about 4,000 px further down the
+page, so after the tap nothing on the screen changed.
+
+**What people saw.** In the v24 review round, three reviewers with no part in building the page (a dashboard
+designer, a human-computer interaction researcher and an everyday phone user) each tapped a tile on a phone. All
+three thought the tap had done nothing.
+
+**The change.** A line now appears directly under the tiles, where the finger just was: "All applications shows only
+Unlikely (85)", with *View list ↓* to jump to the list and *Show all* to undo. Screen readers announce the same
+sentence, and the tile stays highlighted, so the filter shows in both places.
+
+**The rule it became.** [I3](#interaction): feedback appears where the tap happened. It now holds for the whole page:
+a result shows up next to the thing you touched.
+
+<br clear="right">
+
+### One red with three meanings
+
+<img src="../docs/screenshots/dashboard-case-colours-mobile.png" width="300" align="right" alt="The weekly activity chart on a phone: dark blue bars for applications sent, and beside them green for replies or interviews, red for rejections and violet for hiring closed.">
+
+**The problem.** In the early charts, one red stood for a reply, for a rejection and for every bar of the reply-speed
+chart. A red bar could be good news or bad news, so the chart said nothing at a glance.
+
+**What people saw.** With red on both good and bad news, the charts said nothing, which the v5 to v7 rounds fixed.
+A colour-blindness check in v4 had already found amber and red hard to tell apart.
+
+**The change.** Each colour got one job. Green, blue, grey, red and violet mean the five statuses and nothing else;
+dark blue (ultramarine) is what you sent; amber means act soon; accent blue means you can press this; a slate ramp
+shows how fast a reply came. Hiring closed moved from amber to violet. Everything else is neutral.
+
+**The rule it became.** [C1](#colour-and-type): each colour has one job, with [C2](#colour-and-type): check every
+pair for colour blindness. In v31 amber was tightened to mean 7 days or fewer left, in every list.
+
+<br clear="right">
+
+### The page split we undid
+
+<img src="../docs/screenshots/dashboard-case-pages-mobile.png" width="300" align="right" alt="The Going cold list on a phone, on its last page: four roles, then empty space, and the Previous and Next buttons in the same place as on the full pages, reading 16 to 19 of 19, end.">
+
+**The problem.** Lists page at a fixed number of rows. In v15, to make pages look even, a list of 13 was split into
+pages of 7 and 6.
+
+**What people saw.** In the v23 review round, readers saw the gap where row 8 should have been and took it for a
+missing item.
+
+**The change.** Pages are filled in order, and the last page holds what is left: 13 rows became 8 + 5. Every
+page keeps the same height, so the Previous and Next buttons never move. Since v31 a phone shows 5 rows a page, so
+19 roles read 5 + 5 + 5 + 4.
+
+**The rule it became.** [L6](#layout-and-the-phone): fill each page; do not balance them. It reverses an earlier
+choice, on evidence, which is how a rule here is meant to change.
+
+<br clear="right">
+
 ## Contents
 
 | Section | Rules | What it covers |
 |---|---|---|
+| [Three design stories](#three-design-stories) | I3, C1, L6 | how three rules came about, each with a phone picture |
 | [Layout and the phone](#layout-and-the-phone) | L1 to L15 | screen widths, paging, grouping, where controls sit |
 | [Words and labels](#words-and-labels) | W1 to W16 | status names, one vocabulary, sentences instead of codes, empty states |
 | [Numbers and charts](#numbers-and-charts) | N1 to N19 | bases, rates, the weekly chart, the monthly table, honest gaps |
