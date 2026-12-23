@@ -145,6 +145,10 @@ writing; the Python tool decides everything that can be decided by rule, and ref
 - **Standard library only.** It runs on any Mac or Linux machine with Python 3.9 or newer, with nothing to install
   (see [Requirements](#requirements)).
 
+The dashboard's own design rules (phone-first layout, plain labels, honest numbers, colour roles, accessibility and
+how each round was reviewed), each with the release it came from, are in [`design/`](design/README.md). Any AI agent
+can follow them too.
+
 ## Tests
 
 ```
@@ -260,7 +264,7 @@ the view and an agent never write at the same time. Without a network the commit
 with the next push.
 
 **Safety.** The MCP server talks only to Antigravity over standard input and output. It serves one page and
-three tools: `open_tracker`, `tracker_data` (used by the page) and `set_posting_status`. `--readonly` turns off
+four tools: `open_tracker`, `check_tracker_view`, `tracker_data` (used by the page) and `set_posting_status`. `--readonly` turns off
 the one edit.
 
 ## Regional defaults
@@ -297,6 +301,7 @@ tests/                    unit and end-to-end tests
 demo/generate.py          fictional data set, built through the real commands (--shift-to moves its dates)
 demo/screenshots.mjs      takes the README screenshots from the demo page
 docs/screenshots/         the README screenshots (made-up data)
+design/                   the dashboard's design rules and why, for people and AI agents
 .github/workflows/        tests, the live demo build and the screenshots
 docs/manual.md            data dictionary, rules and methods
 docs/antigravity-setup.md setup guide for a Mac with Google Antigravity
