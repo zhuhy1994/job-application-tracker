@@ -216,11 +216,11 @@ drop out and a tap on the week gives them. *v30.*
 **N11 · Compare with length and position, not area or colour.** People judge length and position more accurately
 than area or shade (Cleveland and McGill; Heer and Bostock), so comparisons stay as bars. *v23.*
 
-**N12 · Stack order puts closures between red and green.** In the weekly chart rejections sit at the bottom,
-closures (violet) in the middle and replies on top. That keeps red and green apart only in weeks that had a closure;
-in most weeks there is none, so red and green touch, and the two are almost the same lightness (1.07:1), which a
-red-green colour-blind reader can hardly tell apart. Order alone is not enough. *v5 to v7; gap found in the v30
-design review.*
+**N12 · Stack order puts closures between red and green, and every segment is separated by a gap.** In the weekly
+chart rejections sit at the bottom, closures (violet) in the middle and replies on top, and each segment starts
+1.5 px above the one below, so red and green never touch. The gap matters: the two are almost the same lightness
+(1.07:1), which a red-green colour-blind reader can hardly tell apart, so order and the gap carry the difference.
+*v5 to v7.*
 
 **N13 · Zoom widens bars, never text.** Labels and numbers keep their size at any zoom. "Fit" shows the whole period,
 "+" makes bars wider and "−" narrower, and each button is disabled at its limit. An early version had these
@@ -534,7 +534,6 @@ from.
 Things the rules point at that the page does not yet fully do:
 
 - In light mode the lightest grey, used for small captions, is just under 4.5:1 contrast ([A1](#accessibility)).
-- In weeks with no closures, the red and green parts of a chart bar touch ([N12](#numbers-and-charts)).
 - Phone rows have grown since 8 rows per page was measured, so a page of 8 is now taller than a phone screen
   ([L3](#layout-and-the-phone)).
 
