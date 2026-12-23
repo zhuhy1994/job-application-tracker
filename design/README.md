@@ -7,7 +7,7 @@ tested before it shipped. Each rule on this page says where it came from, so it 
 
 ## The one-minute version
 
-1. **Phone first.** Every list pages at the same 8 rows, so the pager never moves. ([L3](#layout-and-the-phone))
+1. **Phone first.** Every list pages at the same number of rows (5 on a phone, 8 on a wider screen), so a page fits one screen and the pager never moves. ([L3](#layout-and-the-phone))
 2. **A number always shows its base.** "16 of 154", not "10%" on its own. ([N1](#numbers-and-charts))
 3. **Status is worked out from dates, never typed in.** Nothing goes stale between syncs. ([N3](#numbers-and-charts))
 4. **Each colour has one job.** Status colours mean status and nothing else; blue means "you can press this". ([C1](#colour-and-type))
@@ -22,15 +22,15 @@ tested before it shipped. Each rule on this page says where it came from, so it 
 
 | Section | Rules | What it covers |
 |---|---|---|
-| [Layout and the phone](#layout-and-the-phone) | L1 to L14 | screen widths, paging, grouping, where controls sit |
+| [Layout and the phone](#layout-and-the-phone) | L1 to L15 | screen widths, paging, grouping, where controls sit |
 | [Words and labels](#words-and-labels) | W1 to W16 | status names, one vocabulary, sentences instead of codes, empty states |
-| [Numbers and charts](#numbers-and-charts) | N1 to N18 | bases, rates, the weekly chart, the monthly table, honest gaps |
+| [Numbers and charts](#numbers-and-charts) | N1 to N19 | bases, rates, the weekly chart, the monthly table, honest gaps |
 | [Colour and type](#colour-and-type) | C1 to C10 | colour roles, colour blindness, dark mode, shapes, the type scale |
 | [Interaction](#interaction) | I1 to I19 | hover and tap, filters, search, editing, saving, failure states |
 | [Accessibility](#accessibility) | A1 to A11 | contrast, touch targets, focus, screen readers, reduced motion |
 | [How each round was reviewed and tested](#how-each-round-was-reviewed-and-tested) | R1 to R15 | how each round was researched, tested and reviewed |
 | [Release notes, the README and other writing](#release-notes-the-readme-and-other-writing) | P1 to P9 | release notes, the build log, the README, code comments, privacy |
-| [Rule index](#rule-index) | all 112 | every rule ID on one line, with a link to its section |
+| [Rule index](#rule-index) | all 114 | every rule ID on one line, with a link to its section |
 | [`agent-skills.md`](agent-skills.md) | | the skills, guides and tools in this repository that AI agents can use (a separate page) |
 
 Each rule is one line in bold, then why it exists, then where it came from (`v24` is release 24 in
@@ -67,11 +67,11 @@ dark, with no sideways scrolling of the page. *v3, 5 Oct.*
 **L2 · Below 1100 px, table rows become small cards.** Company and status on top, then the role, then the dates,
 then the tags. A wide table squeezed onto a phone either scrolls sideways or wraps every cell. *v3.*
 
-**L3 · Short lists page at 8 rows, and every list uses the same number.** Newly applied, Going cold, Leads and the
-postings log all page at 8, so the lists read as one family and the pager never moves. The 8 was measured at v22,
-when 8 rows fit one phone screen (about 750 px) and 10 did not (about 1,030 px). Rows on a phone have grown taller
-since (132 px), so 8 rows now take about 1,056 px, more than one screen; the number is due to be measured again
-(L13). *v22, 6 Nov.*
+**L3 · Short lists page at 5 rows on a phone and 8 on a wider screen, and every list uses the same number.** Newly
+applied, Going cold, Leads and the postings log all page alike, so the lists read as one family and the pager never
+moves. The 8 was measured at v22, when 8 rows fit one phone screen (about 750 px) and 10 did not. Phone rows later
+grew to 132 px, so 8 rows took about 1,056 px, more than a 844 px screen; measured again at v31, a page of 5 and its
+pager take 716 px, so one page fits one screen again. Above 640 px the 8 stays. *v22, 6 Nov; v31.*
 
 **L4 · Use pages, not "Show more".** "Show more" stacks rows onto a list that keeps growing; pages swap a block of
 fixed size, so the Previous and Next buttons never move (Nielsen Norman Group on alternatives to endless scrolling).
@@ -111,6 +111,11 @@ screens to under 15. *v14 to v15; v23.*
 
 **L14 · A long open list is easy to leave.** Its controls stay pinned at the top while you scroll, and after a jump
 down the page a floating "Back" chip returns you to where you were, clear of the phone's home bar. *v7, 6 Oct; the Back chip came later.*
+
+**L15 · On a phone, the first screen shows the work, not only the totals.** Six tiles two across, each with its
+sentence, filled the whole first screen, so the In progress list started on screen two. Under 640 px the tiles are
+three across with their label and number only; each tile's sentence opens first in its Details panel and stays in
+its spoken label. The first In talks card now starts about 725 px down a 844 px screen. *v31.*
 
 ## Words and labels
 
@@ -245,6 +250,12 @@ that silently disagrees with the tile above it. *v7.*
 **N18 · Unknown stays unknown.** A missing job title shows as unknown and is never guessed. A fact supplied later
 replaces its placeholder, so the history holds real steps, not corrections. *26 Oct.*
 
+**N19 · A countdown bar shows the days left, on one scale for the whole list.** The Going cold bar used to show how
+much of each role's own window had passed, so a direct role and a referral both with 9 days left had bars of
+different lengths (day 36 of 45, day 21 of 30). The bar is now the days left out of the longest window (31 days), so
+equal days left look equal, and it shrinks as time runs out. The In talks bar works the same way over its last 15
+days. *v31.*
+
 ## Colour and type
 
 The colour and type rules are also written at the top of the dashboard's stylesheet
@@ -257,12 +268,14 @@ notes say the same thing.
 |---|---|---|
 | green, blue, grey, red, violet | In talks, Alive, Unlikely, Rejected, Hiring closed | status only |
 | ultramarine | what you sent: your own effort | the Sent bars |
-| amber | act soon | a countdown with 14 days or fewer left (Going cold), or 7 or fewer (In talks) |
+| amber | act soon | a countdown with 7 days or fewer left, in every list |
 | accent blue | you can press this | buttons, links, selected filters |
 | slate ramp | how fast a reply came | the time-to-reply chart |
 
 Everything else is neutral. When the same red stood for a reply, a rejection and every reply-speed bar, the chart
-said nothing. *v5 to v7, 5 to 6 Oct.*
+said nothing. Amber started at 14 days left in Going cold, nearly half its 31-day window and almost all of a
+referral's, so it no longer meant "soon"; since v31 it starts at 7 days left in every list. *v5 to v7, 5 to 6 Oct;
+v31.*
 
 **C2 · Check every pair for colour blindness.** Hiring closed moved from amber to violet, because amber and red were
 hard to tell apart in a colour-blindness check. *v4.*
@@ -536,9 +549,6 @@ from.
 Things the rules point at that the page does not yet fully do:
 
 - In light mode the lightest grey, used for small captions, is just under 4.5:1 contrast ([A1](#accessibility)).
-- Phone rows have grown since 8 rows per page was measured, so a page of 8 is now taller than a phone screen
-  ([L3](#layout-and-the-phone)).
-
 - On a narrow phone, a long company name is cut short beside the status menu in the postings log.
 - In a browser the page loads its typeface from Google Fonts; inside an AI tool's panel and on the live demo that
   link is removed and the system font is used, so the two look slightly different.
@@ -555,7 +565,7 @@ Every rule on one line, for finding an ID quickly. The section has the reason an
 |---|---|---|
 | L1 | Design for 320 px first, and check up to 1600 px | [Layout and the phone](#layout-and-the-phone) |
 | L2 | Below 1100 px, table rows become small cards | [Layout and the phone](#layout-and-the-phone) |
-| L3 | Short lists page at 8 rows, and every list uses the same number | [Layout and the phone](#layout-and-the-phone) |
+| L3 | Short lists page at 5 rows on a phone and 8 on a wider screen, and every list uses the same number | [Layout and the phone](#layout-and-the-phone) |
 | L4 | Use pages, not "Show more" | [Layout and the phone](#layout-and-the-phone) |
 | L5 | Every page of a list is the same height | [Layout and the phone](#layout-and-the-phone) |
 | L6 | Fill each page; do not balance them | [Layout and the phone](#layout-and-the-phone) |
@@ -567,6 +577,7 @@ Every rule on one line, for finding an ID quickly. The section has the reason an
 | L12 | Cut long text on purpose | [Layout and the phone](#layout-and-the-phone) |
 | L13 | Measure the page in screens | [Layout and the phone](#layout-and-the-phone) |
 | L14 | A long open list is easy to leave | [Layout and the phone](#layout-and-the-phone) |
+| L15 | On a phone, the first screen shows the work, not only the totals | [Layout and the phone](#layout-and-the-phone) |
 | W1 | Name each status in plain words | [Words and labels](#words-and-labels) |
 | W2 | One vocabulary everywhere | [Words and labels](#words-and-labels) |
 | W3 | Different things get different words | [Words and labels](#words-and-labels) |
@@ -601,6 +612,7 @@ Every rule on one line, for finding an ID quickly. The section has the reason an
 | N16 | Say what a signal cannot tell you | [Numbers and charts](#numbers-and-charts) |
 | N17 | Say what is missing | [Numbers and charts](#numbers-and-charts) |
 | N18 | Unknown stays unknown | [Numbers and charts](#numbers-and-charts) |
+| N19 | A countdown bar shows the days left, on one scale for the whole list | [Numbers and charts](#numbers-and-charts) |
 | C1 | Each colour has one job | [Colour and type](#colour-and-type) |
 | C2 | Check every pair for colour blindness | [Colour and type](#colour-and-type) |
 | C3 | A tag that is not a status does not wear a status colour | [Colour and type](#colour-and-type) |

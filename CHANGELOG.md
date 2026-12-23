@@ -4,21 +4,27 @@ Version numbers continue the tracker's own release line: it was built and used f
 (v1 to v26) before this repository existed. Each entry opens with the change that matters most, in a line or two;
 smaller fixes follow for anyone who wants the detail. Small steps that served one purpose are grouped into a range.
 
-## v31 (proposed, not released): design notes and a clearer demo
+## v31 (proposed, not released): a phone screen that shows the work, and countdowns that mean "soon"
 
-**The design rules are written down, and the demo says what it is.** `design/` holds the 112 rules behind the
-dashboard, each with its reason and the release it came from, and a new `design-review` skill lets an agent check a
-change against them. The live demo now opens with a one-line note, a link to the code and a light/dark switch, and
-ends with a credit line.
+**On a phone, the first screen now reaches the roles you are waiting on, and every list fits one screen a page.**
+The status tiles sit three across with just their number (each tile's sentence opens first in its Details), so the
+first In talks card starts on screen one. Short lists page at 5 rows on a phone, 8 on a wider screen.
 
-- The first tile reads "155 / Since Jun". How the rates are counted moved to the Key and the tile details.
+- Amber now means 7 days or fewer left in every list. Going cold used to turn amber at 14 days left: nearly half of
+  its window, and almost all of a referral's.
+- Countdown bars show the days left on one scale, so two roles with 9 days left have equal bars whether or not one
+  is a referral. The bars shrink as time runs out.
+- The design rules are written down in `design/`: 114 rules, each with its reason and the release it came from, an
+  index of every rule ID, and a `design-review` skill that lets an agent check a change against them.
+- The live demo opens with a one-line note, a link to the code and a light/dark switch, and ends with a credit line.
+  It has a description, a link preview picture and a tab icon.
+- The first tile reads "155 / Since Jun"; how rates are counted moved to the Key and the tile details.
 - The demo has three roles in talks instead of one, so the In progress list shows a range of days left.
 - A row reached from another part of the page stays highlighted for about 2 seconds, with an outline that stays put
   when the device asks for less motion.
 - The status badge in the table says which kind of Alive a role is ("Alive · going cold").
 - Search boxes use 16 px text, so phones do not zoom in when you tap them.
-- The demo page has a description, a link preview picture and a tab icon.
-- The README opens with the owner's role, and `design/README.md` ends with an index of every rule ID.
+- The README opens with the owner's role. 91 tests, about 460 checks.
 
 ## v30 (20 Dec 2026): public launch
 

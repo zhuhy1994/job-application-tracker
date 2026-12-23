@@ -61,7 +61,8 @@ async function boxOf(page, sels, maxHeight, until, my) {
 const VIEWS = [
   {
     name: 'overview',
-    keep: { desktop: ['header.top', '#tiles', 'section:#attBody'], mobile: ['header.top', '#tiles'] },
+    // on a phone: the first screen, down to the first In talks card (design rule L15)
+    keep: { desktop: ['header.top', '#tiles', 'section:#attBody'], mobile: ['header.top', '#tiles', '.conv .active-cell'] },
   },
   {
     name: 'in-talks-panel',

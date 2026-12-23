@@ -5,7 +5,7 @@ description: Review a planned or finished change to the dashboard (layout, wordi
 
 # Design review: checking a change against the design rules
 
-The rules are in `design/README.md`: 112 of them in eight sections, each with an ID (L for layout and the phone,
+The rules are in `design/README.md`: 114 of them in eight sections, each with an ID (L for layout and the phone,
 W words, N numbers and charts, C colour and type, I interaction, A accessibility, R how rounds were reviewed and
 tested, P release notes and writing), a reason and the release it came from. The index at the end of that file lists
 every ID on one line.

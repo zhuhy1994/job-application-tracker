@@ -6,14 +6,14 @@ going cold or moving forward.
 **My role** (Huaying): product owner. I defined the problem, set every rule and acceptance test, and ran the design and review
 rounds across 30 releases; Claude wrote the code. The rules and the reason for each are in [`design/`](design/).
 
-![licence: MIT](https://img.shields.io/badge/licence-MIT-blue) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-standard%20library%20only-green) ![tests: 90, about 450 checks](https://img.shields.io/badge/tests-90%20(about%20450%20checks)-brightgreen) [![tests](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml)
+![licence: MIT](https://img.shields.io/badge/licence-MIT-blue) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-standard%20library%20only-green) ![tests: 91, about 460 checks](https://img.shields.io/badge/tests-91%20(about%20460%20checks)-brightgreen) [![tests](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml)
 
 **[Try the live demo](https://zhuhy1994.github.io/job-application-tracker/)**: the full dashboard with made-up data,
 with its dates moved to today. Anything you change there stays in your own browser.
 
 <p>
   <img src="docs/screenshots/dashboard-overview-desktop.png" width="74%" alt="The dashboard on a computer: six status tiles (155 applications since June, 3 in talks, 31 alive, 85 unlikely, 35 rejected, 1 hiring closed) above the In progress list, where the soonest of three conversations has 2 days left before it counts as unlikely.">
-  <img src="docs/screenshots/dashboard-overview-mobile.png" width="22%" alt="The same status tiles on a phone, stacked in two columns.">
+  <img src="docs/screenshots/dashboard-overview-mobile.png" width="22%" alt="The same page on a phone: the six status tiles three across, then the In progress list down to its first role in talks.">
 </p>
 
 ## The problem
@@ -158,8 +158,8 @@ can follow them too.
 python3 -m unittest discover -s tests
 ```
 
-`Ran 90 tests` is the count to expect. One of them runs the six script suites below (375 checks between them), so
-with the other tests that is about 450 checks.
+`Ran 91 tests` is the count to expect. One of them runs the six script suites below (375 checks between them), so
+with the other tests that is about 460 checks.
 
 | Suite | Checks | Covers |
 |---|---|---|

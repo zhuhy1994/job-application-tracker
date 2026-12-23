@@ -100,6 +100,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .tile-note{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0 0;font-size:13px;color:var(--ink-2)}.tile-note[hidden]{display:none}.tile-note b{color:var(--ink)}
 .tp-h h3{margin:0}
 .tp-f{margin:10px 0 0;font-size:12px;color:var(--ink-2)}
+.tp-d{margin:0 0 8px;font-size:13px;color:var(--ink-2)}
 @media (max-width:700px){.tmore{min-height:44px}}
 .tile-panel{grid-column:1/-1;position:relative;background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px 14px;border:2px solid var(--line-2)}
 .tile-panel[hidden]{display:none}
@@ -477,8 +478,14 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
   .wrap{gap:14px}
   .t-large{font-size:26px}
   .card{padding:16px;border-radius:14px}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tile .tv{font-size:26px}
+  /* the first phone screen: compact tiles three across, number and label only, so the first In progress card shows
+     too; each tile's sentence moves into its Details panel (and stays in the tile's spoken label) */
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tile{padding:10px 10px 11px}
+  .tile .tl{font-size:12px;align-items:flex-start}.tile .tl .dot{margin-top:4px}
+  .tile .tv{font-size:24px}
+  .tile .td,.tile .tk,.tile .tx{display:none}
+  .tmore{min-height:44px;padding:0 10px;font-size:12px}
   .active-cell{grid-template-columns:minmax(0,1fr)}
   .active-cell .meta{text-align:left}
   .tog{display:none}
@@ -674,7 +681,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
 <script>
 (function(){
   document.documentElement.lang=(window.__TRACKER_PROFILE||{}).lang||'en'; // page language from the profile's region
-  var GHOST=45, GHOST_REF=30, FRESH=14, CONV=30, CONVBAR=15, CONV_FOLD=4, PAGE={conv:4,cold:8,news:8,lead:8,pst:8}, PG={conv:0,cold:0,news:0,lead:0}, LEADS=[], PGH={}; // CONV: days after the company's last reply or interview before an in-conversation role counts as cold (bar from day CONVBAR); the rest are pile-up limits // settings; live values come from meta/sync.ghost_days, ghost_days_referral and fresh_days; gh(r) gives a role's window (referrals shorter)
+  var GHOST=45, GHOST_REF=30, FRESH=14, CONV=30, CONVBAR=15, SOON=7, CONV_FOLD=4, PAGE={conv:4,cold:8,news:8,lead:8,pst:8}, PG={conv:0,cold:0,news:0,lead:0}, LEADS=[], PGH={}; // CONV: days after the company's last reply or interview before an in-conversation role counts as cold (bar from day CONVBAR); SOON: days left from which a countdown turns amber, in every list; the rest are pile-up limits // settings; live values come from meta/sync.ghost_days, ghost_days_referral and fresh_days; gh(r) gives a role's window (referrals shorter)
   var STATUS={active:{label:'In talks',c:'var(--active)'},alive:{label:'Alive',c:'var(--alive)'},unlikely:{label:'Unlikely',c:'var(--unlikely)'},rejected:{label:'Rejected',c:'var(--rejected)'},closed:{label:'Hiring closed',c:'var(--closed)'}};
   function gh(r){return r&&r.referral===true?GHOST_REF:GHOST}
   function timed(r){var p=r&&r.precision||{};return p.outcome_date!=='estimated'&&p.first_reply!=='estimated'&&p.applied!=='estimated'}
@@ -778,7 +785,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
   }
   /* Status tiles. A tile filters the table; tiles with more figures carry a corner button that opens a panel under their row.
      Rates use the applications that could still get a reply: all of them minus Hiring closed (the company ended the role). */
-  var TILE_MODE='panel',tileOpen=null;
+  var TILE_MODE='panel',tileOpen=null,TILE_DESC={};
   function pc0(a,b){return b?Math.round(a/b*100)+'%':'—'}
   // Figures behind the tiles: every rate has a stated base (applications minus those whose hiring closed), and
   // "ever in talks" counts a role that reached a person at any point, whatever its status is now.
@@ -802,7 +809,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
     var pc=0,qt=0;rows.forEach(function(r){if(r._s==='unlikely'){if(r._quiet)qt+=n(r);else if(r.posting_closed===true)pc+=n(r)}});
     var desc={alive:'No reply yet: '+nw+' new, '+cl+' going cold',unlikely:'No reply: '+(c.unlikely-pc-qt)+' silent past the window, '+pc+' posting closed without a reply'+(qt?', '+qt+' went quiet after a reply':'')};
     var h='<div class="tile-w"><button type="button" class="tile" data-f="all" aria-pressed="'+(filter==='all')+'"><span class="tl">All applications</span><span class="tv">'+total+'</span><span class="td">'+(dated<total?dated+' with a known date · ':'')+sinceText()+'</span></button></div>';
-    ORDER.forEach(function(k){var m=tileMore(k,st),d=desc[k]||statusDesc(k),open=TILE_MODE==='panel'&&tileOpen===k;
+    ORDER.forEach(function(k){var m=tileMore(k,st),d=desc[k]||statusDesc(k);TILE_DESC[k]=d;var open=TILE_MODE==='panel'&&tileOpen===k;
       var extra=!m?'':TILE_MODE==='squeeze'?m.rows.slice(1).map(function(x){return '<span class="tx"><b>'+x[0]+':</b> '+x[1]+'</span>'}).join(''):'<span class="tk">'+esc(m.peek)+'</span>';
       if(TILE_MODE==='squeeze'&&m&&k!=='active')extra='<span class="tk">'+esc(m.peek)+'</span>'+extra;
       h+='<div class="tile-w'+(m&&TILE_MODE==='panel'?' has-more':'')+(open?' open':'')+(filter===k?' on':'')+'"><button type="button" class="tile" data-f="'+k+'" aria-pressed="'+(filter===k)+'" aria-label="'+STATUS[k].label+': '+c[k]+'. '+d+(m?'. '+m.peek:'')+'. Filter the table."><span class="tl"><i class="dot" style="--c:'+STATUS[k].c+'"></i>'+STATUS[k].label+'</span><span class="tv">'+c[k]+'</span><span class="td">'+d+'</span>'+extra+'</button>'+
@@ -815,12 +822,16 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
   }
   // the panel sits right under the row holding the open tile, across the full width
   // The tile panel opens under the last tile of the clicked tile's row, so it never splits a row on a narrow screen.
+  // Under 640 px (a phone): the tiles show only label and number (see the CSS), so a tile's Details panel opens with
+  // the tile's sentence; and the short lists page at PAGE_PHONE rows, so a page and its pager fit one screen.
+  var PAGE_PHONE=5;
+  function isPhone(){return !!(window.matchMedia&&matchMedia('(max-width:640px)').matches)}
   function placePanel(){var g=$('tiles'),p=$('tilePanel'),k=tileOpen,m=k&&tileMore(k,tileStats());if(!m){p.hidden=true;return}
     var ws=[].slice.call(g.querySelectorAll('.tile-w')),w=g.querySelector('[data-more="'+k+'"]').parentNode,top=w.offsetTop,last=w;
     ws.forEach(function(x){if(x.offsetTop===top)last=x});
     last.after(p);p.hidden=false;
     var gr=g.getBoundingClientRect(),wr=w.getBoundingClientRect(),lt=wr.left+wr.width-22-gr.left;p.style.setProperty('--arrow',Math.max(18,lt)+'px');
-    p.innerHTML='<div class="tp-h"><h3 class="tl" id="tpH"><i class="dot" style="--c:'+STATUS[k].c+'"></i>'+STATUS[k].label+' details</h3><button type="button" class="btn sm" data-more="'+k+'" aria-label="Close '+STATUS[k].label+' details">Close</button></div><dl>'+m.rows.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl><p class="tp-f">Rates are out of '+tileStats().base+' applications: all '+tileStats().total+' minus '+tileStats().c.closed+' where hiring closed.</p>'}
+    p.innerHTML='<div class="tp-h"><h3 class="tl" id="tpH"><i class="dot" style="--c:'+STATUS[k].c+'"></i>'+STATUS[k].label+' details</h3><button type="button" class="btn sm" data-more="'+k+'" aria-label="Close '+STATUS[k].label+' details">Close</button></div>'+(isPhone()&&TILE_DESC[k]?'<p class="tp-d">'+esc(TILE_DESC[k])+'</p>':'')+'<dl>'+m.rows.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl><p class="tp-f">Rates are out of '+tileStats().base+' applications: all '+tileStats().total+' minus '+tileStats().c.closed+' where hiring closed.</p>'}
 
 
   /* ---------- in progress: Active cards + two separate accordions ---------- */
@@ -846,17 +857,18 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
     return {last:last,kind:kind,you:you&&you>last?you:null,age:age,cold:cold,left:left,ph:age>=CONV?'cold':age>=CONVBAR?'cool':'fresh'};
   }
   function convCell(r){
-    var c=r._cv||convInfo(r),cool=!!c&&c.ph!=='fresh',soon=cool&&c.left<=7;
+    var c=r._cv||convInfo(r),cool=!!c&&c.ph!=='fresh',soon=cool&&c.left<=SOON;
     var stage=c&&c.kind?(c.kind==='interview'?'Interviewed ':'Replied ')+fmt(c.last)+(r._iv>1?' · '+r._iv+' interviews':'')+(c.you?' · you followed up '+fmt(c.you):''):'';
     var pill=!c?'':cool?'<span class="cv-pill'+(soon?' soon':'')+'">'+dayWord(c.left)+' left</span>':'<span class="cv-pill calm">Day '+c.age+' of '+CONV+'</span>';
-    var pct=c?Math.min(100,Math.max(3,(c.age-CONVBAR)/(CONV-CONVBAR)*100)):0;
+    // the bar is the days left, on one scale for every card (the last CONV-CONVBAR days), so it shrinks as time runs out
+    var pct=c?Math.min(100,Math.max(3,c.left/(CONV-CONVBAR)*100)):0;
     return '<div class="active-cell jump'+(cool?' cool':'')+(soon?' soon':'')+'"'+jumpAttrs(r,r.company+', '+r._ro)+'><div class="cv-top"><span class="t-head">'+esc(r.company)+'</span>'+pill+'</div><div class="cv-role" title="'+esc(r._ro)+'">'+esc(r._ro)+'</div>'+
       '<div class="cv-stage">'+esc(stage||(chan(r)?'Applied via '+chan(r):''))+'</div>'+
-      (cool?'<div class="meter" role="img" aria-label="Day '+c.age+' of '+CONV+' with no new step from the company"><span style="width:'+pct+'%"></span></div><div class="cv-foot"><span>Unlikely from '+esc(fmt(c.cold))+'</span><span>Day '+c.age+' of '+CONV+'</span></div>':'')+'</div>';
+      (cool?'<div class="meter" role="img" aria-label="'+dayWord(c.left)+' left before Unlikely: day '+c.age+' of '+CONV+' with no new step from the company"><span style="width:'+pct+'%"></span></div><div class="cv-foot"><span>Unlikely from '+esc(fmt(c.cold))+'</span><span>Day '+c.age+' of '+CONV+'</span></div>':'')+'</div>';
   }
-  // Paging for the short lists: PAGE[k] rows per page (8 fits a phone), the page number kept per list in PG[k] and
+  // Paging for the short lists: PAGE[k] rows per page (8; at most PAGE_PHONE on a phone), the page number kept per list in PG[k] and
   // pulled back in range when the list shrinks; the CSS variables let two-column lists split each page evenly.
-  function pageSlice(k,list){if(!PG[k])PG[k]=0;var per=PAGE[k]||PAGE[k.split(':')[0]]||8,pages=Math.max(1,Math.ceil(list.length/per)),size=Math.min(per,Math.max(1,list.length));if(PG[k]>=pages)PG[k]=pages-1;if(PG[k]<0)PG[k]=0;var a=PG[k]*size;return {k:k,size:size,rv:' style="--r1:'+size+';--r2:'+Math.ceil(size/2)+'"',items:list.slice(a,a+size),from:a+1,to:Math.min(list.length,a+size),total:list.length,pages:pages,full:list.length>size}}
+  function pageSlice(k,list){if(!PG[k])PG[k]=0;var per=PAGE[k]||PAGE[k.split(':')[0]]||8;if(isPhone())per=Math.min(per,PAGE_PHONE);var pages=Math.max(1,Math.ceil(list.length/per)),size=Math.min(per,Math.max(1,list.length));if(PG[k]>=pages)PG[k]=pages-1;if(PG[k]<0)PG[k]=0;var a=PG[k]*size;return {k:k,size:size,rv:' style="--r1:'+size+';--r2:'+Math.ceil(size/2)+'"',items:list.slice(a,a+size),from:a+1,to:Math.min(list.length,a+size),total:list.length,pages:pages,full:list.length>size}}
   function pagerHtml(k,p,label){if(p.pages<2)return '';return '<div class="pager" role="group" aria-label="'+label+' pages"><button type="button" class="btn sm" data-pg="'+k+'" data-d="-1"'+(PG[k]===0?' disabled':'')+'>‹ Previous</button><span class="pg-t" aria-live="polite">'+p.from+'–'+p.to+' of '+p.total+(PG[k]>=p.pages-1?' · end':'')+'</span><button type="button" class="btn sm" data-pg="'+k+'" data-d="1"'+(PG[k]>=p.pages-1?' disabled':'')+'>Next ›</button></div>'}
   // pages keep the first page's height, so the pager does not jump when a later page is shorter
   var CHAN={linkedin:'LinkedIn',jobstreet:'Jobstreet',company_site:'Company site',careers_gov:'Careers@Gov',mycareersfuture:'MyCareersFuture',direct_to_hr:'Direct to HR',email:'Email',recruiter:'Recruiter'};
@@ -923,11 +935,13 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
     if(cooling.length){
       var nx=cooling[0],cos={};cooling.forEach(function(x){cos[x.r.company]=1});
       var cps=pageSlice('cold',cooling),body='<ul class="wait-list'+(cps.pages>1?' paged':'')+'" data-pglist="cold"'+cps.rv+'>';
-      cps.items.forEach(function(x){var r=x.r,soon=x.left<=14,pct=Math.min(100,Math.max(3,(x.age-FRESH)/(gh(r)-FRESH)*100));
+      // the bar is the days left on one scale (the longest window, GHOST-FRESH days), so equal days left look equal for
+      // direct and referral roles alike, and the bar shrinks as time runs out
+      cps.items.forEach(function(x){var r=x.r,soon=x.left<=SOON,pct=Math.min(100,Math.max(3,x.left/(GHOST-FRESH)*100));
         body+='<li class="wait jump'+(soon?' soon':'')+'"'+jumpAttrs(r,r.company+', '+r._ro)+'>'+
           '<div class="w-l"><span class="co" title="'+esc(r.company)+'">'+esc(r.company)+'</span>'+(n(r)>1?'<span class="badge">'+n(r)+' roles</span>':'')+'<b class="big">'+dayWord(x.left)+' left</b></div>'+
           '<div class="w-l"><span class="ro" title="'+esc(r._ro)+'">'+esc(r._ro)+'</span><span class="gc">Unlikely from '+esc(fmt(x.cold))+'</span></div>'+
-          '<div class="meter" role="img" aria-label="Day '+x.age+' of '+gh(r)+'"><span style="width:'+pct+'%"></span></div>'+
+          '<div class="meter" role="img" aria-label="'+dayWord(x.left)+' left before Unlikely: day '+x.age+' of '+gh(r)+'"><span style="width:'+pct+'%"></span></div>'+
           '<div class="when"><span>Applied '+esc(dfmt(r,'applied'))+(chan(r)?' · '+chan(r):'')+(r.referral?' · Referral':'')+'</span><span>Day '+x.age+' of '+gh(r)+'</span></div></li>'});
       body+=endRow(cps,'roles');
       body+='</ul>'+pagerHtml('cold',cps,'Going cold');
@@ -1250,7 +1264,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
       return '<span>'+(r._iv?(s==='rejected'?'Rejected':'Hiring closed')+iv:(s==='rejected'?'Rejected ':'Hiring closed ')+esc(dfmt(r,'outcome_date')))+'</span>'+(r._iv?'<span class="sec">'+esc(dfmt(r,'outcome_date'))+', '+(d===null?'':(d===0?'same day':ab+dayWord(d)+' after applying'))+'</span>':(d===null?'':'<span class="sec">'+(d===0?'same day':'after '+ab+dayWord(d))+'</span>'))}
     if(s==='alive'){
       if(r._ph==='new')return '<span>New · day '+r._age+'</span><span class="sec">going cold from '+esc(fmt(addDays(r.applied,FRESH)))+'</span>';
-      var cold=addDays(r.applied,gh(r)),left=days(TODAY,cold);return '<span'+(left<=14?' class="soon"':'')+'>Turns Unlikely '+esc(fmt(cold))+'</span><span class="sec">if no reply in '+dayWord(left)+'</span>'}
+      var cold=addDays(r.applied,gh(r)),left=days(TODAY,cold);return '<span'+(left<=SOON?' class="soon"':'')+'>Turns Unlikely '+esc(fmt(cold))+'</span><span class="sec">if no reply in '+dayWord(left)+'</span>'}
     if(s==='unlikely')return (r._quiet?'<span>Went quiet</span><span class="sec">after '+(r._iv?'an interview':'a reply')+'</span>':'<span>No reply</span>'+(r.posting_closed===true&&r._age<gh(r)?'<span class="sec">posting closed without a reply</span>':''));
     var cv=convInfo(r);return '<span>In conversation'+(r._iv?' · '+(r._iv===1?'1 interview':r._iv+' interviews'):'')+'</span>'+(cv?'<span class="sec">day '+cv.age+' of '+CONV+' with no new step</span>':'');
   }
@@ -1499,7 +1513,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
     items.map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('')+'</ul></details>'}
   function renderKey(){
     var h=kcard('status','Statuses',ORDER.map(function(k){return STATUS[k].label}).join(' · '),ORDER.map(function(k){return [chip(k),statusDesc(k)]}));
-    h+=kcard('wait','While you wait for a reply','New · Going cold · Unlikely from',[['New','First '+FRESH+' days after applying. No countdown yet'],['Going cold','Day '+FRESH+' to day '+GHOST+' with no reply (day '+GHOST_REF+' for referrals). Amber when 14 days or fewer are left'],['Unlikely from (date)','The day a role becomes Unlikely: day '+GHOST+' with no reply (day '+GHOST_REF+' for referrals), at once when the posting closed without a reply, or day '+CONV+' after the company’s last step'],['In conversation','After a reply, each new step from the company restarts a '+CONV+'-day clock. Your own follow-ups do not']]);
+    h+=kcard('wait','While you wait for a reply','New · Going cold · Unlikely from',[['New','First '+FRESH+' days after applying. No countdown yet'],['Going cold','Day '+FRESH+' to day '+GHOST+' with no reply (day '+GHOST_REF+' for referrals). Amber when '+SOON+' days or fewer are left'],['Unlikely from (date)','The day a role becomes Unlikely: day '+GHOST+' with no reply (day '+GHOST_REF+' for referrals), at once when the posting closed without a reply, or day '+CONV+' after the company’s last step'],['In conversation','After a reply, each new step from the company restarts a '+CONV+'-day clock. Your own follow-ups do not']]);
     h+=kcard('chart','Chart and monthly table','Week · Sent · Responses · First reply',[['Week','Monday to Sunday, numbered within the month that holds most of its days'],['Sent','Applications you sent that week'],['Responses','Counted in the week they arrived: a reply or interview invite, a rejection, or a closure'],['Got a reply','That month’s applications with any response so far, wherever it arrived'],['First reply','The first response from the company, human or automated']]);
     h+=kcard('track','Role tracks',esc(TRACK_ORDER.map(function(k){return TRACKS[k]}).join(' · ')),TRACK_ORDER.map(function(k){return ['<span class="tag">'+esc(TRACKS[k])+'</span>',esc(trackDesc(k))]}).concat(rows.some(function(r){return !TRACKS[r.track]})?[['<span class="tag">Not in your tracks</span>','Roles whose track is not on your list. The data check names them']]:[]));
     h+=kcard('pst','Postings log and leads','Sources · Tier · Group · Leads',[['Postings log','Every posting assessed in a search round, grouped by day and source. Never added to the application counts'],[esc(SRC.reco),esc(SRC_DESC.reco)],[esc(SRC.search),esc(SRC_DESC.search)],[esc(SRC.wide),esc(SRC_DESC.wide)],['Tier','Fit for you: Tier 1 is the best fit, Tier 3 the weakest. The Tier 1 group shows that day’s best fits from every source'],].concat(groupKey('')?[['Group','Your priority group: '+groupKey('; ')+'. <b>Outside your groups</b> = none of these']]:[]).concat([['Likely outdated','Direct proof the ad no longer leads to a hire: the job board or the employer shows it closed or expired, its closing date has passed, it is gone from the employer\u2019s own site on two checks, or it is older than its job board lets an ad run. The reasons sit beside the tag'],['Potentially outdated','Warning signs add up, but there is no proof: for example 60+ days old and reposted, missing from the employer\u2019s own site on one check, or an employer whose listings stay up indefinitely. Worth a quick check before you spend time on it. Checked every sync'],['Not applied','Assessed only. <b>Skip</b> means you had already applied to the same job'],['Leads','Roles researched in individual project chats. Once you apply, the lead shows the application\u2019s status and opens it; the application is counted once, under All applications']]));
@@ -1512,6 +1526,8 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
   var renderQueued=0;
   function renderAll(){NAMES={};prep();buildWeeks();renderHeader();renderTiles();renderAttention();renderWeek();renderWeekText();renderCohort();renderSide();renderTable();renderPostings();renderKey();renderHealth()}
   function scheduleRender(){if(renderQueued)return;renderQueued=setTimeout(function(){renderQueued=0;renderAll()},0)}
+  // crossing 640 px (a phone turned, a window resized) changes the page size and the tile layout: draw again
+  (function(){var mq=window.matchMedia&&matchMedia('(max-width:640px)');if(!mq)return;var f=function(){if(rows.length)scheduleRender()};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)})();
   window.__jt={setRows:function(r,m,ps){rows=r.map(function(x){return Object.assign({},x)});if(m!==undefined)meta=m;if(ps)POSTINGS=ps;renderAll()}}; // test hook
 
   function save(){ls('jt_view',view);ls('jt_filter',filter);ls('jt_dir2',newest?'1':'0');ls('jt_cosort',coSort)}
