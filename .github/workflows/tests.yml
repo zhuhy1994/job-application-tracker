@@ -39,7 +39,8 @@ jobs:
         run: python demo/generate.py
 
   strangers:
-    # The persona test with its dashboard check: the page is loaded in jsdom, which needs Node.
+    # The persona test with its dashboard check, and the demo page's own checks (phone layout, countdown bars): both
+    # load the page in jsdom, which needs Node. Elsewhere these checks are skipped.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +61,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/js/node_modules
         run: python -m unittest discover -s tests -p test_personas.py -v
+      - name: Run the demo page in jsdom
+        env:
+          NODE_PATH: ${{ runner.temp }}/js/node_modules
+        run: python -m unittest discover -s tests -p test_site.py -v
 
   macos-system-python:
     # The python3 that comes with Apple's command line tools, as on a fresh Mac. It is the same Python on Intel and
