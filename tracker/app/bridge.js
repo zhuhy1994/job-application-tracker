@@ -106,17 +106,65 @@
     }
     return Promise.resolve({ isError: true, content: [{ type: 'text', text: name + ' is not part of the demo' }] });
   }
+  // the public demo's own frame: a note on what it is (above the page), a light/dark switch and a credit line (below
+  // the Key). Only the static demo gets these; the owner's own view in a panel or browser never does.
+  var REPO = 'https://github.com/zhuhy1994/job-application-tracker';
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function demoTheme() {
+    var t = null, m = /[?&]theme=(dark|light)\b/.exec(location.search || '');
+    try { t = m ? m[1] : localStorage.getItem('tracker-demo-theme'); } catch (e) { t = m ? m[1] : null; }
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  }
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
   function demoBanner() {
     if (!document.body) { document.addEventListener('DOMContentLoaded', demoBanner); return; }
+    var css = document.createElement('style');
+    css.textContent = '#tracker-demo-note{max-width:1120px;margin:0 auto 20px;padding:10px 14px;border-radius:12px;' +
+      'background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);color:var(--ink);' +
+      'font-size:14px;line-height:1.45;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}' +
+      '#tracker-demo-note .dn-t{flex:1 1 320px}#tracker-demo-note .dn-a{display:flex;gap:16px;align-items:center}' +
+      '#tracker-demo-note a,#tracker-demo-note button{color:var(--accent);font:inherit;font-weight:600;text-decoration:none;' +
+      'background:none;border:0;padding:0;cursor:pointer;min-height:24px}' +
+      '#tracker-demo-note a:hover,#tracker-demo-note button:hover{text-decoration:underline}' +
+      '#tracker-demo-note a:focus-visible,#tracker-demo-note button:focus-visible,#tracker-demo-foot a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
+      '#tracker-demo-foot{max-width:1120px;margin:24px auto 0;color:var(--ink-2);font-size:13px;line-height:1.5;text-align:center}' +
+      '#tracker-demo-foot p{margin:0}#tracker-demo-foot a{color:inherit}' +
+      '@media (max-width:640px){#tracker-demo-note .dn-a{flex:1 1 100%;justify-content:space-between}' +
+      '#tracker-demo-note a,#tracker-demo-note button{min-height:44px;display:inline-flex;align-items:center}' +
+      '#tracker-demo-foot .dn-sep{display:none}#tracker-demo-foot .dn-l{display:block}#tracker-demo-foot .dn-l::first-letter{text-transform:uppercase}}';
+    document.head.appendChild(css);
+    var d = window.__TRACKER_TODAY || '', when = /^\d{4}-\d{2}-\d{2}$/.test(d) ? ', as of ' + (+d.slice(8)) + ' ' + MON[+d.slice(5, 7) - 1] : '';
     var el = document.createElement('div');
     el.id = 'tracker-demo-note';
     el.setAttribute('role', 'note');
-    el.style.cssText = 'margin:12px 16px 0;padding:8px 12px;border-radius:10px;background:#eef4ff;color:#1d3b6e;' +
-      'font:13px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;border:1px solid #c7d7f5';
-    el.textContent = 'Demo with made-up data' + (window.__TRACKER_TODAY ? ', as of ' + window.__TRACKER_TODAY : '') +
-      '. Demo: saved only in this browser (posting statuses you set stay on this device).';
+    el.innerHTML = '<span class="dn-t"></span><span class="dn-a"><button type="button" class="dn-th"></button>' +
+      '<a href="' + REPO + '">See the code on GitHub \u2192</a></span>';
+    el.querySelector('.dn-t').textContent = 'Demo with made-up data' + when + '. Changes stay in this browser.';
+    var th = el.querySelector('.dn-th');
+    function label() { th.textContent = isDark() ? 'Light mode' : 'Dark mode'; }
+    th.addEventListener('click', function () {
+      var t = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('tracker-demo-theme', t); } catch (e) { /* private mode: this visit only */ }
+      label();
+    });
+    label();
     document.body.insertBefore(el, document.body.firstChild);
+    var foot = document.createElement('footer');
+    foot.id = 'tracker-demo-foot';
+    foot.innerHTML = '<p><span class="dn-l">Job application tracker</span><span class="dn-sep"> \u00b7 </span>' +
+      '<span class="dn-l">designed by Huaying, built with Claude</span></p>' +
+      '<p>\u00a9 2026 Huaying \u00b7 <a href="' + REPO + '/blob/main/LICENSE">MIT licence</a>: use, change and share it freely, keeping the copyright notice.</p>';
+    function placeFoot() {  // under the page itself: the page is not parsed yet when this script runs
+      var main = document.querySelector('main');
+      if (main && main.parentNode) main.parentNode.insertBefore(foot, main.nextSibling); else document.body.appendChild(foot);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeFoot); else placeFoot();
   }
+  if (MODE === 'static') demoTheme();
   if (MODE === 'static') demoBanner();
   function callTool(name, args) {
     if (MODE === 'static') return staticTool(name, args || {});

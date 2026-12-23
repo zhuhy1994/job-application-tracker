@@ -119,7 +119,30 @@ def static_html(path, today=None):
         _script_json(today or ""),
     )
     i = page.index("<body>") + len("<body>")
-    return page[:i] + "\n" + extra + page[i:]
+    page = page[:i] + "\n" + extra + page[i:]
+    t = page.index("</title>") + len("</title>")
+    return page[:t] + "\n" + DEMO_HEAD + page[t:]
+
+
+# the demo page's description, link preview and tab icon (a rounded blue square with a tick); only the static demo
+# carries them, so the owner's own view stays as it was
+DEMO_DESC = (
+    "A job search tracker that reads application emails and shows which roles are in talks, waiting or going cold."
+    " Demo with made-up data."
+)
+DEMO_HEAD = (
+    '<meta name="description" content="%s">\n'
+    '<meta property="og:type" content="website">\n'
+    '<meta property="og:title" content="Job application tracker: live demo">\n'
+    '<meta property="og:description" content="%s">\n'
+    '<meta property="og:image" content="https://raw.githubusercontent.com/zhuhy1994/job-application-tracker/main/'
+    'docs/screenshots/dashboard-overview-desktop.png">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n'
+    '<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns=%%27http://www.w3.org/2000/svg%%27 viewBox=%%270 0 32 32%%27%%3E'
+    '%%3Crect width=%%2732%%27 height=%%2732%%27 rx=%%277%%27 fill=%%27%%231F5FD1%%27/%%3E%%3Cpath d=%%27M9 16.5l5 5 9-11%%27 '
+    'fill=%%27none%%27 stroke=%%27white%%27 stroke-width=%%273.2%%27 stroke-linecap=%%27round%%27 stroke-linejoin=%%27round%%27/%%3E%%3C/svg%%3E">\n'
+) % (DEMO_DESC, DEMO_DESC)
+
 
 def check_html():
     """The view check page (``check.html``): four steps, each shown even when the next one fails."""

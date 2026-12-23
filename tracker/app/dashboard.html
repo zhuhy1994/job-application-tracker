@@ -234,8 +234,10 @@ details[open]>summary .tog::after{content:"Hide"}
 @media (prefers-reduced-motion:no-preference){.back-chip{animation:chipin .18s ease-out}@keyframes chipin{from{opacity:0;transform:translate(-50%,8px)}}}
 .nrow.jump:hover,.wait.jump:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .jump:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
-.gt tr.r.flash td{animation:flashrow 2.4s ease-out}
-@keyframes flashrow{0%,35%{background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{background:transparent}}
+/* a row reached by a jump: highlighted for about 2 s, then fades; the outline marks it in table and card layouts alike */
+.gt tr.r.flash{outline:2px solid var(--accent);outline-offset:-2px}
+.gt tr.r.flash td{animation:flashrow 2.6s ease-out}
+@keyframes flashrow{0%,75%{background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.gt tr.r.flash td{animation:none;background:color-mix(in srgb,var(--accent) 14%,transparent)}}
 .zoomc{display:flex;align-items:center;gap:10px}
 .zoom-l:empty{display:none}
@@ -329,7 +331,7 @@ details[open]>summary .tog::after{content:"Hide"}
 .tbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .tbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .search{position:relative;flex:1 1 280px;max-width:420px}
-.search input{width:100%;height:38px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);padding:0 34px 0 34px;font-size:15px;color:var(--ink)}
+.search input{width:100%;height:38px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);padding:0 34px 0 34px;font-size:16px;color:var(--ink)}
 .search input::placeholder{color:var(--ink-3)}
 .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .search input[type=search]{-webkit-appearance:none;appearance:none}
@@ -347,7 +349,7 @@ details[open]>summary .tog::after{content:"Hide"}
 .filter-chip.on{display:inline-flex}
 .filter-chip button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
 .gt{width:100%;border-collapse:collapse;table-layout:fixed}
-.gt col.ap{width:108px}.gt col.co{width:170px}.gt col.st{width:118px}.gt col.oc{width:190px}.gt col.tk{width:150px}.gt col.rf{width:112px}
+.gt col.ap{width:108px}.gt col.co{width:170px}.gt col.st{width:148px}.gt col.oc{width:180px}.gt col.tk{width:150px}.gt col.rf{width:112px}
 .gt.head th{text-align:left;font-size:12px;font-weight:600;color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--line-2);white-space:nowrap}
 #thead{padding:0 4px}
 .gt td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:break-word}
@@ -749,7 +751,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
         meta:norm([STATUS[s].label,r._ph==='new'?'new newly applied':r._ph==='cooling'?'going cold':'',trackName(r.track),r.referral?'referral referred':'direct',r._iv?'interview interviewed':'',mk?MONFULL[+mk.slice(5,7)-1]+' '+MON[+mk.slice(5,7)-1]+' '+mk.slice(0,4):'',r.applied?fmt(r.applied):'',r.req_id?'req '+r.req_id:'',r.role_known===false?'title unknown':''].join(' '))};
     }
   }
-  function chip(s){return '<span class="chip" style="--c:'+STATUS[s].c+'"><i class="dot"></i>'+STATUS[s].label+'</span>'}
+  function chip(s,ph){return '<span class="chip" style="--c:'+STATUS[s].c+'"><i class="dot"></i>'+STATUS[s].label+(s==='alive'&&ph?' · '+(ph==='new'?'new':'going cold'):'')+'</span>'} // ph: Alive's phase, so the table matches the In progress list
   function counts(list){var c={active:0,alive:0,unlikely:0,rejected:0,closed:0};for(var i=0;i<list.length;i++)c[list[i]._s]+=n(list[i]);return c}
   function refTag(extra){return '<span class="tag ref'+(extra||'')+'">'+ICON_PERSON+'Referral</span>'}
 
@@ -790,12 +792,16 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
     if(k==='unlikely')return {peek:'Ghosting rate '+pc0(c.unlikely,b),rows:[['Ghosting rate',c.unlikely+' of '+b+' · '+pc0(c.unlikely,b)],['Had been in talks first',String(st.unlTalks)]]};
     if(k==='rejected')return {peek:pc0(c.rejected,b)+' of applications',rows:[['Rejected',c.rejected+' of '+b+' · '+pc0(c.rejected,b)],['Rejected after interview(s)',st.rejTalks+' · '+pc0(st.rejTalks,c.rejected)+' of rejections'],['Rejected without an interview',st.rejCold+' · '+pc0(st.rejCold,c.rejected)+' of rejections']]};
     return null}
+  // The first tile says how far back the search goes ("Since Jun"; with the year when it is not this year). The rule
+  // behind the rates sits in the details panels and the Key, where rates appear.
+  function sinceText(){var f='';rows.forEach(function(r){if(r.applied&&(!f||r.applied<f))f=r.applied});if(!f)return 'No dated applications yet';
+    var y=f.slice(0,4),m=MON[+f.slice(5,7)-1];return 'Since '+m+(y!==TODAY.slice(0,4)?' '+y:'')}
   function renderTiles(){
     var st=tileStats(),c=st.c,total=st.total,dated=0,nw=0,cl=0;
     rows.forEach(function(r){if(r.applied)dated+=n(r);if(r._ph==='new')nw+=n(r);else if(r._ph==='cooling')cl+=n(r)});
     var pc=0,qt=0;rows.forEach(function(r){if(r._s==='unlikely'){if(r._quiet)qt+=n(r);else if(r.posting_closed===true)pc+=n(r)}});
     var desc={alive:'No reply yet: '+nw+' new, '+cl+' going cold',unlikely:'No reply: '+(c.unlikely-pc-qt)+' silent past the window, '+pc+' posting closed without a reply'+(qt?', '+qt+' went quiet after a reply':'')};
-    var h='<div class="tile-w"><button type="button" class="tile" data-f="all" aria-pressed="'+(filter==='all')+'"><span class="tl">All applications</span><span class="tv">'+total+'</span><span class="td">'+(dated<total?dated+' with a known date · ':'')+'Rates use '+st.base+': all minus '+c.closed+' hiring closed</span></button></div>';
+    var h='<div class="tile-w"><button type="button" class="tile" data-f="all" aria-pressed="'+(filter==='all')+'"><span class="tl">All applications</span><span class="tv">'+total+'</span><span class="td">'+(dated<total?dated+' with a known date · ':'')+sinceText()+'</span></button></div>';
     ORDER.forEach(function(k){var m=tileMore(k,st),d=desc[k]||statusDesc(k),open=TILE_MODE==='panel'&&tileOpen===k;
       var extra=!m?'':TILE_MODE==='squeeze'?m.rows.slice(1).map(function(x){return '<span class="tx"><b>'+x[0]+':</b> '+x[1]+'</span>'}).join(''):'<span class="tk">'+esc(m.peek)+'</span>';
       if(TILE_MODE==='squeeze'&&m&&k!=='active')extra='<span class="tk">'+esc(m.peek)+'</span>'+extra;
@@ -1263,7 +1269,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
       if(k==='ap')out.push('<td class="ap">'+(r.applied?esc(dfmt(r,'applied')):'<span style="color:var(--ink-2)">Unknown</span>')+'</td>');
       else if(k==='co')out.push('<td class="co'+(view==='date'||query?' strong':'')+'">'+hl(r.company,TS)+'</td>');
       else if(k==='ro')out.push('<td class="ro">'+hl(r._ro,TS)+(n(r)>1?'<span class="mult">'+n(r)+' roles</span>':'')+(r.note?'<span class="nt'+(r.note.length>110?' long':'')+'">'+hl(r.note,TS)+'</span>'+(r.note.length>110?'<button type="button" class="nt-more" aria-expanded="false" aria-label="Show the full note">More</button>':''):'')+stepsHtml(r)+'</td>');
-      else if(k==='st')out.push('<td class="st">'+chip(s)+'</td>');
+      else if(k==='st')out.push('<td class="st">'+chip(s,r._ph)+'</td>');
       else if(k==='oc')out.push('<td class="oc">'+outcome(r)+'</td>');
       else if(k==='tk')out.push('<td class="tk">'+(TRACKS[r.track]?'<span class="tag">'+esc(TRACKS[r.track])+'</span>':'')+(r.referral?refTag(' mob-only'):'')+'</td>');
       else out.push('<td class="rf">'+(r.referral?refTag(''):'<span class="t-cap">Direct</span>')+'</td>');
@@ -1497,7 +1503,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
     h+=kcard('chart','Chart and monthly table','Week · Sent · Responses · First reply',[['Week','Monday to Sunday, numbered within the month that holds most of its days'],['Sent','Applications you sent that week'],['Responses','Counted in the week they arrived: a reply or interview invite, a rejection, or a closure'],['Got a reply','That month’s applications with any response so far, wherever it arrived'],['First reply','The first response from the company, human or automated']]);
     h+=kcard('track','Role tracks',esc(TRACK_ORDER.map(function(k){return TRACKS[k]}).join(' · ')),TRACK_ORDER.map(function(k){return ['<span class="tag">'+esc(TRACKS[k])+'</span>',esc(trackDesc(k))]}).concat(rows.some(function(r){return !TRACKS[r.track]})?[['<span class="tag">Not in your tracks</span>','Roles whose track is not on your list. The data check names them']]:[]));
     h+=kcard('pst','Postings log and leads','Sources · Tier · Group · Leads',[['Postings log','Every posting assessed in a search round, grouped by day and source. Never added to the application counts'],[esc(SRC.reco),esc(SRC_DESC.reco)],[esc(SRC.search),esc(SRC_DESC.search)],[esc(SRC.wide),esc(SRC_DESC.wide)],['Tier','Fit for you: Tier 1 is the best fit, Tier 3 the weakest. The Tier 1 group shows that day’s best fits from every source'],].concat(groupKey('')?[['Group','Your priority group: '+groupKey('; ')+'. <b>Outside your groups</b> = none of these']]:[]).concat([['Likely outdated','Direct proof the ad no longer leads to a hire: the job board or the employer shows it closed or expired, its closing date has passed, it is gone from the employer\u2019s own site on two checks, or it is older than its job board lets an ad run. The reasons sit beside the tag'],['Potentially outdated','Warning signs add up, but there is no proof: for example 60+ days old and reposted, missing from the employer\u2019s own site on one check, or an employer whose listings stay up indefinitely. Worth a quick check before you spend time on it. Checked every sync'],['Not applied','Assessed only. <b>Skip</b> means you had already applied to the same job'],['Leads','Roles researched in individual project chats. Once you apply, the lead shows the application\u2019s status and opens it; the application is counted once, under All applications']]));
-    h+=kcard('other','Other terms','Referral · Estimated dates · Posting closed · Search',[[refTag(''),'Applied through a personal referral. Not a status'],['About, week of','The date is approximate, or known only to the week. <b>Est.</b> = no source date; estimated by your rule and left out of timing charts'],['Posting closed','The posting stopped taking applications (e.g. a job board email saying the ad expired) and the company never replied: Unlikely at once. Not the same as <b>Hiring closed</b>, where the company told you the role was paused or cancelled'],['Search','Every word must match. Company matches rank first, then role or team, then status, track or month, then notes. Press / to search, Esc to clear'],['Data source','Gmail “'+esc(LABEL)+'” label and your updates, refreshed by '+esc(AI)+'. Dates are in '+tzText()]]);
+    var ts=tileStats();h+=kcard('other','Other terms','Referral · Rates · Estimated dates · Posting closed · Search',[[refTag(''),'Applied through a personal referral. Not a status'],['Rates','Out of the applications that could still get a reply: all of them minus those where hiring closed (now '+ts.base+' of '+ts.total+')'],['About, week of','The date is approximate, or known only to the week. <b>Est.</b> = no source date; estimated by your rule and left out of timing charts'],['Posting closed','The posting stopped taking applications (e.g. a job board email saying the ad expired) and the company never replied: Unlikely at once. Not the same as <b>Hiring closed</b>, where the company told you the role was paused or cancelled'],['Search','Every word must match. Company matches rank first, then role or team, then status, track or month, then notes. Press / to search, Esc to clear'],['Data source','Gmail “'+esc(LABEL)+'” label and your updates, refreshed by '+esc(AI)+'. Dates are in '+tzText()]]);
     $('glossary').innerHTML=h;syncKeyAll();
   }
   function syncKeyAll(){var all=!$('glossary').querySelector('details.kd:not([open])');$('keyAll').textContent=all?'Collapse all':'Expand all'}
@@ -1562,7 +1568,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
     var go=function(){el.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
     requestAnimationFrame(go);showBack(y0,cleared);
     if(tr){var tdr=tr.querySelector('td.ro');if(tdr&&tdr.querySelector('.nt-more')){tdr.classList.add('nt-open');tdr.querySelector('.nt-more').textContent='Less';tdr.querySelector('.nt-more').setAttribute('aria-expanded','true')}tr.tabIndex=-1;try{tr.focus({preventScroll:true})}catch(e){}}
-    if(tr){tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');var st=tr.querySelector('details.steps');if(st)st.open=false;setTimeout(function(){tr.classList.remove('flash')},2600)}
+    if(tr){tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');var st=tr.querySelector('details.steps');if(st)st.open=false;setTimeout(function(){tr.classList.remove('flash')},2700)}
   }
   /* pager buttons: one binder per list container; rerender(k) redraws the paged list */
   function bindPager(cid,rerender){var box=$(cid);box.addEventListener('click',function(e){var m=e.target.closest('[data-pg]');if(!m||m.disabled)return;var k=m.dataset.pg,d=+m.dataset.d;PG[k]=(PG[k]||0)+d;rerender(k);

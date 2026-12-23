@@ -53,8 +53,8 @@ The person you work for is called **the owner** below. Their name, time zone and
   AGENTS.md               this guide (CLAUDE.md, GEMINI.md: tool extras)
   tracker/                the command-line tool (Python 3.9+, standard library only)
   docs/manual.md          data dictionary, rules and methods in full
-  design/                 the dashboard's design rules; read before changing the view
-  .agents/skills/         gmail-sync, role-research, search-round
+  design/                 the dashboard's design rules; read (skill: design-review) before changing the view
+  .agents/skills/         gmail-sync, role-research, search-round, design-review
   data/                   the owner's private data repository (git clone): you write here
     meta/profile.json     the owner's settings (name, time zone, Gmail label, aliases, priority groups)
     meta/sync.json        waiting windows, totals, the log of syncs

@@ -1,7 +1,10 @@
 # Job application tracker
 
 A job search tracker that reads your job emails, keeps one honest record per application, and shows what's waiting,
-going cold or moving forward. Huaying designed it and set every rule; Claude wrote the code.
+going cold or moving forward.
+
+**My role** (Huaying): product owner. I defined the problem, set every rule and acceptance test, and ran the design and review
+rounds across 30 releases; Claude wrote the code. The rules and the reason for each are in [`design/`](design/).
 
 ![licence: MIT](https://img.shields.io/badge/licence-MIT-blue) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-standard%20library%20only-green) ![tests: 90, about 450 checks](https://img.shields.io/badge/tests-90%20(about%20450%20checks)-brightgreen) [![tests](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml)
 
@@ -9,7 +12,7 @@ going cold or moving forward. Huaying designed it and set every rule; Claude wro
 with its dates moved to today. Anything you change there stays in your own browser.
 
 <p>
-  <img src="docs/screenshots/dashboard-overview-desktop.png" width="74%" alt="The dashboard on a computer: six status tiles (155 applications, 1 in talks, 33 alive, 85 unlikely, 35 rejected, 1 hiring closed) above the In progress list, where one conversation has 2 days left before it counts as unlikely.">
+  <img src="docs/screenshots/dashboard-overview-desktop.png" width="74%" alt="The dashboard on a computer: six status tiles (155 applications since June, 3 in talks, 31 alive, 85 unlikely, 35 rejected, 1 hiring closed) above the In progress list, where the soonest of three conversations has 2 days left before it counts as unlikely.">
   <img src="docs/screenshots/dashboard-overview-mobile.png" width="22%" alt="The same status tiles on a phone, stacked in two columns.">
 </p>
 
@@ -220,9 +223,9 @@ tool is recorded: see [`docs/antigravity-adaptations.md`](docs/antigravity-adapt
 
 A quick tour, all with the made-up demo data as of 1 Dec 2026:
 
-1. **Each tile opens its details.** In talks: 14 of 154 applications ever reached a conversation, and the table below
-   now shows only the one that is in talks now.
-   ![The In talks tile open: in talks now 1, ever in talks 14 of 154 (9%), later rejected after interviews 7, went quiet after talks 6.](docs/screenshots/dashboard-in-talks-panel-desktop.png)
+1. **Each tile opens its details.** In talks: 16 of 154 applications ever reached a conversation, and the table below
+   now shows only the three that are in talks now.
+   ![The In talks tile open: in talks now 3, ever in talks 16 of 154 (10%), later rejected after interviews 7, went quiet after talks 6.](docs/screenshots/dashboard-in-talks-panel-desktop.png)
 2. **Activity by week, and what happened to each month's applications.**
    ![A weekly bar chart of applications sent (from 1 to 9 a week) and responses received, each bar with its number, above a table that follows each month's applications to their outcome.](docs/screenshots/dashboard-activity-desktop.png)
 3. **Three breakdowns:** time to first reply, outcome by role track, and referral against direct applications,

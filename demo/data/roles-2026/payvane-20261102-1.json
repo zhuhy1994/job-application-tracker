@@ -7,7 +7,7 @@
  "company": "Payvane",
  "company_key": "payvane",
  "company_type": "tech_mnc",
- "first_reply": null,
+ "first_reply": "2026-11-12",
  "note": "",
  "outcome_date": null,
  "precision": {},
@@ -19,8 +19,19 @@
  "src": [
   "gmail"
  ],
- "stage": "no_reply",
- "steps": [],
+ "stage": "active",
+ "steps": [
+  {
+   "d": "2026-11-12",
+   "note": "Asked for a work sample",
+   "t": "reply"
+  },
+  {
+   "d": "2026-11-19",
+   "note": "Hiring manager interview",
+   "t": "interview"
+  }
+ ],
  "track": "operations",
- "updated": "2026-11-02"
+ "updated": "2026-11-19"
 }

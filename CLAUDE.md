@@ -7,9 +7,9 @@ section numbers anywhere in the tracker's files refer to it. This part adds only
 
 ## Skills
 
-The three skills live in `.agents/skills/` (`gmail-sync`, `role-research`, `search-round`), not in
-`.claude/skills/`, so Claude Code does not load them by itself. Before a sync, a research save or a search round,
-read the matching `.agents/skills/<name>/SKILL.md` in full and follow it.
+The four skills live in `.agents/skills/` (`gmail-sync`, `role-research`, `search-round`, `design-review`), not in
+`.claude/skills/`, so Claude Code does not load them by itself. Before a sync, a research save, a search round or a
+change to the dashboard, read the matching `.agents/skills/<name>/SKILL.md` in full and follow it.
 
 ## Gmail
 

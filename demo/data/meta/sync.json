@@ -1,8 +1,8 @@
 {
   "by_stage": {
-    "active": 7,
+    "active": 9,
     "closed": 1,
-    "no_reply": 112,
+    "no_reply": 110,
     "rejected": 35
   },
   "conv_days": 30,
