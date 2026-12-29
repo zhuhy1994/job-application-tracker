@@ -178,10 +178,13 @@ A lead is a role the owner researched in a conversation. Each research conversat
 4. Link each lead to its application when certain: same company (or the agency in `via`), same title, applied
    within 30 days of `first_seen`, and no equally close second candidate. Anything less certain is a question,
    never a link. An `apply` decision with no application after 7 days becomes a question.
-5. Link each posting in the postings log to the application the owner then made, with the step 4 rule plus one
-   more condition: the application is dated on or after the day the posting was seen. Only postings with no link
-   and no decision are considered. A link sets `tracker_id` and the decision `apply`; anything less certain is an
-   `ASK` line.
+5. Link each posting in the postings log to the application the owner then made. This writes "the owner applied to
+   this job" with nobody looking, so it is stricter than step 4: same company, applied on or after the day the
+   posting was seen, and either the same requisition id, or two titles that no word tells apart, sent within 30
+   days. Spelling, word order and contract terms may differ; the last word ("Analyst", "Engineer"), the level and a
+   bracket that only one title has count as a difference. One application answers one posting. Only postings with no
+   link and no decision are considered. A link sets `tracker_id` and the decision `apply`; a close title, or an
+   application that fits two postings, is an `ASK` line.
 6. Write only records that changed, and only with `--apply yes`.
 
 With no candidates file, `plan` does steps 4 and 5 alone; run it with `--apply yes` after every Gmail sweep. The order of sweep and plan does
@@ -206,6 +209,11 @@ Enumerated columns: `source_type`, `posted_basis` (`stated`, `decoded_id` from a
 one file per posting: `{"s": status, "d": day, "at": time}`. The owner sets them in the tracker view (section 14);
 an agent that is asked to set one uses the view's `set_posting_status` tool, never a hand edit. Agents read them and
 never re-suggest those postings.
+
+When `plan` asks whether a posting is a certain application, record the owner's answer on the posting. **Yes:** set
+`tracker_id` to the application's id, `decision` to `apply` and `decision_date` to the day they applied. **No:** add
+the application's id to the posting's `distinct_from` list, and that question never comes back. `plan` asks nothing
+about a posting that already has one of the owner's own markers.
 
 ### 8b. Search rounds and the recommendations ledger (`tracker/reco.py`)
 
@@ -261,6 +269,9 @@ applied: the base rate is about one in five.
 `lead DATA COMPANY ROLE` compares a role with every application:
 - Company keys are slugs with legal suffixes removed (Pte Ltd, Inc, GmbH and so on, plus the profile's suffixes),
   then mapped through the profile's `aliases`.
+- Names that start alike count as one company ("Acme" and "Acme Labs"), so an application sent under a longer or
+  shorter name is still found. Two employers that the profile names itself (alias targets, or either side of
+  `related`) stay apart.
 - Titles are compared by meaning: abbreviations expanded (AM, AE, CSM, BD, SDR, Ops and others), level words (Junior,
   Senior, I, II) and the profile's stop words ignored, word order ignored. A bracketed focus is optional, unless
   both titles carry different ones ("Operations (Payments)" vs "Operations (Risk)" are different jobs).

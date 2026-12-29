@@ -723,7 +723,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
   // dates read the same on every visit; otherwise today is the owner's date from this computer's clock.
   function ownerToday(){if(/^\d{4}-\d{2}-\d{2}$/.test(window.__TRACKER_TODAY||''))return window.__TRACKER_TODAY;var d=new Date();if(TZ_H===null)return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);return new Date(d.getTime()+TZ_H*3600000).toISOString().slice(0,10)}
   function tzText(){return TZ_H===null?'your local time':'your time (UTC'+(TZ_H<0?'−':'+')+Math.abs(TZ_H)+')'}
-  var TODAY=ownerToday();
+  var TODAY=ownerToday(); // the date the page was last drawn for; renderAll sets it again
   var msCache={};
   function ms(iso){var v=msCache[iso];if(v===undefined){var p=iso.split('-');v=msCache[iso]=Date.UTC(+p[0],+p[1]-1,+p[2])}return v}
   function days(a,b){return Math.round((ms(b)-ms(a))/86400000)}
@@ -1435,7 +1435,7 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
   function pstMsg(t,ms){var m=$('pstMsg');m.textContent=t;clearTimeout(msgT);if(t)msgT=setTimeout(function(){m.textContent=''},ms||7000)}
   function setCall(id,v){
     if(!CALLDB||CALLRO)return;
-    var prev=CALLS[id],next=v?{s:v,d:TODAY}:null;
+    var prev=CALLS[id],next=v?{s:v,d:ownerToday()}:null;
     if(next)CALLS[id]=next;else delete CALLS[id];renderPostings();     // shown at once; the write follows
     var ref=CALLDB.doc(id);
     CALLPEND[id]=(CALLPEND[id]||Promise.resolve()).then(function(){return next?ref.set({s:next.s,d:next.d,at:new Date().toISOString()}):ref.delete()}).catch(function(e){
@@ -1524,10 +1524,26 @@ select.pcall:hover{box-shadow:inset 0 0 0 1.5px var(--ci)}
 
   /* ---------- render scheduling ---------- */
   var renderQueued=0;
-  function renderAll(){NAMES={};prep();buildWeeks();renderHeader();renderTiles();renderAttention();renderWeek();renderWeekText();renderCohort();renderSide();renderTable();renderPostings();renderKey();renderHealth()}
+  function renderAll(){TODAY=ownerToday();NAMES={};prep();buildWeeks();renderHeader();renderTiles();renderAttention();renderWeek();renderWeekText();renderCohort();renderSide();renderTable();renderPostings();renderKey();renderHealth()}
   function scheduleRender(){if(renderQueued)return;renderQueued=setTimeout(function(){renderQueued=0;renderAll()},0)}
-  // crossing 640 px (a phone turned, a window resized) changes the page size and the tile layout: draw again
-  (function(){var mq=window.matchMedia&&matchMedia('(max-width:640px)');if(!mq)return;var f=function(){if(rows.length)scheduleRender()};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)})();
+  // Redraws the page starts by itself: the screen crossed 640 px (a phone turned, a window resized), so the page size
+  // and the tile layout change; or a new day began, so every count of days is one behind.
+  // A redraw replaces the posting status menus, which closes an open one and loses the choice being made. So while a
+  // menu is in use the redraw is only noted (redrawDue): saving a choice redraws the page, and so does leaving the menu. Few
+  // browsers can tell a page that a menu is open, so "in use" means it has focus and nothing was picked since it was
+  // last pressed (after a pick, focus stays on the closed menu and must not hold the page back).
+  var redrawDue=false,picked=false;
+  function menuInUse(){var a=document.activeElement;return !picked&&!!(a&&a.classList&&a.classList.contains('pcall'))}
+  function redrawWhenFree(){redrawDue=menuInUse();if(!redrawDue)scheduleRender()}
+  $('pstBody').addEventListener('focusout',function(){setTimeout(function(){if(redrawDue)redrawWhenFree()},0)}); // 0 ms: focus may be moving to another menu
+  $('pstBody').addEventListener('change',function(e){if(e.target.classList.contains('pcall'))picked=true});
+  ['pointerdown','keydown'].forEach(function(t){$('pstBody').addEventListener(t,function(e){if(e.target.classList.contains('pcall'))picked=false})});
+  (function(){var mq=window.matchMedia&&matchMedia('(max-width:640px)');if(!mq)return;var f=function(){if(rows.length)redrawWhenFree()};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)})();
+  // A page left open past midnight would keep yesterday as "today" and call last night's applications "in the
+  // future". Compare the owner's date (their profile's time zone) with the date drawn: when the page is looked at
+  // again, because a hidden page's timers may sleep, and once a minute while it stays in view.
+  function newDay(){if(!document.hidden&&rows.length&&ownerToday()!==TODAY)redrawWhenFree()}
+  document.addEventListener('visibilitychange',newDay);setInterval(newDay,60000);
   window.__jt={setRows:function(r,m,ps){rows=r.map(function(x){return Object.assign({},x)});if(m!==undefined)meta=m;if(ps)POSTINGS=ps;renderAll()}}; // test hook
 
   function save(){ls('jt_view',view);ls('jt_filter',filter);ls('jt_dir2',newest?'1':'0');ls('jt_cosort',coSort)}

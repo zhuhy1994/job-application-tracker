@@ -231,7 +231,7 @@
   }
 
   /* ---------- the database API the page uses ---------- */
-  var listeners = {}, data = null, loading = null;
+  var listeners = {}, data = null, loading = null, shown = null; // shown: the answer the page last drew, as text
   function snapshot(key) {
     if (key === 'doc:meta/sync') return { exists: !!data.meta, data: function () { return data.meta; } };
     var docs = key === 'posting-calls'
@@ -247,6 +247,7 @@
   function fire() { Object.keys(listeners).forEach(function (k) { listeners[k].forEach(function (l) { deliver(k, l); }); }); }
   function fail(e) {
     if (window.console) console.warn('tracker: could not load the data', e);
+    shown = null; // the page now shows an error, so the next answer is delivered even if nothing changed
     Object.keys(listeners).forEach(function (k) { listeners[k].forEach(function (l) { if (l.err) l.err({ code: 'unavailable' }); }); });
   }
   function load() {
@@ -255,7 +256,10 @@
       loading = null;
       if (!r || r.isError || !r.structuredContent) throw { code: 'unavailable', message: textOf(r) };
       data = r.structuredContent;
-      fire();
+      // This runs every minute. The page redraws on every delivery, which closes an open status menu, so an answer that
+      // is the same as the last one is not delivered again.
+      var text = JSON.stringify(data);
+      if (text !== shown) { shown = text; fire(); }
     }, function (e) { loading = null; throw e; });
     loading.catch(fail);
     return loading;

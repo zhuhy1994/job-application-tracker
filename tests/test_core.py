@@ -126,6 +126,30 @@ class LeadCheck(unittest.TestCase):
         verdict, reasons, _ = tracker.lead_check([row], "Kestrel", "Data Analyst", TODAY)
         self.assertEqual(verdict, "caution", reasons)
 
+    def check(self, sent_to, asked, title="Data Analyst", role="Programme Officer"):
+        row = {"company": sent_to, "company_key": tracker.company_key_of(sent_to), "role": role, "role_known": "True",
+               "applied": "2026-11-20", "status_asof": "alive_new", "stage": "no_reply", "outcome_date": "",
+               "matured": "False", "any_reply": "False"}
+        return tracker.lead_check([row], asked, title, TODAY)[0]
+
+    def test_an_unlisted_name_that_extends_a_listed_employer_still_finds_it(self):
+        """The fix above went too far: "Kestrel Labs", a name nobody listed, no longer found the application sent to
+        "Kestrel" once the owner had listed Kestrel as related to another employer, and the answer was "new"."""
+        config.activate({"related": {"kestrel": ["kestrel-foundation"]}})
+        self.assertEqual(self.check("Kestrel", "Kestrel Labs"), "caution")
+        self.assertEqual(self.check("Kestrel", "Kestrel Labs", title="Programme Officer"), "skip")
+
+    def test_a_pair_listed_from_one_side_only_is_still_two_employers(self):
+        config.activate({"related": {"kestrel": ["kestrel-foundation"]}})
+        self.assertEqual(self.check("Kestrel Foundation", "Kestrel"), "new")
+        self.assertEqual(self.check("Kestrel", "Kestrel Foundation"), "new")
+
+    def test_two_titles_in_another_script_are_compared_as_written(self):
+        """Regression: a title with no Latin letters was reduced to nothing, so any two of them were "the same job"."""
+        self.assertEqual(self.check("Kestrel", "Kestrel", title="翻译", role="会计"), "caution")
+        self.assertEqual(self.check("Kestrel", "Kestrel", title="翻译", role="翻译"), "skip")
+        self.assertEqual(tracker.title_match("翻译", "会计"), "maybe")
+
 
 class StalenessApply(unittest.TestCase):
     """Regression: staleness printed its over-firing WARNING and then applied the tags anyway."""

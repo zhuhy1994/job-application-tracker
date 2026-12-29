@@ -149,10 +149,6 @@ class ViewCheck(unittest.TestCase):
         self.assertIn("no answer after 10 seconds", steps[2])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 LINK_HARNESS = r"""
 const vm = require('vm'), fs = require('fs');
 const mode = process.argv[2];               // 'open': the host opens links; 'refuse': it answers with an error
@@ -212,3 +208,54 @@ class Links(unittest.TestCase):
         self.assertEqual(out["copied"], ["https://jobs.example.com/view/1"])
         self.assertEqual(len(out["notes"]), 1)
         self.assertIn("https://jobs.example.com/view/1", out["notes"][0])
+
+
+POLL_HARNESS = r"""
+const vm = require('vm'), fs = require('fs');
+const handlers = [], timers = [];
+let role = 'Analyst', broken = false;
+const parent = { postMessage(m) { setTimeout(() => host(m), 0); } };
+function reply(id, x) { handlers.forEach(h => h({ source: parent, data: Object.assign({ jsonrpc: '2.0', id }, x) })); }
+function host(m) {
+  if (m.method === 'ui/initialize') return reply(m.id, { result: { protocolVersion: m.params.protocolVersion,
+    hostInfo: { name: 'host', version: '1' }, hostCapabilities: {}, hostContext: {} } });
+  if (m.method === 'tools/call') return broken ? reply(m.id, { error: { code: -32000, message: 'stopped' } })
+    : reply(m.id, { result: { content: [], isError: false, structuredContent: { meta: {}, calls: {}, readonly: false,
+        collections: { 'roles-2026': [{ id: 'r1', data: { role } }] } } } });
+}
+const document = { body: null, documentElement: { scrollHeight: 100, clientWidth: 300 }, addEventListener() {},
+  getElementById: () => null, createElement: () => ({ style: {}, setAttribute() {} }), hidden: false };
+const window = { addEventListener(t, h) { if (t === 'message') handlers.push(h); }, parent, console: { warn() {} } };
+window.__TRACKER_MODE = 'mcp'; window.__TRACKER_PROFILE = { assistant: 'Codex' };
+vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), vm.createContext({ window, document, setTimeout, clearTimeout,
+  setInterval: (f, ms) => { if (ms === 60000) timers.push(f); return 0; }, Promise, console: { warn() {} } }));
+let drawn = 0, failed = 0;
+const minute = async () => { timers.forEach(f => f()); await new Promise(r => setTimeout(r, 30)); return [drawn, failed]; };
+(async () => {
+  const out = {};
+  const db = await window.claude.use('db');
+  db.collection('roles-2026').onSnapshot(() => { drawn++; }, () => { failed++; });
+  await new Promise(r => setTimeout(r, 30)); out.first = [drawn, failed];
+  out.same = await minute();
+  role = 'Engineer'; out.changed = await minute();
+  broken = true; out.broken = await minute();
+  broken = false; out.back = await minute();
+  console.log(JSON.stringify(out)); process.exit(0);
+})();
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "Node is not installed")
+class Reload(unittest.TestCase):
+    """Regression: the view reloads its data every minute and drew the page again even when nothing had changed, which
+    closed a status menu the owner had just opened."""
+
+    def test_only_a_changed_answer_or_the_first_after_an_error_is_drawn(self):
+        p = subprocess.run(["node", "-e", POLL_HARNESS, BRIDGE], capture_output=True, text=True, timeout=30)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(json.loads(p.stdout.strip().splitlines()[-1]), {
+            "first": [1, 0], "same": [1, 0], "changed": [2, 0], "broken": [2, 1], "back": [3, 1]})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -143,5 +143,134 @@ class Site(unittest.TestCase):
         self.assertEqual(lefts, sorted(lefts))  # soonest first, so the bars only grow down the list
 
 
+OPEN_JS = r"""
+// The page left open: a clock the test can move, the page's own once-a-minute timers fired by hand, a phone that turns.
+const fs = require('fs');
+const { JSDOM, VirtualConsole } = require('jsdom');
+const html = fs.readFileSync(process.argv[1], 'utf8');
+let now = Date.parse(process.argv[2]), phone = false;
+const errs = [], minute = [], turned = [], vc = new VirtualConsole();
+vc.on('jsdomError', e => errs.push(String(e && e.message || e)));
+const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://example.github.io/demo/', virtualConsole: vc,
+  pretendToBeVisual: true,
+  beforeParse(w) {
+    const Real = w.Date;
+    w.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(now); } static now() { return now; } };
+    w.setInterval = (f, ms) => { if (ms === 60000) minute.push(f); return 0; };
+    w.matchMedia = q => { const size = /max-width:\s*640px/.test(q);
+      return { get matches() { return size && phone; }, addEventListener(t, f) { if (size) turned.push(f); }, removeEventListener() {} }; };
+    w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+    w.HTMLElement.prototype.scrollIntoView = function () {};
+  } });
+const w = dom.window, d = w.document, wait = () => new Promise(r => setTimeout(r, 60));
+const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
+const future = () => (d.body.textContent.match(/applied is in the future/g) || []).length;
+const coldRows = () => d.querySelectorAll('[data-pglist="cold"] li.wait').length;
+const turn = to => { phone = to; turned.forEach(f => f({})); };
+const aMinute = () => minute.forEach(f => f());
+const menu = () => d.querySelector('#pstBody select.pcall');
+const STEPS = {
+  async midnight(out) {
+    out.before = future();
+    now += 2 * 60000; aMinute(); await wait(); out.after_minute = future();
+  },
+  async looked_at_again(out) {
+    now += 2 * 60000; fire(d, 'visibilitychange'); await wait(); out.after = future();
+  },
+  async status_after_midnight(out) {
+    d.querySelector('#pstF [data-f="seen"]').click(); await wait();
+    now += 2 * 60000;                                    // midnight passed, and no timer has fired yet
+    const m = menu(), id = m.dataset.id; m.focus(); m.value = 'not_now'; fire(m, 'change');
+    out.title = d.querySelector('#pstBody select.pcall[data-id="' + id + '"]').title;
+  },
+  async menu(out) {
+    d.querySelector('#pstF [data-f="seen"]').click(); await wait();
+    let m = menu(); m.focus();
+    aMinute(); await wait(); out.kept_after_a_minute = d.contains(m);
+    turn(true); await wait(); out.kept_after_turning = d.contains(m) && d.activeElement === m; out.rows_waiting = coldRows();
+    // some browsers send no focusout when a focused menu is replaced: the choice alone must release the redraw
+    w.addEventListener('focusout', e => e.stopImmediatePropagation(), true);
+    fire(m, 'pointerdown'); m.value = 'not_now'; fire(m, 'change'); await wait();
+    const again = d.querySelector('#pstBody select.pcall[data-id="' + m.dataset.id + '"]');
+    out.choice = again && again.value; out.rows_after_choice = coldRows();
+    turn(false); await wait(); out.rows_after_turning_back = coldRows();   // focus is still on the closed menu
+  },
+  async menu_left(out) {
+    d.querySelector('#pstF [data-f="seen"]').click(); await wait();
+    const m = menu(); m.focus(); turn(true); await wait(); out.rows_waiting = coldRows();
+    m.blur(); await wait(); out.rows_after = coldRows();
+  },
+};
+setTimeout(async () => {
+  const out = {}; await STEPS[process.argv[3]](out); out.errors = errs;
+  process.stdout.write(JSON.stringify(out)); process.exit(0);
+}, 600);
+"""
+
+
+@unittest.skipUnless(node_with_jsdom(), "Node with jsdom is not available")
+class LeftOpen(unittest.TestCase):
+    """The page left open past midnight, and a posting status menu that is open when the page redraws itself. The
+    owner is at UTC+8, and the clock starts at 23:59 on 1 Dec there. In UTC the date does not change in these tests, so
+    a page that used UTC, or this computer's own zone, would fail them."""
+
+    @classmethod
+    def setUpClass(cls):
+        from tracker import config
+        from tracker.app import static_html
+
+        cls.tmp = tempfile.mkdtemp()
+        data = os.path.join(cls.tmp, "data")
+        shutil.copytree(DEMO, data)
+        roles = os.path.join(data, "roles-2026")
+        with open(os.path.join(roles, sorted(os.listdir(roles))[0]), encoding="utf-8") as f:
+            r = json.load(f)
+        r.update(company="Example Night Shift", company_key="example-night-shift", applied="2026-12-02", stage="no_reply",
+                 first_reply=None, outcome_date=None, steps=[], batch="example-night-shift-20261202")
+        r.pop("posting_closed", None)
+        with open(os.path.join(roles, "example-night-shift-20261202-1.json"), "w", encoding="utf-8") as f:
+            json.dump(r, f)
+        cls.page = os.path.join(cls.tmp, "open.html")
+        config.activate(dict(config.load_profile(data), utc_offset_hours=8))
+        try:
+            with open(cls.page, "w", encoding="utf-8") as f:
+                f.write(static_html(data))  # no pinned date: today comes from the clock
+        finally:
+            config.activate()
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def play(self, steps):
+        r = subprocess.run(["node", "-e", OPEN_JS, self.page, "2026-12-01T15:59:00Z", steps], capture_output=True,
+                           text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual(out.pop("errors"), [])
+        return out
+
+    def test_a_new_day_reaches_a_page_in_view(self):
+        self.assertEqual(self.play("midnight"), {"before": 1, "after_minute": 0})
+
+    def test_a_new_day_reaches_a_page_looked_at_again(self):
+        self.assertEqual(self.play("looked_at_again"), {"after": 0})
+
+    def test_a_status_set_after_midnight_carries_the_new_date(self):
+        self.assertEqual(self.play("status_after_midnight"), {"title": "Set 2 Dec"})
+
+    def test_an_open_status_menu_survives_the_minute_and_a_turned_phone(self):
+        out = self.play("menu")
+        self.assertTrue(out["kept_after_a_minute"], "the once-a-minute reload replaced the menu")
+        self.assertTrue(out["kept_after_turning"], "turning the phone replaced the menu")
+        self.assertEqual(out["rows_waiting"], 8)
+        self.assertEqual(out["choice"], "not_now")
+        self.assertEqual(out["rows_after_choice"], 5)  # the redraw that waited runs once the choice is made
+        self.assertEqual(out["rows_after_turning_back"], 8)  # and a menu already used holds nothing back
+
+    def test_a_menu_left_without_a_choice_releases_the_redraw(self):
+        self.assertEqual(self.play("menu_left"), {"rows_waiting": 8, "rows_after": 5})
+
+
 if __name__ == "__main__":
     unittest.main()

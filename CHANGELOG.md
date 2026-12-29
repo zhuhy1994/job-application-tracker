@@ -4,6 +4,26 @@ Version numbers continue the tracker's own release line: it was built and used f
 (v1 to v26) before this repository existed. Each entry opens with the change that matters most, in a line or two;
 smaller fixes follow for anyone who wants the detail. Small steps that served one purpose are grouped into a range.
 
+## v32 (29 Dec 2026, not released yet): a posting is linked only when it is certainly the same job
+
+**The tracker no longer marks a job as "applied" because a similar job at the same company was.** After a sync it
+links postings to new applications by itself, and it accepted titles that were only alike, such as an analyst role and
+an engineer role. It now links only when no word tells the two titles apart, or both carry the same requisition id.
+Anything close is a question for the owner.
+
+- One application answers one posting. When it fits two, the tracker asks which one it is.
+- An answer now sticks: the owner's own marker on a posting, or "a different job" (`distinct_from`), ends the question.
+- The duplicate check finds an earlier application again when the name you type extends an employer on your related
+  list ("Kestrel Labs" next to a listed "Kestrel"). It used to answer "new". Two employers you listed as related stay
+  apart, whichever of the two you listed the other under.
+- Two titles written in Thai, Chinese or another script are compared as written. Any two of them used to count as the
+  same job.
+- A page left open past midnight moves to the new day by itself, in the owner's time zone. It used to say that the
+  night's applications were "in the future" and to date a new status a day early.
+- Turning a phone no longer closes a status menu you have open. Nor does the reload that runs once a minute, which now
+  redraws the page only when the data changed.
+- 109 tests, about 480 checks. Each fix was taken out again to see its test fail.
+
 ## v31 (23 Dec 2026): a phone screen that shows the work, and countdowns that mean "soon"
 
 **On a phone, the first screen now reaches the roles you are waiting on, and every list fits one screen a page.**

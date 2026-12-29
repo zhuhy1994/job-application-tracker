@@ -103,7 +103,9 @@ python3 -m tracker plan data --apply yes         # links leads and postings to t
 python3 -m tracker staleness data --apply yes    # light outdated-postings check, no web calls
 ```
 
-Show the owner every `ASK` line `plan` prints; never resolve one by guessing. If `staleness` prints WARNING, it applies
+Show the owner every `ASK` line `plan` prints; never resolve one by guessing. For an `ASK posting` line, write their
+answer on that posting: yes = `tracker_id` (the application's id), `"decision": "apply"` and `decision_date` (the day
+they applied); no = add the application's id to the posting's `distinct_from` list, so it is not asked again. If `staleness` prints WARNING, it applies
 nothing (it prints `NOT APPLIED`): tell the owner, and use `--force yes` only when they say so.
 
 ## 5. Finish

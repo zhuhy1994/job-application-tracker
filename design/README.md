@@ -259,7 +259,7 @@ ended the role, so no reply was possible). Readers stumbled when two rates side 
 
 **N3 · Work out anything that depends on today; store only facts.** Records hold dates (applied on, replied on).
 Status, age and countdowns are computed for the day the page is opened, by the owner's rules, so nothing goes stale
-between syncs. *Core rule.*
+between syncs. A page left open works them out again when a new day begins where the owner lives. *Core rule; v32.*
 
 **N4 · Show only what changes a decision.** "212 days silent" in the table helped neither reading nor analysis, so a
 silent role just reads "No reply". Tables show dates without times; the times stay in the data. *v5; v13.*
