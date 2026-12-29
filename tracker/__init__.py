@@ -21,7 +21,7 @@ Modules, in the order data flows through them:
 * :mod:`tracker.cli`        the command line (``python -m tracker --help``)
 """
 
-__version__ = "30.0.0"
+__version__ = "32.0.0"
 
 from .cli import main  # noqa: E402
 from .leads import find_role, lead_plan, ts_norm  # noqa: E402

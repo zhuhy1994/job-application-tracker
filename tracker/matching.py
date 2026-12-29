@@ -22,6 +22,11 @@ Brackets -> :func:`title_match`
     when *both* titles carry brackets that name different teams, the brackets are what tells the jobs apart, so
     the answer is "maybe" (ask the owner), never "same".
 
+Certain enough to act alone -> :func:`same_opening`
+    "Same job by meaning" is generous on purpose: it warns about a possible duplicate, and a false alarm costs one
+    look. Linking a posting to an application is different: it records that the owner applied, with nobody looking.
+    So that step uses the strict test: no word in either title may tell the two apart.
+
 :func:`lead_check` puts both together into the duplicate and cooldown verdict used before every application.
 """
 
@@ -32,6 +37,12 @@ from .rules import norm
 
 ALIASES = {}  # brand or old name -> canonical company key; filled from the profile
 RELATED = {}  # company key -> related company keys (e.g. a parent and its subsidiary), shown as context only
+
+
+def known_employers():
+    """Company keys the owner named as employers of their own: every alias target, and both sides of ``related``."""
+    return set(ALIASES.values()) | set(RELATED) | {k for ks in RELATED.values() for k in ks}
+
 
 # Legal and location suffixes stripped from company names, one per pass.
 _BASE_SUFFIXES = [
@@ -72,7 +83,7 @@ def company_key_of(name):
     """A company name as the tracker's ``company_key``: brackets dropped, '&' read as 'and', suffixes stripped and
     aliases applied until the key stops changing. A key that is a known alias target or a related employer stops
     the stripping, so a canonical key that happens to end in a suffix word is never cut."""
-    known = set(ALIASES.values()) | set(RELATED)
+    known = known_employers()
     k = slug(re.sub(r"\([^)]*\)", " ", str(name)).replace("&", " and "))
     prev = None
     while prev != k:
@@ -123,6 +134,9 @@ STOPW = set(BASE_STOPW)
 # Level words: the same job at another level is still a duplicate.
 SENIORITY = {"senior", "junior", "lead", "associate", "principal", "staff"}
 
+# For the strict test only (same_opening): words that tell two levels of one job apart.
+LEVELS = SENIORITY | {"i", "ii", "iii", "iv"}
+
 # Contract words describe the terms, not the job.
 QUALIFIER = {
     "contract",
@@ -153,11 +167,14 @@ STEMS = {
 }
 
 
-def title_words(t):
-    """The comparable word set of a job title (see the module docstring)."""
+def title_words(t, levels=False):
+    """The comparable word set of a job title (see the module docstring). ``levels`` keeps the level words too."""
     out = set()
     for w in norm(t).split():
         for x in ABBR.get(w, w).split():
+            if levels and x in LEVELS:
+                out.add(x)
+                continue
             if x in STOPW or x in SENIORITY or x in QUALIFIER or x.isdigit():
                 continue
             if len(x) > 4 and x.endswith("s") and not x.endswith("ss"):
@@ -179,8 +196,7 @@ def title_match(a, b):
     Bracketed detail is left out of the comparison: receipts often drop it, and a shared team tag must not make two
     different jobs look alike ("Inbound Sales Rep (SMB)" vs "SDR (SMB)"). When both titles carry brackets naming
     different teams, an otherwise identical pair becomes ``'maybe'``: the brackets are the difference."""
-    strip = lambda t: re.sub(r"\([^)]*\)", " ", str(t)).strip(" ,-")  # noqa: E731
-    sa, sb = strip(a), strip(b)
+    sa, sb = without_brackets(a), without_brackets(b)
     if sa and sb and (sa != str(a) or sb != str(b)):
         m = _title_match(sa, sb)
         ba, bb = brackets(a), brackets(b)
@@ -188,6 +204,28 @@ def title_match(a, b):
             return "maybe"
         return m
     return _title_match(a, b)
+
+
+def without_brackets(t):
+    return re.sub(r"\([^)]*\)", " ", str(t)).strip(" ,-")
+
+
+def same_opening(a, b):
+    """Strict: True only when no word tells the two titles apart, so a program may act on it without asking.
+
+    Spelling, word order, contract terms and place words may differ ("Programmes Coordinator" and "Programme Coordinator
+    (1-Year Contract)"). Everything else counts: the last word ("Platform Analyst" is not "Platform Engineer"), the
+    level ("Lead" is not "Specialist"), and a bracket that only one title has ("Product Specialist (Payments)" may be
+    one of several "Product Specialist" openings at the same employer)."""
+    wa, wb = (title_words(without_brackets(t), True) | brackets(t) for t in (a, b))
+    return wa == wb if wa or wb else same_text(a, b)
+
+
+def same_text(a, b):
+    """The same title but for case and punctuation. A title with no Latin letters or digits (Thai, Chinese) has no
+    normalised form, so two of those are compared as written: they used to look equal to each other."""
+    na, nb = norm(a), norm(b)
+    return na == nb if na or nb else str(a).strip().lower() == str(b).strip().lower()
 
 
 def brackets(t):
@@ -212,7 +250,7 @@ def brackets(t):
 
 
 def _title_match(a, b):
-    if norm(a) == norm(b):
+    if same_text(a, b):
         return "same"
     ta, tb = title_words(a), title_words(b)
     if not ta or not tb:
@@ -240,10 +278,14 @@ def lead_check(rows, company, title, today):
     listed as context but never change the verdict."""
     T = dt.date.fromisoformat(today)
     k = company_key_of(company)
-    known = set(ALIASES.values()) | set(RELATED)
+    known = known_employers()
 
-    def other_known(rk):  # a key the owner named as its own employer (an alias target or a related one) is distinct
-        return rk != k and rk in known
+    # Names that start alike count as one company ("acme" and "acme-labs"), so an application sent under a longer or
+    # shorter name is still found. The one exception is a pair the owner named as two employers, such as a parent and
+    # its subsidiary. Both keys must be named: a typed name nobody has listed ("Acme Labs" next to a listed "acme")
+    # may well be the same company, and staying silent there would hide an earlier application.
+    def other_known(rk):
+        return rk != k and rk in known and k in known
 
     same = [
         r
@@ -270,7 +312,7 @@ def lead_check(rows, company, title, today):
         rw = title_words(r["role"])
         sim = len(tw & rw) / max(1, len(tw | rw))
         out.append((round(sim, 2), r))
-        if r["role_known"] == "True" and (norm(r["role"]) == norm(title) or near_identical(tw, rw)):
+        if r["role_known"] == "True" and (same_text(r["role"], title) or near_identical(tw, rw)):
             verdict = "skip"
             closed = ", posting closed" if r.get("posting_closed") == "true" else ""
             reasons.append(

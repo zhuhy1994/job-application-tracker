@@ -6,7 +6,7 @@ going cold or moving forward.
 **My role** (Huaying): product owner. I defined the problem, set every rule and acceptance test, and ran the design and review
 rounds across 30 releases; Claude wrote the code. The rules and the reason for each are in [`design/`](design/).
 
-![licence: MIT](https://img.shields.io/badge/licence-MIT-blue) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-standard%20library%20only-green) ![tests: 91, about 460 checks](https://img.shields.io/badge/tests-91%20(about%20460%20checks)-brightgreen) [![tests](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml)
+![licence: MIT](https://img.shields.io/badge/licence-MIT-blue) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-standard%20library%20only-green) ![tests: 109, about 480 checks](https://img.shields.io/badge/tests-109%20(about%20480%20checks)-brightgreen) [![tests](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/zhuhy1994/job-application-tracker/actions/workflows/tests.yml)
 
 **[Try the live demo](https://zhuhy1994.github.io/job-application-tracker/)**: the full dashboard with made-up data,
 with its dates moved to today. Anything you change there stays in your own browser.
@@ -158,8 +158,8 @@ can follow them too.
 python3 -m unittest discover -s tests
 ```
 
-`Ran 91 tests` is the count to expect. One of them runs the six script suites below (375 checks between them), so
-with the other tests that is about 460 checks.
+`Ran 109 tests` is the count to expect. One of them runs the six script suites below (375 checks between them), so
+with the other tests that is about 480 checks.
 
 | Suite | Checks | Covers |
 |---|---|---|
@@ -170,11 +170,11 @@ with the other tests that is about 460 checks.
 | `suite_sweep.py` | 20 | the Gmail ledger comparison |
 | `suite_e2e.py` | 13 | full runs in both orders: same data, byte-identical reports, re-runs change nothing |
 | `test_app.py` | 21 | the dashboard's saves and refusals, the MCP server, the plugin launcher, the browser server |
-| `test_gitops.py`, `test_core.py` | 23 | the git transaction, its refusals and a retried push; storage, profile, dashboard safety, company matching and the outdated-check warning |
+| `test_gitops.py`, `test_core.py` | 26 | the git transaction, its refusals and a retried push; storage, profile, dashboard safety, company matching and the outdated-check warning |
 | `test_guides.py` | 8 | the agent guides: each under Antigravity's 24,000-byte limit, no double include, every numbered section and linked file present |
-| `test_site.py` | 5 | the live demo page: self-contained, built from the demo data only, runs offline and keeps changes in the browser |
+| `test_site.py` | 11 | the live demo page: self-contained, built from the demo data only, runs offline and keeps changes in the browser; a page left open past midnight, and a status menu that is open when the page redraws |
 | `test_regions.py`, `test_init.py` | 11 | neutral defaults and the Singapore preset; starting a new owner's folder and its first check and build |
-| `test_reco.py`, `test_postings_link.py`, `test_bridge.py`, `test_personas.py` | 21 | the job-alert ledger; postings linked to later applications; the view's handshake with a strict host; three strangers who see only their own words |
+| `test_reco.py`, `test_postings_link.py`, `test_bridge.py`, `test_personas.py` | 31 | the job-alert ledger; which postings link to a later application and which become a question; the view's reload and its handshake with a strict host; three strangers who see only their own words |
 
 The original suites were also mutation-checked while the tool was built: features were deliberately broken to make
 sure the tests failed.

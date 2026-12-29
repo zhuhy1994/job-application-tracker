@@ -406,6 +406,11 @@ def validate_postings(ps, roles, today=None):
             )
         if x.get("tracker_id") and x["tracker_id"] not in rid:
             E(i, f"tracker_id {x['tracker_id']} not in the tracker")
+        for d_ in x.get("distinct_from") or []:
+            if d_ not in rid:
+                E(i, f"distinct_from {d_} not in the tracker")
+            if d_ == x.get("tracker_id"):
+                E(i, f"distinct_from {d_} is also its linked application")
         if x.get("salary_min") and x.get("salary_max") and x["salary_min"] > x["salary_max"]:
             W(i, "salary_min above salary_max")
         k = (x.get("company_key"), (x.get("link") or "").rstrip("/")) if x.get("link") else None

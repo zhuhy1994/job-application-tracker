@@ -125,17 +125,27 @@ def keys_for(lead):
     return ks
 
 
+def at_company(lead, role):
+    """Was this application sent to the lead's (or posting's) company, or to the agency it came through?"""
+    ks = keys_for(lead)
+    return role["company_key"] in ks or company_key_of(role["company"]) in ks
+
+
+def days_apart(lead, role):
+    """Days between first seeing the job and applying; 9999 when either date is missing."""
+    a, fs = pdate(role.get("applied")), pdate(lead.get("first_seen"))
+    return abs((a - fs).days) if (a and fs) else 9999
+
+
 def find_role(lead, roles):
     """Match one lead against the applications: ``('link', role_id)``, ``('ask', [questions])`` or ``('none', [])``.
 
     A link needs the same company (or the agency in ``via``), the same title by meaning, an application within
     ``LINK_WINDOW`` days of ``first_seen``, and no equally close second candidate. Anything less certain (a
     similar title, an unknown title, an old application) is a question."""
-    ks = keys_for(lead)
-    fs = pdate(lead.get("first_seen"))
     same, maybe = [], []
     for r in roles:
-        if r["company_key"] not in ks and company_key_of(r["company"]) not in ks:
+        if not at_company(lead, r):
             continue
         if r["id"] in (lead.get("distinct_from") or []):
             continue  # the owner already said this application is a different job: never ask again
@@ -150,8 +160,7 @@ def find_role(lead, roles):
     if same:
 
         def gap(r):
-            a = pdate(r.get("applied"))
-            return abs((a - fs).days) if (a and fs) else 9999
+            return days_apart(lead, r)
 
         same.sort(key=lambda r: (gap(r), r["id"]))
         best = same[0]

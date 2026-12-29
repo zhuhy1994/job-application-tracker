@@ -14,8 +14,8 @@ import csv
 import io
 import json
 
-from .leads import copy_lead, find_role
-from .matching import company_key_of, title_match
+from .leads import LINK_WINDOW, at_company, copy_lead, days_apart, find_role
+from .matching import company_key_of, same_opening, title_match
 from .rules import CTYPE, TRACK
 
 POSTING_COLS = [
@@ -181,34 +181,86 @@ def link_postings(postings, roles, today):
     """``(writes, report)`` linking postings the owner then applied to. A Gmail sweep adds applications but never
     touches the postings log, so a posting seen in a search round and applied to later would stay "Not applied".
 
-    Only an unlinked posting with no decision yet is considered, with the same certainty rule as a lead
-    (:func:`tracker.leads.find_role`: same company, same title by meaning, applied within ``LINK_WINDOW`` days)
-    plus one more condition: the application is dated on or after the day the posting was seen. A certain match
-    sets ``tracker_id`` and the decision ``apply`` dated on the application day; anything less certain is a
-    ``ASK`` line for the owner and writes nothing."""
-    writes, report = [], []
+    A link says "the owner applied to this job" and nobody looks at it first, so it is made only when nothing speaks
+    against it. A wrong link hides a job the owner never applied to; a question costs one answer. The rule:
+
+    1. Look only at postings with no link and no decision, and at applications to the same company dated on or after
+       the day the posting was seen, leaving out any the owner said is a different job (``distinct_from``).
+    2. An application **fits** when both carry the same requisition id, or when no word tells the two titles apart
+       (:func:`tracker.matching.same_opening`) and it was sent within ``LINK_WINDOW`` days. The nearest date wins.
+       Different requisition ids prove nothing: a job board and the employer number the same job differently.
+    3. One application answers one posting. When it fits several postings, or another posting already has it, that
+       is a question.
+    4. Titles that are only alike ("Platform Analyst" and "Platform Engineer") are a question, never a link. When
+       another posting already has that application there is nothing to ask: it is accounted for.
+
+    A link sets ``tracker_id`` and the decision ``apply`` dated on the application day; a question is an ``ASK`` line
+    and writes nothing. Two answers stop a question from coming back: the owner's own status on the posting (they
+    did not apply), and the application's id in the posting's ``distinct_from``."""
+    taken = {x["tracker_id"]: x["id"] for x in postings if x.get("tracker_id")}
+    todo, fits = [], {}
     for x in postings:
         if x.get("tracker_id") or x.get("decision"):
             continue
-        seen = x.get("seen_date") or ""
+        seen, distinct = x.get("seen_date") or "", x.get("distinct_from") or []
         probe = {
             "company": x.get("company") or "",
             "company_key": x.get("company_key") or "",
             "role": x.get("role") or "",
             "first_seen": seen,
             "role_known": bool(x.get("role")),
+            "distinct_from": distinct,
         }
-        later = [r for r in roles if not seen or not r.get("applied") or r["applied"] >= seen]
-        verdict, info = find_role(probe, later)
-        if verdict == "link":
-            role = next(r for r in later if r["id"] == info)
+        later = [
+            r for r in roles if (not seen or not r.get("applied") or r["applied"] >= seen) and r["id"] not in distinct
+        ]
+        best = _fitting(probe, x.get("req_id"), later)
+        only = best[0] if len(best) == 1 else None
+        if only:
+            fits.setdefault(only["id"], []).append(x["id"])
+        todo.append((x, probe, later, only))
+    sure = {rid: ids[0] for rid, ids in fits.items() if len(ids) == 1 and rid not in taken}
+    writes, report = [], []
+    for x, probe, later, only in todo:
+        name = f"{x.get('company')} — {x.get('role')}"
+        if only and sure.get(only["id"]) == x["id"]:
             y = copy_lead(x)
-            y.update(tracker_id=info, decision="apply", decision_date=role.get("applied") or today, updated=today)
+            y.update(tracker_id=only["id"], decision="apply", decision_date=only.get("applied") or today, updated=today)
             writes.append({"op": "set", "collection": x["_col"], "doc_id": x["id"], "data": y, "new": False})
-            report.append(f"LINK   {x['id']} -> {info}: {x.get('company')} — {x.get('role')}")
-        elif verdict == "ask":
+            report.append(f"LINK   {x['id']} -> {only['id']}: {name}")
+        elif owner_status(x):
+            continue  # the owner already said what they did about this posting
+        elif only:
+            others = [taken[only["id"]]] if only["id"] in taken else [i for i in fits[only["id"]] if i != x["id"]]
+            report.append(
+                f"ASK    posting {x['id']}: {name}: the application of {only.get('applied') or 'unknown date'} "
+                f"({only['id']}) also fits posting {', '.join(others)}; which one is it, or are they the same ad?"
+            )
+        else:
+            free = [r for r in later if r["id"] not in taken and r["id"] not in sure]
+            verdict, info = find_role(probe, free)
+            if verdict == "link":  # the same job by meaning, but a word differs: the owner decides
+                r = next(r for r in free if r["id"] == info)
+                info = [f"{name}: may be {r['role']} applied {r.get('applied') or 'undated'} ({r['id']}, close title)"]
             report.extend(f"ASK    posting {x['id']}: " + q for q in info)
     return writes, report
+
+
+def _fitting(probe, req_id, roles):
+    """The applications that certainly answer a posting (rule 2 of :func:`link_postings`), nearest date only: one, or
+    several when they tie."""
+    here = [r for r in roles if at_company(probe, r)]
+    same_id = [r for r in here if req_id and r.get("req_id") and str(r["req_id"]) == str(req_id)]
+    fit = same_id or [
+        r
+        for r in here
+        if probe["role_known"]
+        and r.get("role_known")
+        and days_apart(probe, r) <= LINK_WINDOW
+        and same_opening(probe["role"], r["role"])
+    ]
+    near = min([days_apart(probe, r) for r in fit] or [0])
+    return [r for r in fit if days_apart(probe, r) == near]
 
 
 AGE_LABEL = {"likely": "Likely outdated", "potential": "Potentially outdated"}

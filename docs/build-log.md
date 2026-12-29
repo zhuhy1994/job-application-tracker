@@ -2,6 +2,11 @@
 
 Highlights from building the original tracker, newest first. Each entry: what changed, and what it taught.
 
+- **One matching rule was doing two jobs.** The rule that decides whether two titles are the same job was made generous
+  on purpose: it warns about duplicates, where a false alarm costs one look. Automatic linking reused it, and there a
+  false match records an application the owner never sent. Linking now has its own strict rule, checked by removing
+  the known links from real records and seeing which ones it found again: no wrong link, and the rest left for the
+  owner. Learning: how sure a match has to be depends on what happens when it is wrong.
 - **Bugs found by the agent that uses it.** The second owner's agent ran its first syncs and search rounds, then
   logged what went wrong in its own data repository, each entry with a cause and a suggested fix. Five were code
   bugs: round ids with a number and a source (`2026-12-16-1-reco`) all landed under one source; links in the
